@@ -46,6 +46,61 @@ let activeChapterId = "";
 let searchQuery = "";
 let activeDeckFilter = "all";
 
+const ALLOWED_CONTENT_TAGS = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "br", "a"]);
+const ALLOWED_HREF_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"]);
+
+function isSafeHref(href) {
+  if (!href) return false;
+
+  const trimmedHref = href.trim();
+  if (trimmedHref.startsWith("#") || trimmedHref.startsWith("/") || trimmedHref.startsWith("./") || trimmedHref.startsWith("../")) {
+    return true;
+  }
+
+  try {
+    return ALLOWED_HREF_PROTOCOLS.has(new URL(trimmedHref, window.location.href).protocol);
+  } catch (err) {
+    return false;
+  }
+}
+
+function sanitizeChapterContent(html) {
+  const template = document.createElement("template");
+  template.innerHTML = html || "";
+
+  const sanitizeNode = (node) => {
+    Array.from(node.childNodes).forEach(child => {
+      if (child.nodeType !== Node.ELEMENT_NODE) return;
+
+      const tagName = child.tagName.toLowerCase();
+      if (!ALLOWED_CONTENT_TAGS.has(tagName)) {
+        if (["script", "iframe", "object"].includes(tagName)) {
+          child.remove();
+          return;
+        }
+
+        sanitizeNode(child);
+        child.replaceWith(...Array.from(child.childNodes));
+        return;
+      }
+
+      Array.from(child.attributes).forEach(attr => {
+        const attrName = attr.name.toLowerCase();
+        const isSafeAnchorHref = tagName === "a" && attrName === "href" && isSafeHref(attr.value);
+
+        if (!isSafeAnchorHref) {
+          child.removeAttribute(attr.name);
+        }
+      });
+
+      sanitizeNode(child);
+    });
+  };
+
+  sanitizeNode(template.content);
+  return template.innerHTML;
+}
+
 // Lista de Tropas y Enemigos Estructurada (Para renderizado interactivo en el Mazo)
 const ENTITY_DECK = [
   {
@@ -252,18 +307,42 @@ function renderDashboard() {
     const chapterNumberStr = chapter.title.split('.')[0] || "0";
     const cleanTitle = chapter.title.substring(chapter.title.indexOf('.') + 1).trim();
 
-    card.innerHTML = `
-      <div class="card-number">Capítulo ${chapterNumberStr}</div>
-      <h3 class="dashboard-card-title">${cleanTitle}</h3>
-      <p class="dashboard-card-summary">${chapter.summary}</p>
-      <span class="card-action-link">
-        Examinar
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </span>
-    `;
+    const cardNumber = document.createElement("div");
+    cardNumber.className = "card-number";
+    cardNumber.textContent = `Capítulo ${chapterNumberStr}`;
+
+    const cardTitle = document.createElement("h3");
+    cardTitle.className = "dashboard-card-title";
+    cardTitle.textContent = cleanTitle;
+
+    const cardSummary = document.createElement("p");
+    cardSummary.className = "dashboard-card-summary";
+    cardSummary.textContent = chapter.summary;
+
+    const cardAction = document.createElement("span");
+    cardAction.className = "card-action-link";
+    cardAction.append(document.createTextNode("Examinar"));
+
+    const arrowIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrowIcon.setAttribute("viewBox", "0 0 24 24");
+    arrowIcon.setAttribute("width", "16");
+    arrowIcon.setAttribute("height", "16");
+    arrowIcon.setAttribute("fill", "none");
+    arrowIcon.setAttribute("stroke", "currentColor");
+    arrowIcon.setAttribute("stroke-width", "2.5");
+
+    const arrowLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    arrowLine.setAttribute("x1", "5");
+    arrowLine.setAttribute("y1", "12");
+    arrowLine.setAttribute("x2", "19");
+    arrowLine.setAttribute("y2", "12");
+
+    const arrowHead = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    arrowHead.setAttribute("points", "12 5 19 12 12 19");
+
+    arrowIcon.append(arrowLine, arrowHead);
+    cardAction.append(arrowIcon);
+    card.append(cardNumber, cardTitle, cardSummary, cardAction);
 
     card.addEventListener("click", () => openViewer(chapter.id));
 
@@ -327,12 +406,16 @@ function openViewer(id) {
   viewerCategoryTag.className = `viewer-category-tag tag-${chapter.category}`;
   
   // Renderizar contenido
-  viewerContent.innerHTML = `
-    <h1>${chapter.title}</h1>
-    <div class="viewer-text-body">
-      ${chapter.content}
-    </div>
-  `;
+  viewerContent.innerHTML = "";
+
+  const viewerTitle = document.createElement("h1");
+  viewerTitle.textContent = chapter.title;
+
+  const viewerTextBody = document.createElement("div");
+  viewerTextBody.className = "viewer-text-body";
+  viewerTextBody.innerHTML = sanitizeChapterContent(chapter.content);
+
+  viewerContent.append(viewerTitle, viewerTextBody);
 
   viewerOverlay.classList.add("open");
 }
@@ -427,13 +510,42 @@ function closeJsonModal() {
   jsonModalOverlay.classList.remove("open");
 }
 
-function copyJsonToClipboard() {
+async function copyJsonToClipboard() {
   const code = jsonCodePreview.innerText;
-  navigator.clipboard.writeText(code).then(() => {
-    showToast("¡Código copiado al grimorio físico!");
-  }).catch(err => {
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(code);
+      showToast("¡Código copiado al grimorio físico!");
+      return;
+    }
+
+    let copied = false;
+    const textarea = document.createElement("textarea");
+
+    try {
+      textarea.value = code;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+
+    if (copied) {
+      showToast("¡Código copiado al grimorio físico!");
+      return;
+    }
+
+    throw new Error("No clipboard copy method succeeded");
+  } catch (err) {
     console.error("Error al copiar", err);
-  });
+    showToast("No se pudo copiar el código. Selecciónalo manualmente.");
+  }
 }
 
 // Configurar escuchadores de eventos
