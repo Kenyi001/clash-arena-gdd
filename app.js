@@ -46,8 +46,44 @@ let activeChapterId = "";
 let searchQuery = "";
 let activeDeckFilter = "all";
 
-const ALLOWED_CONTENT_TAGS = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "br", "a"]);
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const ALLOWED_HTML_CONTENT_TAGS = new Set(["p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "br", "a", "div", "span", "table", "tr", "td"]);
+const ALLOWED_SVG_CONTENT_TAGS = new Set(["svg", "defs", "lineargradient", "stop", "rect", "text", "path", "line", "polyline", "polygon", "circle"]);
+const REMOVED_CONTENT_TAGS = new Set(["script", "iframe", "object", "foreignobject", "use"]);
 const ALLOWED_HREF_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"]);
+const ALLOWED_GLOBAL_CONTENT_ATTRS = new Set([
+  "class",
+  "id",
+  "viewbox",
+  "width",
+  "height",
+  "x",
+  "y",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "d",
+  "points",
+  "fill",
+  "stroke",
+  "stroke-width",
+  "stroke-dasharray",
+  "stroke-linecap",
+  "opacity",
+  "filter",
+  "font-family",
+  "font-size",
+  "font-weight",
+  "text-anchor",
+  "offset",
+  "stop-color"
+]);
+const UNSAFE_STYLE_PATTERN = /url\s*\(|expression|@import|javascript/i;
 
 function isSafeHref(href) {
   if (!href) return false;
@@ -64,6 +100,10 @@ function isSafeHref(href) {
   }
 }
 
+function isSafeStyle(style) {
+  return style && !UNSAFE_STYLE_PATTERN.test(style);
+}
+
 function sanitizeChapterContent(html) {
   const template = document.createElement("template");
   template.innerHTML = html || "";
@@ -73,12 +113,15 @@ function sanitizeChapterContent(html) {
       if (child.nodeType !== Node.ELEMENT_NODE) return;
 
       const tagName = child.tagName.toLowerCase();
-      if (!ALLOWED_CONTENT_TAGS.has(tagName)) {
-        if (["script", "iframe", "object"].includes(tagName)) {
-          child.remove();
-          return;
-        }
+      const isAllowedSvg = ALLOWED_SVG_CONTENT_TAGS.has(tagName) && child.namespaceURI === SVG_NAMESPACE;
+      const isAllowedHtml = ALLOWED_HTML_CONTENT_TAGS.has(tagName) && child.namespaceURI !== SVG_NAMESPACE;
 
+      if (REMOVED_CONTENT_TAGS.has(tagName)) {
+        child.remove();
+        return;
+      }
+
+      if (!isAllowedHtml && !isAllowedSvg) {
         sanitizeNode(child);
         child.replaceWith(...Array.from(child.childNodes));
         return;
@@ -87,8 +130,10 @@ function sanitizeChapterContent(html) {
       Array.from(child.attributes).forEach(attr => {
         const attrName = attr.name.toLowerCase();
         const isSafeAnchorHref = tagName === "a" && attrName === "href" && isSafeHref(attr.value);
+        const isSafeGlobalAttr = ALLOWED_GLOBAL_CONTENT_ATTRS.has(attrName);
+        const isSafeStyleAttr = attrName === "style" && isSafeStyle(attr.value);
 
-        if (!isSafeAnchorHref) {
+        if (attrName.startsWith("on") || (!isSafeAnchorHref && !isSafeGlobalAttr && !isSafeStyleAttr)) {
           child.removeAttribute(attr.name);
         }
       });
