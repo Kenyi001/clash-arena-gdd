@@ -501,6 +501,71 @@ const DEFAULT_GDD_DATABASE = [
         </div>
       </div>
     `
+  },
+  {
+    id: "razas_facciones",
+    title: "8. Razas y Facciones de la Ruina",
+    category: "concept",
+    summary: "Cuatro respuestas al Gran Olvido: la Corte Sepulcral archiva, el Verdín digiere, los Relojeros rebobinan y la Procesión quema. Asimetría real para que ningún 1v1 se repita.",
+    content: `
+      <h2>8.1 La Premisa: el Gran Olvido</h2>
+      <p>El mundo no fue destruido. Fue <strong>olvidado</strong>.</p>
+      <p>Las runas eran la memoria del mundo: cada río, cada nombre y cada muerto estaban escritos en el Canto Rúnico. Cuando el Canto se quebró —nadie recuerda cómo; esa fue la primera cosa que se olvidó— el mundo empezó a des-escribirse. Las ciudades perdieron sus nombres antes que sus murallas. Los muertos, su destino antes que sus huesos. Los ríos de fuego azul que cruzan las arenas son eso: <em>memoria cruda ardiendo a cielo abierto</em>.</p>
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Por qué esto importa al gameplay:</strong> sobre la ruina de lo que nadie recuerda, cuatro pueblos dieron cuatro respuestas a la misma pregunta — <em>¿qué haces cuando el mundo olvida?</em> Cada respuesta es una raza jugable, y cada una pelea, defiende y se siente distinto. La variedad del 1v1 no sale de más cartas: sale de identidades enfrentadas.</p>
+      </div>
+
+      <h2>8.2 Las Cuatro Respuestas</h2>
+
+      <h3>I. La Corte Sepulcral — "Archivar"</h3>
+      <p>Una burocracia de muertos que se negaron al olvido. No son villanos: son <strong>notarios</strong>. Cada esqueleto de la Corte lleva grabado en el fémur el nombre que logró salvar; cada Caballero de la Muerte custodia el expediente de una vida entera. Su necromancia no profana — <em>archiva</em>.</p>
+      <ul>
+        <li><strong>Ejército:</strong> la marea de hueso — unidades baratas, numerosas e incesantes (todo el catálogo actual del capítulo 7 pertenece a esta raza).</li>
+        <li><strong>Defensa:</strong> desgaste por capas — murallas, trampas de espinas y torres que cobran cada paso al invasor.</li>
+        <li><strong>Héroe:</strong> la <strong>Gran Archivista</strong> — cita a los caídos de vuelta al expediente (resurrección en área) y sella zonas del mapa.</li>
+        <li><strong>Tótems:</strong> <em>Contratos Lacrados</em> — pactos firmados antes de la batalla; romper el lacre (un uso) ejecuta la cláusula: una oleada extra, una barrera de hueso <em>temporal</em> que se desmorona en segundos, un embargo de cenizas al rival. Ningún contrato construye nada permanente: la cláusula expira.</li>
+      </ul>
+
+      <h3>II. El Verdín — "Digerir"</h3>
+      <p>El paisaje mismo, reclamando. Liquen, raíz y musgo que crecen sobre la ruina y la <strong>digieren</strong> despacio. Sus unidades son marañas andantes con pedazos de estatuas y armaduras incrustadas — restos a medio compostar. El Verdín no odia a nadie. El Verdín <em>composta</em>.</p>
+      <ul>
+        <li><strong>Ejército:</strong> propagación — sus <em>Criaturas-Nodo</em> son unidades como cualquier carta (se despliegan en zona autorizada, tienen HP, mueren): mientras viven, sueltan brotes que combaten. No es construcción: es invocación que camina. Controla territorio en vez de carriles.</li>
+        <li><strong>Defensa:</strong> la base es un jardín que rebrota — estructuras pre-construidas que se regeneran si el atacante no las remata.</li>
+        <li><strong>Héroe:</strong> el <strong>Injerto</strong> — un caballero a medio digerir que el Verdín usa de molde; donde pisa, brota.</li>
+        <li><strong>Tótems:</strong> <em>Semillas de Cráneo</em> — estallan en un matorral hostil <em>que se marchita solo</em> (un uso, efecto temporal — nunca una estructura).</li>
+      </ul>
+
+      <h3>III. Los Relojeros del Eco — "Rebobinar"</h3>
+      <p>Artesanos que capturan el último instante de los caídos y lo encierran en autómatas de cuerda. Cada constructo repite su instante en bucle: un soldado que siempre está a punto de ganar su último duelo, una madre que siempre está cerrando la puerta a tiempo. Los Relojeros no crean vida — <strong>rebobinan</strong> la que hubo.</p>
+      <ul>
+        <li><strong>Ejército:</strong> élite pesada — pocas unidades, enormes; perder una duele. Su instante define su función: el <em>Duelista</em> repite eternamente su última estocada, la <em>Portera</em> siempre está cerrando una puerta (escudo frontal).</li>
+        <li><strong>Debilidad explícita:</strong> lentos, predecibles y caros de dar cuerda — el enjambre los desborda y cada máquina perdida es un desastre de tempo. Ganan si eligen bien sus duelos, no por avanzar sin más.</li>
+        <li><strong>Defensa:</strong> modular mecánica — torres sobre rieles y engranajes que se reconfiguran entre asaltos.</li>
+        <li><strong>Héroe:</strong> la <strong>Cuerda Mayor</strong> — relojera que adelanta a sus máquinas (aceleración) o atrasa a los invasores (ralentización local).</li>
+        <li><strong>Tótems:</strong> <em>Llaves de un Solo Giro</em> — dar cuerda extra a una unidad la sobrecarga unos segundos… y la llave se rompe.</li>
+      </ul>
+
+      <h3>IV. La Procesión del Alba Falsa — "Quemar"</h3>
+      <p>Los últimos vivos. Peregrinos que siguen los ríos de fuego azul convencidos de que en alguna parte volverá a amanecer. Para obrar milagros queman recuerdos — <strong>los propios</strong>. Cada hechicera de la Procesión sabe exactamente qué olvidó a cambio de qué: el rostro de su hermana por una muralla en llamas. Nadie llega entero al alba.</p>
+      <ul>
+        <li><strong>Ejército:</strong> incursores veloces — golpear, cruzar, no detenerse jamás. El all-in como doctrina.</li>
+        <li><strong>Defensa:</strong> la más ligera del juego, pero no indefensa — menos torres y más astucia: <em>Lámparas Señuelo</em> que proyectan ejércitos falsos al invasor, y <em>Fuego de Vigilia</em> — cada estructura propia que cae deja una llama que castiga la zona. Defiende con engaño y contragolpe, no con muros.</li>
+        <li><strong>Héroe:</strong> la <strong>Portalámparas</strong> — corre por delante del ejército; quien cruza su luz, acelera.</li>
+        <li><strong>Tótems:</strong> <em>Reliquias Personales</em> — un anillo de boda, una carta sin enviar. Se queman (un uso) por milagros desproporcionados. El precio se nota en el retrato del héroe.</li>
+      </ul>
+
+      <h2>8.3 Asimetría y Variedad del 1v1</h2>
+      <table class="stats-table">
+        <tr><td class="stat-label">Corte Sepulcral</td><td class="stat-value">Archivar — horda de desgaste, defensa por capas. Perfil: atrición.</td></tr>
+        <tr><td class="stat-label">El Verdín</td><td class="stat-value">Digerir — propagación por nodos, base que rebrota. Perfil: control de mapa.</td></tr>
+        <tr><td class="stat-label">Relojeros del Eco</td><td class="stat-value">Rebobinar — élite pesada, defensa reconfigurable. Perfil: calidad sobre cantidad.</td></tr>
+        <tr><td class="stat-label">Procesión del Alba Falsa</td><td class="stat-value">Quemar — incursión veloz, defensa frágil. Perfil: tempo y riesgo.</td></tr>
+      </table>
+      <p>Cuatro razas producen <strong>6 cruces distintos</strong> (10 contando los espejos); sumado al plano defensivo propio y al mazo elegido, ningún duelo se repite. La <strong>Bandera de Comando</strong> (capítulo 1) es universal — misma regla para todos — pero cada ejército converge a su manera: la marea fluye, el Verdín brota hacia ella, las máquinas marchan, la Procesión corre.</p>
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Recomendación de lanzamiento:</strong> la historia pide cuatro respuestas; el balance pide paciencia. Lanzar con <strong>Corte, Verdín y Procesión</strong> (atrición / control / tempo: el triángulo más legible) y reservar a los <strong>Relojeros</strong> como la primera raza de temporada — el perfil "pocas unidades enormes contra bases enteras" es el más delicado de balancear.
+      </div>
+    `
   }
 ];
 
