@@ -4,24 +4,34 @@ const DEFAULT_GDD_DATABASE = [
     id: "vision_general",
     title: "1. Visión General y Concepto",
     category: "concept",
-    summary: "El concepto básico de Realms of Ruin: estrategia 1v1, control indirecto y temática de fantasía oscura gótica.",
+    summary: "La visión: la diversión táctica de un RTS clásico (Warcraft 3) con los controles táctiles de Clash of Clans — base pre-construida, ejércitos autónomos liderados por un héroe y la Bandera de Comando como único control.",
     content: `
       <h2>1.1 Resumen del Proyecto</h2>
-      <p><strong>Realms of Ruin: 1v1 Clash</strong> es un juego de estrategia en tiempo real para dispositivos móviles que fusiona la personalización táctica de bases de los RTS con la velocidad y combate dinámico de los juegos de cartas en arena. En combates 1v1 síncronos de 3 minutos, los jugadores despliegan ejércitos para destruir la base del rival mientras sus propias defensas pre-construidas intentan contener el asalto.</p>
-      
+      <p><strong>Realms of Ruin: 1v1 Clash</strong> es un juego de estrategia en tiempo real para móviles nacido de una idea concreta: recuperar la diversión táctica y competitiva de los RTS clásicos como <strong>Warcraft 3</strong>, eliminando lo único que los hace imposibles en móvil — sus controles. En duelos 1v1 síncronos de 3 minutos, cada jugador ataca la base del rival mientras sus propias defensas, pre-construidas antes de la batalla, contienen el asalto de forma autónoma.</p>
+
       <div class="note-box" style="border-left-color: var(--color-concept);">
         <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. Los mapas están compuestos por ruinas góticas, cementerios olvidados, ríos de fuego azul y defensas alimentadas por almas y runas nigrománticas.
       </div>
 
-      <h2>1.2 Pilares de Diseño</h2>
+      <h2>1.2 La Problemática y la Solución</h2>
+      <p>Un RTS tradicional exige seleccionar unidades, dar órdenes constantes y microgestionar — inviable en una pantalla táctil. La solución de Realms of Ruin es adoptar el <strong>lenguaje táctil de Clash of Clans</strong> y repartir el control entre tres capas:</p>
       <ul>
-        <li><strong>Control Indirecto y Despliegue Táctico:</strong> El combate se realiza mediante cartas. El jugador no mueve las unidades individualmente; en su lugar, las despliega estratégicamente en zonas permitidas del mapa y la IA de las tropas las guía hacia sus objetivos favoritos.</li>
-        <li><strong>Base Pre-construida Estratégica:</strong> Antes de la batalla, el jugador diseña el plano de su base (colocación de Torres Rúnicas, Murallas, Cañones Necróticos y Trampas de Espinas). Durante la partida, esta base se defiende de forma autónoma.</li>
-        <li><strong>Duelos Rápidos de Alta Intensidad:</strong> Duelos frenéticos de 3 minutos con generación acelerada de recursos en el último minuto y muerte súbita basada en daño.</li>
+        <li><strong>Tú decides QUÉ y CUÁNDO:</strong> eliges qué unidades desplegar, dónde soltarlas y en qué momento — con un simple tap. Cero micromanagement.</li>
+        <li><strong>Las unidades deciden CÓMO:</strong> pathfinding por campos de flujo y auto-targeting determinista (ver capítulo 3). Una vez desplegadas, se dirigen y combaten solas.</li>
+        <li><strong>La Bandera de Comando decide HACIA DÓNDE:</strong> el único control táctico en batalla. Plantas la bandera en un punto del mapa y tus unidades convergen hacia él — inspirada en el comandante Stukov y sus infestados del cooperativo de StarCraft 2. Reposicionarla es tu forma de dirigir la ofensiva sin tocar una sola unidad.</li>
       </ul>
 
-      <h2>1.3 Público Objetivo</h2>
-      <p>Jugadores de móviles competitivos que disfrutan de títulos como Clash Royale y Clash of Clans, pero que buscan una ambientación más madura, oscura y gótica, con un nivel superior de personalización defensiva antes del combate.</p>
+      <h2>1.3 Pilares de Diseño</h2>
+      <ul>
+        <li><strong>Diversión Ante Todo:</strong> cada mecánica se valida contra una pregunta: ¿hace la partida más divertida? Si una capa de complejidad no aporta diversión táctica, se corta.</li>
+        <li><strong>Fácil de Controlar, Profundo de Dominar:</strong> tap para desplegar y una bandera para dirigir; la profundidad emerge de qué despliegas, dónde y cuándo — no de la velocidad de tus dedos.</li>
+        <li><strong>Base Pre-construida Estratégica:</strong> el plano defensivo (Torres Rúnicas, Murallas, Cañones Necróticos, Trampas) se diseña ANTES de la batalla. Durante el duelo no se construye: tu base ya está lista y se defiende sola.</li>
+        <li><strong>El Héroe al Frente:</strong> tu primera y más importante decisión de despliegue. El héroe lidera el ejército con habilidades activas, y los <strong>Tótems consumibles</strong> — recursos que se gastan en batalla — permiten jugadas decisivas de un solo uso.</li>
+        <li><strong>Duelos Rápidos de Alta Intensidad:</strong> 3 minutos, generación acelerada de recursos en el último minuto y muerte súbita basada en daño. Móvil primero: una partida cabe en cualquier pausa.</li>
+      </ul>
+
+      <h2>1.4 Público Objetivo</h2>
+      <p>Dos audiencias que convergen: veteranos de <strong>Warcraft 3</strong> y los RTS clásicos que extrañan esa cultura competitiva pero juegan hoy en el móvil, y jugadores de <strong>Clash of Clans / Clash Royale</strong> que dominan el lenguaje táctil y buscan una ambientación más madura, oscura y gótica con mayor profundidad táctica.</p>
     `
   },
   {
