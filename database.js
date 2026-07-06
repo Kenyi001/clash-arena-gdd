@@ -520,7 +520,7 @@ const DEFAULT_GDD_DATABASE = [
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 2 Cenizas</span>
               <span><strong>HP:</strong> 260</span>
-              <span><strong>Daño:</strong> 68/s</span>
+              <span><strong>Daño:</strong> 40/s</span>
             </div>
           </div>
         </div>
@@ -617,7 +617,7 @@ const DEFAULT_GDD_DATABASE = [
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 3 Cenizas</span>
               <span><strong>HP:</strong> 220</span>
-              <span><strong>Daño:</strong> 420 golpe</span>
+              <span><strong>Daño:</strong> 200 cada 4s</span>
             </div>
           </div>
         </div>
@@ -741,7 +741,7 @@ const DEFAULT_GDD_DATABASE = [
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 2 Cenizas</span>
               <span><strong>HP:</strong> 240</span>
-              <span><strong>Daño:</strong> 92/s edificios</span>
+              <span><strong>Daño:</strong> 56/s edificios</span>
             </div>
           </div>
         </div>
@@ -802,7 +802,7 @@ const DEFAULT_GDD_DATABASE = [
             <p class="gdd-entity-desc">Objeto íntimo de un peregrino. Al romperse concede una curación o descarga masiva e inmediata, desproporcionada para su coste.</p>
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 5 Cenizas</span>
-              <span><strong>Uso Único:</strong> Curación o daño masivo</span>
+              <span><strong>Uso Único:</strong> Cura 500 HP en área o inflige 350 de daño en área</span>
               <span><strong>Duración:</strong> Instantánea</span>
             </div>
           </div>
