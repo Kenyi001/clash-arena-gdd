@@ -617,6 +617,43 @@ const DEFAULT_GDD_DATABASE = [
           </div>
         </div>
 
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-verdin-espora-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#14532d" />
+                  <stop offset="100%" stop-color="#4ade80" />
+                </linearGradient>
+                <linearGradient id="grad-verdin-espora-bone" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5f5dc" />
+                  <stop offset="100%" stop-color="#d6d3b1" />
+                </linearGradient>
+              </defs>
+              <path d="M32 54 Q34 22 54 18 Q76 28 68 58 Q60 82 38 76 Q28 68 32 54 Z" fill="url(#grad-verdin-espora-shell)" stroke="#f5f5dc" stroke-width="2"/>
+              <path d="M42 30 Q54 18 66 34 Q58 28 48 38 Q42 44 34 42" fill="url(#grad-verdin-espora-bone)" stroke="#14532d" stroke-width="2"/>
+              <circle cx="44" cy="54" r="4" fill="#052e16"/>
+              <circle cx="58" cy="50" r="5" fill="#052e16"/>
+              <circle cx="48" cy="66" r="3" fill="#4ade80"/>
+              <path d="M28 78 Q44 70 58 82 Q70 72 82 78" fill="none" stroke="#f5f5dc" stroke-width="4" stroke-linecap="round"/>
+              <path d="M70 42 Q82 36 90 44 M68 54 Q84 54 92 62 M34 48 Q20 44 14 52" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+              <circle cx="90" cy="44" r="3" fill="#f5f5dc" opacity="0.75"/>
+              <circle cx="92" cy="62" r="2" fill="#f5f5dc" opacity="0.75"/>
+              <circle cx="14" cy="52" r="2" fill="#f5f5dc" opacity="0.75"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Espora Errante</h4>
+            <p class="gdd-entity-role">A Distancia • Veneno</p>
+            <p class="gdd-entity-desc">Vaina flotante que se arrastra despacio y lanza esporas tóxicas a distancia, dañando en área a quien las respira.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 3 Cenizas</span>
+              <span><strong>HP:</strong> 300</span>
+              <span><strong>Daño:</strong> 40/s área</span>
+            </div>
+          </div>
+        </div>
+
         <div class="gdd-entity-card totem">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
@@ -739,6 +776,42 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 1,050</span>
               <span><strong>Daño:</strong> 48/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-eco-centinela-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+                <linearGradient id="grad-eco-centinela-bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+              <rect x="38" y="28" width="28" height="42" rx="6" fill="url(#grad-eco-centinela-brass)" stroke="#fbbf24" stroke-width="2"/>
+              <circle cx="52" cy="38" r="10" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+              <circle cx="52" cy="38" r="4" fill="#1f1308"/>
+              <line x1="64" y1="44" x2="90" y2="44" stroke="url(#grad-eco-centinela-bolt)" stroke-width="7" stroke-linecap="round"/>
+              <polygon points="90,38 98,44 90,50" fill="#fbbf24"/>
+              <path d="M42 70 L30 88 M62 70 L74 88" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+              <path d="M34 48 L22 42 M34 58 L20 62" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+              <polyline points="42,28 52,18 62,28" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              <line x1="52" y1="18" x2="52" y2="10" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Centinela de Resorte</h4>
+            <p class="gdd-entity-role">A Distancia • Precisión</p>
+            <p class="gdd-entity-desc">Autómata de cañón único que dispara pernos de reloj con cadencia perfectamente regular, nunca errando el compás.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 3 Cenizas</span>
+              <span><strong>HP:</strong> 280</span>
+              <span><strong>Daño:</strong> 45/s</span>
             </div>
           </div>
         </div>
@@ -867,6 +940,41 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 260</span>
               <span><strong>Daño:</strong> 115 área</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-corredora-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#312e81" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </linearGradient>
+                <linearGradient id="grad-alba-corredora-flame" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M36 74 Q42 24 58 34 Q66 52 58 76 Q48 84 36 74 Z" fill="url(#grad-alba-corredora-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="48" cy="34" r="7" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <line x1="60" y1="44" x2="78" y2="28" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M78 16 Q66 30 78 44 Q90 30 78 16 Z" fill="url(#grad-alba-corredora-flame)" stroke="#e0e7ff" stroke-width="2"/>
+              <path d="M38 74 L22 88 M56 76 L78 84" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M30 50 L16 42 M34 60 L18 64" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+              <path d="M12 82 Q34 72 54 82 Q72 92 92 80" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
+              <polyline points="44,48 50,56 58,48" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Corredora de Antorcha</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Veloz</p>
+            <p class="gdd-entity-desc">Peregrina barata y velocísima que deja tras de sí una breve estela de luz; las tropas propias que la cruzan aceleran un instante.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>HP:</strong> 180</span>
+              <span><strong>Daño:</strong> 30/s</span>
             </div>
           </div>
         </div>
