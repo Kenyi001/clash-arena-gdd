@@ -91,7 +91,7 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
         <tr>
           <td class="stat-label">Cristales de Éter Oscuro</td>
-          <td class="stat-value">Se extraen en zonas de conflicto del mapa. Permiten lanzar hechizos devastadores (ej: Lluvia de Fuego Azul) o invocar héroes caídos.</td>
+          <td class="stat-value">Se extraen en zonas de conflicto del mapa. Permiten lanzar hechizos devastadores (ej: Lluvia de Fuego Azul).</td>
         </tr>
       </table>
 
@@ -100,7 +100,7 @@ const DEFAULT_GDD_DATABASE = [
       </div>
 
       <h2>2.4 Colección y Mejoras</h2>
-      <p>Los jugadores coleccionan cartas de tropas y hechizos, así como planos de defensas para su base. Al abrir cofres obtenidos en PvP, adquieren **Runas de Sangre** para subir el nivel de sus estructuras o tropas, incrementando el daño de sus cañones góticos y los puntos de vida de sus guerreros espectrales.</p>
+      <p>Los jugadores coleccionan cartas de tropas y hechizos, así como planos de defensas para su base. Al abrir cofres obtenidos en PvP, adquieren <strong>Runas de Sangre</strong> para subir el nivel de sus estructuras o tropas, incrementando el daño de sus cañones góticos y los puntos de vida de sus guerreros espectrales.</p>
       <p>La complejidad del mazo y del ejército disponible se desbloquea de forma progresiva mediante el <strong>Rango de Mando</strong>. Cada nuevo rango introduce más opciones tácticas sin saturar al jugador durante sus primeros duelos.</p>
     `
   },
@@ -108,9 +108,9 @@ const DEFAULT_GDD_DATABASE = [
     id: "pvp_combate",
     title: "3. Sistema Multijugador (PvP)",
     category: "pvp_pve",
-    summary: "Detalles del sistema de combate 1vs1, zonas de invocación y reglas del asalto.",
+    summary: "Detalles del sistema de combate 1v1, zonas de invocación y reglas del asalto.",
     content: `
-      <h2>3.1 Reglas del Enfrentamiento 1vs1</h2>
+      <h2>3.1 Reglas del Enfrentamiento 1v1</h2>
       <p>Al iniciar la partida, el mapa se divide en dos campos simétricos. En tu mitad se renderiza tu base pre-diseñada. En la mitad superior se encuentra la base del oponente. Un río de energía espiritual separa ambos territorios, conectados únicamente por dos puentes rúnicos.</p>
 
       <div class="note-box" style="border-left-color: var(--color-pvp);">
@@ -128,7 +128,7 @@ const DEFAULT_GDD_DATABASE = [
       <h2>3.2 IA de Unidades: Selección de Objetivos (Targeting)</h2>
       <p>El comportamiento y trayectoria de las tropas desplegadas está regido por un conjunto de reglas deterministas que los jugadores pueden manipular tácticamente:</p>
       <ul>
-        <li><strong>Prioridad por Favoritos:</strong> Las unidades tienen un objetivo predefinido. Los <em>Caballeros de la Muerte</em> y <em>Nigromantes</em> buscan el objetivo enemigo más cercano (unidades o edificios). Sin embargo, ciertas tropas pesadas o de asedio priorizan **únicamente edificios**, ignorando por completo el fuego de las tropas defensoras hasta golpear las estructuras.</li>
+        <li><strong>Prioridad por Favoritos:</strong> Las unidades tienen un objetivo predefinido. Los <em>Caballeros de la Muerte</em> y <em>Nigromantes</em> buscan el objetivo enemigo más cercano (unidades o edificios). Sin embargo, ciertas tropas pesadas o de asedio priorizan <strong>únicamente edificios</strong>, ignorando por completo el fuego de las tropas defensoras hasta golpear las estructuras.</li>
         <li><strong>Umbral de Visión (Sight Range):</strong> Cada tropa posee un radio de detección rúnica. Si un enemigo entra en este radio, la tropa fijará su objetivo en él. Si el objetivo sale del radio o es destruido, la tropa reevaluará el mapa para seleccionar el siguiente objetivo más cercano.</li>
         <li><strong>Estrategias de "Pulling" (Tirón):</strong> Los jugadores avanzados aprovechan esta heurística de proximidad. Al desplegar tropas o cartas baratas como cebo en el centro del mapa, pueden "atraer" a una tropa atacante pesada enemiga fuera de su carril original, distrayéndola para que sea eliminada por las torres del Ayuntamiento.</li>
       </ul>
@@ -228,9 +228,9 @@ const DEFAULT_GDD_DATABASE = [
       <div class="note-box" style="border-left-color: var(--color-tech);">
         <strong>El Desafío de la Sincronización Móvil:</strong> El juego se ejecuta tanto en dispositivos iOS (ARM) como Android (diversos procesadores ARM y x86). Los cálculos matemáticos de punto flotante estándar de los procesadores varían sutilmente a nivel de hardware, lo que provocaría que un Caballero de la Muerte se desplace una fracción de píxel diferente en cada teléfono, causando desincronizaciones críticas del estado de batalla tras unos segundos.
       </div>
-      <p>Para resolver esto, Realms of Ruin utiliza un motor físico y matemático de **Punto Fijo (Fixed-Point Math)** en lugar de números flotantes (float). Todas las posiciones, colisiones, rangos de ataque y daño se calculan utilizando enteros puros con una resolución fija (por ejemplo, multiplicando los floats por 1000 internamente). Esto garantiza determinismo puro y absoluto: la simulación matemática de la IA en el servidor y en ambos dispositivos da exactamente el mismo resultado bit por bit.</p>
+      <p>Para resolver esto, Realms of Ruin utiliza un motor físico y matemático de <strong>Punto Fijo (Fixed-Point Math)</strong> en lugar de números flotantes (float). Todas las posiciones, colisiones, rangos de ataque y daño se calculan utilizando enteros puros con una resolución fija (por ejemplo, multiplicando los floats por 1000 internamente). Esto garantiza determinismo puro y absoluto: la simulación matemática de la IA en el servidor y en ambos dispositivos da exactamente el mismo resultado bit por bit.</p>
 
-      <h2>5.3 Diagrama de Flujo de Red (Sincronización Síncrona 1vs1)</h2>
+      <h2>5.3 Diagrama de Flujo de Red (Sincronización Síncrona 1v1)</h2>
       <p>El siguiente flujo ilustra cómo se coordinan las acciones de cartas, mitigando la latencia en tiempo real sin desincronizar la posición de las unidades:</p>
 
       <div class="diagram-container">
@@ -362,7 +362,7 @@ const DEFAULT_GDD_DATABASE = [
           <div class="gdd-entity-info">
             <h4>Caballero de la Muerte</h4>
             <p class="gdd-entity-role">Cuerpo a Cuerpo • Tanque</p>
-            <p class="gdd-entity-desc">Clad en armadura rúnica pesada. Ataca lentamente con un mandoble impregnado de fuego azul y bloquea proyectiles.</p>
+            <p class="gdd-entity-desc">Cubierto por armadura rúnica pesada. Ataca lentamente con un mandoble impregnado de fuego azul y bloquea proyectiles.</p>
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 1,100</span>
@@ -855,11 +855,11 @@ const DEFAULT_GDD_DATABASE = [
           <div class="gdd-entity-info">
             <h4>Duende Saqueador</h4>
             <p class="gdd-entity-role">Veloz • Ladrón de Éter</p>
-            <p class="gdd-entity-desc">Se escabulle en las sombras. Ignora a tus guerreros y corre directamente a robar el éter acumulado de tus Extractores.</p>
+            <p class="gdd-entity-desc">Se escabulle en las sombras. Ignora a tus guerreros y corre directamente a robar tus Cristales de Éter Oscuro acumulados.</p>
             <div class="gdd-entity-stats">
               <span><strong>Dificultad:</strong> Baja</span>
               <span><strong>Velocidad:</strong> Muy Rápida</span>
-              <span><strong>Objetivo:</strong> Almacenes</span>
+              <span><strong>Objetivo:</strong> Recursos</span>
             </div>
           </div>
         </div>
