@@ -184,10 +184,10 @@ const DEFAULT_GDD_DATABASE = [
     id: "pila_tecnologica",
     title: "5. Pila Tecnológica y Arquitectura",
     category: "tech",
-    summary: "Netcode síncrono para despliegue de cartas, bases de datos y simulación en servidor.",
+    summary: "Netcode síncrono para despliegue de cartas, héroe, Bandera de Comando, tótems, bases de datos y simulación en servidor.",
     content: `
       <h2>5.1 Arquitectura del Servidor y Cliente</h2>
-      <p>Para garantizar una sincronización fluida del despliegue de cartas y el movimiento de la inteligencia artificial de las tropas, se propone la siguiente pila:</p>
+      <p>Para garantizar una sincronización fluida del despliegue de cartas, la Bandera de Comando, la activación de Tótems y el movimiento de la inteligencia artificial de las tropas, se propone la siguiente pila:</p>
       
       <table class="stats-table">
         <tr>
@@ -196,7 +196,7 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
         <tr>
           <td class="stat-label">Netcode de Combate</td>
-          <td class="stat-value">Servidor de simulación autoritativa basado en <strong>Go (Golang)</strong>. Dado que las tropas se mueven de forma autónoma tras ser desplegadas, el servidor solo necesita recibir el evento de "Carta Desplegada en Coordenadas X/Y" y simular el movimiento de la IA de forma idéntica en ambos clientes con sincronización de ticks de 30Hz.</td>
+          <td class="stat-value">Servidor de simulación autoritativa basado en <strong>Go (Golang)</strong>. Dado que las tropas se mueven de forma autónoma tras ser desplegadas, el servidor solo necesita recibir eventos como "Carta Desplegada en Coordenadas X/Y", "Bandera de Comando Activada en Coordenadas X/Y" y "Tótem Activado", procesándolos con el mismo modelo de tick determinista para simular el movimiento de la IA de forma idéntica en ambos clientes con sincronización de ticks de 30Hz.</td>
         </tr>
         <tr>
           <td class="stat-label">Matchmaking y Colas</td>
@@ -204,7 +204,7 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
         <tr>
           <td class="stat-label">Base de Datos</td>
-          <td class="stat-value"><strong>PostgreSQL</strong> para almacenar de forma segura las plantillas de base de los usuarios, niveles de cartas del mazo e historial de compras.</td>
+          <td class="stat-value"><strong>PostgreSQL</strong> para almacenar de forma segura las plantillas de base de los usuarios, niveles de cartas del mazo, progresión del héroe, raza seleccionada, loadout de tótems e historial de compras.</td>
         </tr>
       </table>
 
