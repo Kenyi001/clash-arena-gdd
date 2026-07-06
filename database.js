@@ -885,7 +885,7 @@ const DEFAULT_GDD_DATABASE = [
           </div>
         </div>
 
-        <!-- Tarjeta 6: Señor de la Ceniza (Jefe) -->
+        <!-- Tarjeta 6: El Rey de las Cenizas (Jefe) -->
         <div class="gdd-entity-card enemy">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
@@ -911,7 +911,7 @@ const DEFAULT_GDD_DATABASE = [
             </svg>
           </div>
           <div class="gdd-entity-info">
-            <h4>Señor de la Ceniza</h4>
+            <h4>El Rey de las Cenizas</h4>
             <p class="gdd-entity-role">Jefe de Área • Nigromante Supremo</p>
             <p class="gdd-entity-desc">El comandante supremo de la campaña. Dispara proyectiles oscuros y resucita esqueletos cada 15 segundos.</p>
             <div class="gdd-entity-stats">
