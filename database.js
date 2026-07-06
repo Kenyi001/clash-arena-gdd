@@ -983,6 +983,37 @@ const DEFAULT_GDD_DATABASE = [
         <li><strong>Relojeros del Eco:</strong> talleres donde los relojes tartamudean la misma hora imposible y forjas de latón silenciosas. Sus barrios culturales no rugen: contienen la respiración, como si una campanada atrasada pudiera romper todos los cuerpos de cuerda.</li>
         <li><strong>Procesión del Alba Falsa:</strong> caminos, puentes y fronteras crepusculares mirando siempre a un horizonte que promete amanecer. Sus campamentos raramente parecen hogar; son pausas con lámparas, ruedas listas y canciones incompletas para seguir andando antes de que la luz admita su mentira.</li>
       </ul>
+
+      <h2>8.6 Reliquias Aceptadas, Reliquias Negadas y Devotos Humanos</h2>
+      <p>Las cuatro razas toleran objetos que llaman prueba, herramienta o carga heredada. También esconden prácticas que sus propios guardianes niegan con demasiada rapidez. Alrededor de ambas cosas crecen humanos que sirven sin pertenecer del todo.</p>
+
+      <h3>Corte Sepulcral</h3>
+      <ul>
+        <li><strong>Reliquia aceptada — las Láminas del Nombre Enterrado:</strong> bajo archivos donde no entra el sol se guardan láminas enterradas con una escritura que los jueces llaman verdadera. Nadie fuera de la Corte ha leído el conjunto completo, pero se dice que prueban su misión de archivar lo que el mundo insiste en olvidar.</li>
+        <li><strong>Reliquia renegada — las Láminas Gemelas de Ceniza:</strong> dos piezas casi idénticas fueron presentadas antaño como auténticas y luego expuestas como falsificación. La Corte ordenó borrarlas del registro, aunque escribas heréticos aún las copian a puerta cerrada, convencidos de que una mentira perfecta puede custodiar otra verdad.</li>
+        <li><strong>Clero humano — los Notarios Vivos:</strong> humanos que juran copiar actas que nunca terminarán de leer. Envejecen entre márgenes, sellos fríos y testigos ausentes; algunos olvidan su nombre antes que la fórmula ajena.</li>
+      </ul>
+
+      <h3>El Verdín</h3>
+      <ul>
+        <li><strong>Reliquia aceptada — la Piedra-que-Ve bajo Raíz:</strong> una piedra opaca, húmeda aun en sequía, se usa para traducir el habla de raíces y hongos. Los ancianos no aseguran que vea; dicen que escucha hacia abajo, donde la tierra responde sin voz.</li>
+        <li><strong>Reliquia renegada — la Capucha de la Piedra Ciega:</strong> hay curanderos que esconden una piedra semejante dentro de una capucha o sombrero y murmuran traducciones al aire. Los ancianos del Verdín prohíben esa práctica como superstición de charlatanes, aunque nadie explica por qué confiscan las capuchas con tanto cuidado.</li>
+        <li><strong>Clero humano — los Injertados:</strong> herbolarios que permiten al Verdín marcarles la piel con pequeñas raíces. Son mitad devotos, mitad recipientes; ofrecen ungüentos, mapas de humedad y silencios largos cuando alguien pregunta por su pulso.</li>
+      </ul>
+
+      <h3>Relojeros del Eco</h3>
+      <ul>
+        <li><strong>Reliquia aceptada — el Orbe de la Falta Primera:</strong> una esfera suspendida en aros de latón no señala el norte. Gira hacia la carencia más urgente de quien la porta: agua, sueño, perdón, una llave perdida o una palabra rota. Los Relojeros la consultan poco, pues toda respuesta exacta exige obediencia.</li>
+        <li><strong>Reliquia renegada — el Péndulo del Tributo Quieto:</strong> viejos inventarios hablan de un péndulo que exigía un tributo de sangre para no detenerse. Los Relojeros niegan seguir usando tal mecanismo y clasifican esas notas como rumor histórico, error de taller o metáfora mal fechada. Aun así, ciertas salas mantienen un gancho vacío donde nada debería oscilar.</li>
+        <li><strong>Clero humano — los Guardacuerda:</strong> aprendices humanos que dan cuerda a los autómatas y guardan ritos de silencio. No interpretan el metal; lo atienden, y no preguntan qué despierta cuando una llave gira demasiado suave.</li>
+      </ul>
+
+      <h3>Procesión del Alba Falsa</h3>
+      <ul>
+        <li><strong>Reliquia aceptada — el Filo del Primer Peregrino:</strong> la Procesión conserva un arma mellada atribuida al primero que intentó alcanzar el alba verdadera. Unos la veneran como brújula de hierro; otros dicen que su borde apunta siempre al horizonte equivocado.</li>
+        <li><strong>Reliquia renegada — la Guerra del Coro Velado:</strong> ciertos cantares susurran que los miembros del Coro Olvidado guerrearon entre sí antes de que el mundo existiera. Los predicadores de la Procesión se niegan a confirmarlo, aunque sus lámparas proyecten sombras que parecen discutir.</li>
+        <li><strong>Clero humano — los Portalámparas Menores:</strong> peregrinos humanos que caminan delante del ejército con luces pequeñas y pasos quebrados. Preparan puentes, anuncian campamentos y quizá no vean jamás el alba prometida; aun así, cargan la lámpara como si dependiera de su brazo.</li>
+      </ul>
     `
   }
 ];
