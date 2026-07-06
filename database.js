@@ -10,7 +10,7 @@ const DEFAULT_GDD_DATABASE = [
       <p><strong>Realms of Ruin: 1v1 Clash</strong> es un juego de estrategia en tiempo real para móviles nacido de una idea concreta: recuperar la diversión táctica y competitiva de los RTS clásicos como <strong>Warcraft 3</strong>, eliminando lo único que los hace imposibles en móvil — sus controles. En duelos 1v1 síncronos de 3 minutos, cada jugador ataca la base del rival mientras sus propias defensas, pre-construidas antes de la batalla, contienen el asalto de forma autónoma.</p>
 
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. Los mapas están compuestos por ruinas góticas, cementerios olvidados, ríos de fuego azul y defensas alimentadas por almas y runas nigrománticas.
+        <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. Los mapas están compuestos por ruinas góticas, cementerios olvidados, ríos de fuego azul y defensas que cada facción interpreta con sus propios rituales, reliquias y runas.
       </div>
 
       <h2>1.2 La Problemática y la Solución</h2>
@@ -38,7 +38,7 @@ const DEFAULT_GDD_DATABASE = [
     id: "bucle_principal",
     title: "2. Bucle de Juego Principal (Core Loop)",
     category: "gameplay",
-    summary: "Construcción defensiva pre-partida, combate con mazo de cartas y ciclo de recompensas.",
+    summary: "Construcción defensiva pre-partida, combate con mazo de cartas, héroe, Bandera de Comando y tótems, más ciclo de recompensas.",
     content: `
       <h2>2.1 El Ciclo del Comandante de las Sombras</h2>
       <p>El bucle de juego principal entrelaza la gestión de la base y la colección de cartas de combate:</p>
@@ -285,10 +285,10 @@ const DEFAULT_GDD_DATABASE = [
     id: "catalogo_unidades",
     title: "7. Catálogo de Tropas y Enemigos",
     category: "gameplay",
-    summary: "Fichas técnicas y estadísticas del ejército espectral del jugador y los esbirros oscuros del PvE.",
+    summary: "Fichas técnicas y estadísticas de las 4 razas jugables y los enemigos oscuros del PvE.",
     content: `
       <h2>7.1 Ejércitos Espectrales (Temática Rúnica y Gótica)</h2>
-      <p>Las tropas y enemigos en Realms of Ruin están diseñados bajo la estética de magia nigromántica, almas en pena y fuego rúnico. A continuación se presentan las cartas de tropas básicas y los enemigos de la campaña PvE:</p>
+      <p>El catálogo reúne tropas de las 4 razas jugables —Corte Sepulcral, El Verdín, Relojeros del Eco y Procesión del Alba Falsa— junto con los enemigos de la campaña PvE, todos filtrados por la estética oscura y rúnica de Realms of Ruin:</p>
 
       <h3>Cartas de Tropas Básicas (Jugador)</h3>
       <div class="gdd-entity-grid">
@@ -917,7 +917,7 @@ const DEFAULT_GDD_DATABASE = [
       <h3>I. La Corte Sepulcral — "Archivar"</h3>
       <p>Una burocracia de muertos que se negaron al olvido. No son villanos: son <strong>notarios</strong>. Cada esqueleto de la Corte lleva grabado en el fémur el nombre que logró salvar; cada Caballero de la Muerte custodia el expediente de una vida entera. Su necromancia no profana — <em>archiva</em>.</p>
       <ul>
-        <li><strong>Ejército:</strong> la marea de hueso — unidades baratas, numerosas e incesantes (todo el catálogo actual del capítulo 7 pertenece a esta raza).</li>
+        <li><strong>Ejército:</strong> la marea de hueso — unidades baratas, numerosas e incesantes (el catálogo del capítulo 7 incluye fichas de las 4 razas, cada una en su propia sección).</li>
         <li><strong>Defensa:</strong> desgaste por capas — murallas, trampas de espinas y torres que cobran cada paso al invasor.</li>
         <li><strong>Héroe:</strong> la <strong>Gran Archivista</strong> — cita a los caídos de vuelta al expediente (resurrección en área) y sella zonas del mapa.</li>
         <li><strong>Tótems:</strong> <em>Contratos Lacrados</em> — pactos firmados antes de la batalla; romper el lacre (un uso) ejecuta la cláusula: una oleada extra, una barrera de hueso <em>temporal</em> que se desmorona en segundos, un embargo de cenizas al rival. Ningún contrato construye nada permanente: la cláusula expira.</li>
