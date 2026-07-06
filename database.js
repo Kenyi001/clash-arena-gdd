@@ -142,16 +142,41 @@ const DEFAULT_GDD_DATABASE = [
     id: "pve_campana",
     title: "4. Modo Campaña (PvE)",
     category: "pvp_pve",
-    summary: "Asaltos a catacumbas de jefes nigrománticos y desafíos de rompecabezas tácticos.",
+    summary: "Campaña PvE en cuatro actos para la Corte Sepulcral, el Verdín, los Relojeros del Eco y la Procesión del Alba Falsa, con jefes, reliquias y puzzles propios.",
     content: `
       <h2>4.1 Campaña: "Las Tierras Baldías del Caos"</h2>
-      <p>Una campaña interactiva para un jugador diseñada para enseñar estrategias de contra-ataque y farmear runas de mejora. El jugador asedia castillos oscuros pre-diseñados con configuraciones defensivas extremas gobernadas por la inteligencia artificial.</p>
-      
-      <h3>Modos de Desafío PvE:</h3>
+      <p>La campaña PvE conserva las <strong>Tierras Baldías del Caos</strong> como marco general: una franja de ruinas donde los cuatro pueblos del capítulo 8 dejaron fortalezas, reliquias y errores que todavía combaten. Cada acto enseña al jugador a leer una estética táctica distinta, con bases pre-diseñadas, jefes de arena completa y recompensas de runas ligadas a su facción.</p>
+
+      <h3>Acto I — Corte Sepulcral</h3>
+      <p>El jugador entra en tribunales hundidos y cámaras de acta donde la muerte no interrumpe ningún proceso. El jefe es <strong>El Rey de las Cenizas</strong>, antiguo juez que se condenó a sí mismo a archivar para siempre. No gobierna como monarca, sino como sentencia ambulante: un eco corrompido de la obsesión de la Corte por registrar, sellar y preservar. Sus salas dejan rastros de un escriba inmóvil que quizá precede a la propia Corte, un guiño al rumor del Coro sin confirmarlo.</p>
       <ul>
-        <li><strong>Purgatorio de Jefes:</strong> Batallas donde la base enemiga está defendida por un Héroe Jefe masivo (ej: El Rey de las Cenizas) que cuenta con habilidades activas que afectan a toda la arena de juego.</li>
-        <li><strong>Defensa de Reliquia:</strong> En lugar de asediar, el jugador debe defender una reliquia en el centro del mapa de oleadas infinitas de la plaga durante 4 minutos.</li>
-        <li><strong>Puzzles Rúnicos:</strong> Desafíos con cartas fijas en mano y coste de cenizas limitado. El jugador debe encontrar la combinación de despliegue exacta para destruir una torre defensiva específica.</li>
+        <li><strong>Purgatorio de Jefes:</strong> el Rey marca unidades con edictos funerarios; si no se rompe el sello a tiempo, la sentencia cae sobre todo el carril.</li>
+        <li><strong>Defensa de Reliquia:</strong> proteger el <em>Sello del Primer Pacto</em> ante oleadas de testigos muertos que intentan reabrir casos cerrados.</li>
+        <li><strong>Puzzles Rúnicos:</strong> cartas fijas para destruir torres-notaría en el orden legal correcto, anulando capas de defensa por precedente.</li>
+      </ul>
+
+      <h3>Acto II — El Verdín</h3>
+      <p>Los templos-jardín aparecen cubiertos de liquen, raíces y piedra blanda. El jefe es <strong>la Espora Madre</strong>, primer nodo del que brotaron todas las Criaturas-Nodo, ahora descomunal, feral y hambrienta de mapa. Su cuerpo recuerda una versión salvaje del milagro que hizo posible el Primer Injerto: la vida no sana una herida, la convierte en patrón reproducible.</p>
+      <ul>
+        <li><strong>Purgatorio de Jefes:</strong> la Espora Madre planta nodos que regeneran defensas y expulsan nubes tóxicas si el jugador no los poda rápido.</li>
+        <li><strong>Defensa de Reliquia:</strong> defender un corazón vegetal sellado en resina mientras oleadas de esporas intentan germinar encima de la reliquia.</li>
+        <li><strong>Puzzles Rúnicos:</strong> cenizas limitadas para cortar rutas de propagación, quemar raíces clave y aislar una torre antes de que rebrote.</li>
+      </ul>
+
+      <h3>Acto III — Relojeros del Eco</h3>
+      <p>El tercer acto transcurre en talleres donde los relojes tartamudean y cada puerta parece cerrarse un segundo tarde. El jefe es <strong>el Regente de Cuerda Rota</strong>, autómata colosal cuyo resorte principal nunca terminó de darse cuerda. Avanza con un movimiento eterno, casi completo, siempre a punto de obedecer una orden final. Las ranuras de su pecho tienen la forma de una llave ausente, evocando la Llave Madre de Siran Mott sin convertirla en explicación directa.</p>
+      <ul>
+        <li><strong>Purgatorio de Jefes:</strong> el Regente rebobina daño reciente, adelanta oleadas y congela tropas dentro de campanadas incompletas.</li>
+        <li><strong>Defensa de Reliquia:</strong> proteger un mecanismo central ante oleadas cronometradas que llegan por turnos exactos, con ventanas breves para reparar.</li>
+        <li><strong>Puzzles Rúnicos:</strong> resolver secuencias de despliegue por ritmo: una carta antes de tiempo activa trampas, una tarde deja girar la muralla.</li>
+      </ul>
+
+      <h3>Acto IV — Procesión del Alba Falsa</h3>
+      <p>La campaña cierra en caminos crepusculares, campamentos con lámparas y horizontes que prometen amanecer sin cumplirlo. El jefe es <strong>la Sombra del Alba</strong>, un eco que nunca dejó de arder: no persigue al jugador, lo empuja hacia una luz que consume. Su arena conserva brasas rituales ligadas al <em>Cuenco de las Cenizas Guardadas</em> de Mara Luen, como si aquella primera carrera hubiera quedado repitiéndose en la frontera del mundo.</p>
+      <ul>
+        <li><strong>Purgatorio de Jefes:</strong> la Sombra abre líneas de fuego azul que obligan a avanzar; quedarse atrás aumenta el daño de la falsa aurora.</li>
+        <li><strong>Defensa de Reliquia:</strong> sostener una lámpara central mientras oleadas de peregrinos ardientes corren hacia un alba falsa al borde del mapa.</li>
+        <li><strong>Puzzles Rúnicos:</strong> usar cartas fijas para redirigir columnas de luz, apagar braseros en cadena y romper una torre antes del amanecer final.</li>
       </ul>
     `
   },
