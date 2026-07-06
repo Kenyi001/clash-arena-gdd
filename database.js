@@ -121,6 +121,10 @@ const DEFAULT_GDD_DATABASE = [
         <strong>Sin Refugio Pasivo:</strong> El enfrentamiento es simultáneo y mutuo, no una procesión de turnos. Ambos comandantes atacan y defienden al mismo tiempo, bajo el mismo reloj maldito. Quedarte inmóvil, sin desplegar tropas, no detiene la ofensiva enemiga contra tu base: el rival sigue avanzando igual. La pasividad solo entrega tu Zona de Despliegue al estancamiento y renuncia a presionar al adversario. No existe turtlear para forzar un empate seguro; el tiempo y el enemigo corren contra ti, actúes o no.
       </div>
 
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>Orientación y Cámara:</strong> El duelo se juega con el teléfono en horizontal, como una mesa maldita vista desde el filo propio. El mapa tiene forma de rombo/diamante, pero cada cliente renderiza la guerra desde abajo hacia arriba: tu base siempre arde en la parte inferior de la pantalla y la rival espera arriba. La vista está espejada por cliente; no hay cámara compartida donde un comandante vea el mundo al revés, sino una primera persona táctica al estilo Clash Royale.
+      </div>
+
       <h2>3.2 IA de Unidades: Selección de Objetivos (Targeting)</h2>
       <p>El comportamiento y trayectoria de las tropas desplegadas está regido por un conjunto de reglas deterministas que los jugadores pueden manipular tácticamente:</p>
       <ul>
@@ -207,6 +211,10 @@ const DEFAULT_GDD_DATABASE = [
           <td class="stat-value"><strong>PostgreSQL</strong> para almacenar de forma segura las plantillas de base de los usuarios, niveles de cartas del mazo, progresión del héroe, raza seleccionada, loadout de tótems e historial de compras.</td>
         </tr>
       </table>
+
+      <div class="note-box" style="border-left-color: var(--color-tech);">
+        <strong>Dirección de Arte: Miniaturas de Mesa:</strong> Los modelos 3D siguen una miniatura de mesa low-poly, con espíritu de figura pintada a mano e inspiración directa en Dungeons & Dragons, Warhammer y las unidades de Warcraft 3 de su época. Siluetas gruesas, poses icónicas y detalle justo: lo suficiente para sugerir armadura, rito y materia sin saturar. Algunas partes quedan a la imaginación, como en una pieza física. Prima la lectura a distancia en pantalla pequeña sobre el foto-realismo, alineado con el bajo coste de renderizado móvil.
+      </div>
 
       <h2>5.2 Consistencia del Servidor: Matemática de Punto Fijo (Fixed-Point Math)</h2>
       <div class="note-box" style="border-left-color: var(--color-tech);">
