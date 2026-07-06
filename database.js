@@ -117,6 +117,10 @@ const DEFAULT_GDD_DATABASE = [
         <strong>Mecánica de Despliegue:</strong> Solo puedes invocar tropas dentro de tu "Zona de Despliegue" autorizada (que inicialmente cubre tu mitad de mapa). A medida que destruyes torres defensivas enemigas, la zona de invocación se expande en el territorio enemigo, permitiéndote atacar más cerca del Ayuntamiento rival.
       </div>
 
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>Sin Refugio Pasivo:</strong> El enfrentamiento es simultáneo y mutuo, no una procesión de turnos. Ambos comandantes atacan y defienden al mismo tiempo, bajo el mismo reloj maldito. Quedarte inmóvil, sin desplegar tropas, no detiene la ofensiva enemiga contra tu base: el rival sigue avanzando igual. La pasividad solo entrega tu Zona de Despliegue al estancamiento y renuncia a presionar al adversario. No existe turtlear para forzar un empate seguro; el tiempo y el enemigo corren contra ti, actúes o no.
+      </div>
+
       <h2>3.2 IA de Unidades: Selección de Objetivos (Targeting)</h2>
       <p>El comportamiento y trayectoria de las tropas desplegadas está regido por un conjunto de reglas deterministas que los jugadores pueden manipular tácticamente:</p>
       <ul>
