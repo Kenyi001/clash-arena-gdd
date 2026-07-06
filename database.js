@@ -76,7 +76,12 @@ const DEFAULT_GDD_DATABASE = [
         </svg>
       </div>
 
-      <h2>2.2 Economía de Combate (Éter y Ceniza)</h2>
+      <h2>2.2 El Héroe y la Bandera de Comando</h2>
+      <p>El héroe entra primero en la arena: siempre está disponible al inicio del duelo y no compite por espacio en el mazo inicial de cartas. Su presencia marca el eje de la ofensiva, una figura de mando que abre camino antes de que las legiones de ceniza respondan al llamado.</p>
+      <p>La <strong>Bandera de Comando</strong> se planta tocando cualquier punto accesible del campo. Mientras su mandato rúnico permanece activo, anula temporalmente la prioridad natural de objetivo de las unidades propias: convergen hacia ese punto o refuerzan los ataques cercanos. Replantarla tiene un cooldown corto, de unos segundos, para que sea una decisión táctica puntual y no un control continuo tipo joystick, preservando el pilar de <em>cero micromanagement</em>.</p>
+      <p>Los <strong>Tótems</strong> son reliquias consumibles elegidas antes del combate junto al plano de base. Cada comandante puede equipar un máximo de 1-2 por duelo; se activan una sola vez y su valor depende del timing exacto, no de improvisar nuevas herramientas durante la batalla.</p>
+
+      <h2>2.3 Economía de Combate (Éter y Ceniza)</h2>
       <p>Dentro de cada duelo en la arena, la colocación de tropas está limitada por dos factores económicos:</p>
       
       <table class="stats-table">
@@ -90,8 +95,13 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
       </table>
 
-      <h2>2.3 Colección y Mejoras</h2>
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Escalada de Recursos:</strong> La generación de recursos se duplica durante el último minuto de la partida y se triplica durante la muerte súbita, empujando el cierre del duelo hacia decisiones agresivas y visibles.
+      </div>
+
+      <h2>2.4 Colección y Mejoras</h2>
       <p>Los jugadores coleccionan cartas de tropas y hechizos, así como planos de defensas para su base. Al abrir cofres obtenidos en PvP, adquieren **Runas de Sangre** para subir el nivel de sus estructuras o tropas, incrementando el daño de sus cañones góticos y los puntos de vida de sus guerreros espectrales.</p>
+      <p>La complejidad del mazo y del ejército disponible se desbloquea de forma progresiva mediante el <strong>Rango de Mando</strong>. Cada nuevo rango introduce más opciones tácticas sin saturar al jugador durante sus primeros duelos.</p>
     `
   },
   {
@@ -112,7 +122,7 @@ const DEFAULT_GDD_DATABASE = [
       <ul>
         <li><strong>Prioridad por Favoritos:</strong> Las unidades tienen un objetivo predefinido. Los <em>Caballeros de la Muerte</em> y <em>Nigromantes</em> buscan el objetivo enemigo más cercano (unidades o edificios). Sin embargo, ciertas tropas pesadas o de asedio priorizan **únicamente edificios**, ignorando por completo el fuego de las tropas defensoras hasta golpear las estructuras.</li>
         <li><strong>Umbral de Visión (Sight Range):</strong> Cada tropa posee un radio de detección rúnica. Si un enemigo entra en este radio, la tropa fijará su objetivo en él. Si el objetivo sale del radio o es destruido, la tropa reevaluará el mapa para seleccionar el siguiente objetivo más cercano.</li>
-        <li><strong>Estrategias de "Pulling" (Tirón):</strong> Los jugadores avanzados aprovechan esta heurística de proximidad. Al colocar una estructura defensiva o tropa barata en el centro del mapa, pueden "atraer" a una tropa atacante pesada enemiga fuera de su carril original, distrayéndola para que sea eliminada por las torres del Ayuntamiento.</li>
+        <li><strong>Estrategias de "Pulling" (Tirón):</strong> Los jugadores avanzados aprovechan esta heurística de proximidad. Al desplegar tropas o cartas baratas como cebo en el centro del mapa, pueden "atraer" a una tropa atacante pesada enemiga fuera de su carril original, distrayéndola para que sea eliminada por las torres del Ayuntamiento.</li>
       </ul>
 
       <h2>3.3 Navegación y Evitación de Obstáculos (Pathfinding)</h2>
