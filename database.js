@@ -196,7 +196,7 @@ const DEFAULT_GDD_DATABASE = [
       <table class="stats-table">
         <tr>
           <td class="stat-label">Motor de Juego (Cliente)</td>
-          <td class="stat-value"><strong>Unity Engine (C#)</strong> con canalizaciones de renderizado ligero (URP). Esencial para lograr shaders de fuego azul, niebla espiritual y modelado gótico optimizados para dispositivos móviles antiguos.</td>
+          <td class="stat-value"><strong>Unity Engine (C#)</strong> con canalizaciones de renderizado ligero (URP). Esencial para lograr shaders de fuego azul, niebla espiritual y modelado gótico optimizados para dispositivos móviles antiguos. Incluye <strong>Astar Pathfinding Project</strong> como plugin concreto para el pathfinding de las unidades autónomas.</td>
         </tr>
         <tr>
           <td class="stat-label">Netcode de Combate</td>
@@ -208,9 +208,17 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
         <tr>
           <td class="stat-label">Base de Datos</td>
-          <td class="stat-value"><strong>PostgreSQL</strong> para almacenar de forma segura las plantillas de base de los usuarios, niveles de cartas del mazo, progresión del héroe, raza seleccionada, loadout de tótems e historial de compras.</td>
+          <td class="stat-value"><strong>Firebase (Firestore)</strong> junto con <strong>Google Play Games Services (GPGS)</strong> en vez de una base de datos relacional propia: login sin fricción para el jugador, logros y guardado en la nube gratuito, alineado con Android como primera plataforma de lanzamiento. Almacena plantillas de base, progresión del héroe, raza seleccionada, loadout de tótems e historial de compras.</td>
+        </tr>
+        <tr>
+          <td class="stat-label">Hosting y Orquestación</td>
+          <td class="stat-value"><strong>Google Cloud (GKE)</strong> con <strong>Agones</strong> — el orquestador open-source co-desarrollado por Google y Ubisoft para servidores de juego dedicados de baja latencia sobre Kubernetes, que crea y destruye instancias del servidor de simulación según el volumen de duelos 1v1 activos.</td>
         </tr>
       </table>
+
+      <div class="note-box" style="border-left-color: var(--color-tech);">
+        <strong>Requisitos Android:</strong> El lanzamiento inicial fija API mínima 29 (Android 10) para concentrar QA en dispositivos modernos sin abandonar gama media. Vulkan será la API gráfica prioritaria; OpenGL ES 3.2 queda solo como fallback de compatibilidad. El empaquetado de producción debe publicarse como Android App Bundle (.aab). Si los assets 3D superan el límite de 200 MB del módulo base, se distribuirán mediante Play Asset Delivery.
+      </div>
 
       <div class="note-box" style="border-left-color: var(--color-tech);">
         <strong>Dirección de Arte: Miniaturas de Mesa:</strong> Los modelos 3D siguen una miniatura de mesa low-poly, con espíritu de figura pintada a mano e inspiración directa en Dungeons & Dragons, Warhammer y las unidades de Warcraft 3 de su época. Siluetas gruesas, poses icónicas y detalle justo: lo suficiente para sugerir armadura, rito y materia sin saturar. Algunas partes quedan a la imaginación, como en una pieza física. Prima la lectura a distancia en pantalla pequeña sobre el foto-realismo, alineado con el bajo coste de renderizado móvil.
