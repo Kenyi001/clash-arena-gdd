@@ -441,6 +441,82 @@ const DEFAULT_GDD_DATABASE = [
           </div>
         </div>
 
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-archivist-robe" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0b1329" />
+                </linearGradient>
+                <linearGradient id="grad-archivist-rune" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.45"/>
+              <path d="M 28 78 Q 36 25 50 17 Q 64 25 72 78 Q 50 88 28 78 Z" fill="url(#grad-archivist-robe)" stroke="#67e8f9" stroke-width="2"/>
+              <path d="M 39 49 Q 50 38 61 49 L 58 66 Q 50 72 42 66 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="45" cy="55" r="2" fill="#06b6d4" filter="drop-shadow(0 0 3px #22d3ee)"/>
+              <circle cx="55" cy="55" r="2" fill="#06b6d4" filter="drop-shadow(0 0 3px #22d3ee)"/>
+              <path d="M 36 38 L 64 38 L 59 45 L 41 45 Z" fill="#e2e8f0" stroke="#67e8f9" stroke-width="1.5"/>
+              <line x1="31" y1="67" x2="69" y2="67" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+              <path d="M 64 32 L 78 18 L 73 38 Z" fill="url(#grad-archivist-rune)" stroke="#cffafe" stroke-width="1.5"/>
+              <line x1="58" y1="42" x2="73" y2="27" stroke="#cffafe" stroke-width="2" stroke-linecap="round"/>
+              <rect x="26" y="68" width="15" height="11" rx="2" fill="#0b1329" stroke="#22d3ee" stroke-width="1.5"/>
+              <polyline points="29,73 34,76 39,71" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>la Gran Archivista</h4>
+            <p class="gdd-entity-role">Héroe • Soporte</p>
+            <p class="gdd-entity-desc">Cita a los caídos de vuelta al expediente, resucitándolos en área, y sella zonas del mapa con runas de acta.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> Héroe</span>
+              <span><strong>HP:</strong> 850</span>
+              <span><strong>Efecto:</strong> Resurrección en área</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-contract-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+                <linearGradient id="grad-contract-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0b1329" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="35" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.4"/>
+              <path d="M 25 25 Q 32 20 39 25 L 75 25 L 75 75 Q 68 80 61 75 L 25 75 Z" fill="url(#grad-contract-paper)" stroke="#67e8f9" stroke-width="2"/>
+              <path d="M 25 25 Q 32 31 39 25" fill="none" stroke="#0b1329" stroke-width="1.5" opacity="0.6"/>
+              <path d="M 61 75 Q 68 69 75 75" fill="none" stroke="#0b1329" stroke-width="1.5" opacity="0.6"/>
+              <line x1="34" y1="39" x2="66" y2="39" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+              <line x1="34" y1="48" x2="61" y2="48" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <line x1="34" y1="57" x2="53" y2="57" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              <circle cx="63" cy="61" r="10" fill="#0b1329" stroke="#22d3ee" stroke-width="2" filter="drop-shadow(0 0 5px #06b6d4)"/>
+              <path d="M 58 61 L 62 65 L 69 56" fill="none" stroke="#cffafe" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 20 82 L 31 69 L 42 82" fill="url(#grad-contract-shadow)" stroke="#67e8f9" stroke-width="1.5" opacity="0.9"/>
+              <path d="M 58 82 L 69 69 L 80 82" fill="url(#grad-contract-shadow)" stroke="#67e8f9" stroke-width="1.5" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Contratos Lacrados</h4>
+            <p class="gdd-entity-role">Tótem • Un Solo Uso</p>
+            <p class="gdd-entity-desc">Pactos firmados antes de la batalla. Romper el lacre ejecuta la cláusula: invoca una oleada de esqueletos aliados o levanta una barrera de hueso temporal. Ningún contrato construye nada permanente.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 4 Cenizas</span>
+              <span><strong>Uso Único:</strong> Oleada de esqueletos o barrera temporal</span>
+              <span><strong>Duración:</strong> 10 s</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <h3>El Verdín</h3>
