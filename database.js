@@ -984,35 +984,35 @@ const DEFAULT_GDD_DATABASE = [
         <li><strong>Procesión del Alba Falsa:</strong> caminos, puentes y fronteras crepusculares mirando siempre a un horizonte que promete amanecer. Sus campamentos raramente parecen hogar; son pausas con lámparas, ruedas listas y canciones incompletas para seguir andando antes de que la luz admita su mentira.</li>
       </ul>
 
-      <h2>8.6 Reliquias Aceptadas, Reliquias Negadas y Devotos Humanos</h2>
-      <p>Las cuatro razas toleran objetos que llaman prueba, herramienta o carga heredada. También esconden prácticas que sus propios guardianes niegan con demasiada rapidez. Alrededor de ambas cosas crecen humanos que sirven sin pertenecer del todo.</p>
+      <h2>8.6 Reliquias Sagradas y los Humanos que las Acompañan</h2>
+      <p>Cada raza conserva reliquias que prueban origen, ley y destino. Los humanos cercanos a ellas ocupan lugares distintos: firma, cambio, oficio o marcha compartida.</p>
 
       <h3>Corte Sepulcral</h3>
       <ul>
-        <li><strong>Reliquia aceptada — las Láminas del Nombre Enterrado:</strong> bajo archivos donde no entra el sol se guardan láminas enterradas con una escritura que los jueces llaman verdadera. Nadie fuera de la Corte ha leído el conjunto completo, pero se dice que prueban su misión de archivar lo que el mundo insiste en olvidar.</li>
-        <li><strong>Reliquia renegada — las Láminas Gemelas de Ceniza:</strong> dos piezas casi idénticas fueron presentadas antaño como auténticas y luego expuestas como falsificación. La Corte ordenó borrarlas del registro, aunque escribas heréticos aún las copian a puerta cerrada, convencidos de que una mentira perfecta puede custodiar otra verdad.</li>
-        <li><strong>Clero humano — los Notarios Vivos:</strong> humanos que juran copiar actas que nunca terminarán de leer. Envejecen entre márgenes, sellos fríos y testigos ausentes; algunos olvidan su nombre antes que la fórmula ajena.</li>
+        <li><strong>Reliquia sagrada — las Láminas del Nombre Enterrado:</strong> nacieron en el primer juicio bajo una ciudad hundida. La magistrada sin pulso Avarna copió en metal los nombres de muertos sin tumba, y cada nombre respondió con marca propia. Desde entonces prueban que la Corte puede llamar a declarar a quien perdió familia, voz y sepultura.</li>
+        <li><strong>Reliquia sagrada — el Sello del Primer Pacto:</strong> es un anillo de acta negro, forjado para Irena Cal, primera notaria viva de una ciudad asolada por la plaga. Entre plazas llenas de cadáveres y herederos disputando casas vacías, Irena aceptó portar la voz legal de los muertos. El pacto selló que pudieran testificar a través de ella.</li>
+        <li><strong>Relación humana — iguales/socios, los Notarios Vivos:</strong> no son sirvientes; son co-firmantes legales del pacto fundacional. Su palabra abre expedientes que ningún juez sepulcral inicia solo.</li>
       </ul>
 
       <h3>El Verdín</h3>
       <ul>
-        <li><strong>Reliquia aceptada — la Piedra-que-Ve bajo Raíz:</strong> una piedra opaca, húmeda aun en sequía, se usa para traducir el habla de raíces y hongos. Los ancianos no aseguran que vea; dicen que escucha hacia abajo, donde la tierra responde sin voz.</li>
-        <li><strong>Reliquia renegada — la Capucha de la Piedra Ciega:</strong> hay curanderos que esconden una piedra semejante dentro de una capucha o sombrero y murmuran traducciones al aire. Los ancianos del Verdín prohíben esa práctica como superstición de charlatanes, aunque nadie explica por qué confiscan las capuchas con tanto cuidado.</li>
-        <li><strong>Clero humano — los Injertados:</strong> herbolarios que permiten al Verdín marcarles la piel con pequeñas raíces. Son mitad devotos, mitad recipientes; ofrecen ungüentos, mapas de humedad y silencios largos cuando alguien pregunta por su pulso.</li>
+        <li><strong>Reliquia sagrada — la Piedra-que-Ve bajo Raíz:</strong> apareció en la garganta seca de Numa Brez, rastreadora enterrada viva para guiar a su aldea durante una sequía. Tres días después, las raíces abrieron la tierra y la piedra quedó donde estuvo su lengua. El Verdín la conserva porque tradujo el hambre del suelo en ruta.</li>
+        <li><strong>Reliquia sagrada — el Primer Injerto:</strong> es un corazón vegetal conservado en resina húmeda. Perteneció a Tarek Solmo, jardinero humano herido por savia corrosiva al defender un templo-jardín; en vez de morir, su pecho brotó y latió con la espesura. Su transformación fue modelo de todos los injertos posteriores.</li>
+        <li><strong>Relación humana — transformación liminal, los Injertados:</strong> no son sirvientes ni iguales completos. Están a medio camino de convertirse en Verdín: memoria humana y obediencia vegetal, ni una cosa ni la otra.</li>
       </ul>
 
       <h3>Relojeros del Eco</h3>
       <ul>
-        <li><strong>Reliquia aceptada — el Orbe de la Falta Primera:</strong> una esfera suspendida en aros de latón no señala el norte. Gira hacia la carencia más urgente de quien la porta: agua, sueño, perdón, una llave perdida o una palabra rota. Los Relojeros la consultan poco, pues toda respuesta exacta exige obediencia.</li>
-        <li><strong>Reliquia renegada — el Péndulo del Tributo Quieto:</strong> viejos inventarios hablan de un péndulo que exigía un tributo de sangre para no detenerse. Los Relojeros niegan seguir usando tal mecanismo y clasifican esas notas como rumor histórico, error de taller o metáfora mal fechada. Aun así, ciertas salas mantienen un gancho vacío donde nada debería oscilar.</li>
-        <li><strong>Clero humano — los Guardacuerda:</strong> aprendices humanos que dan cuerda a los autómatas y guardan ritos de silencio. No interpretan el metal; lo atienden, y no preguntan qué despierta cuando una llave gira demasiado suave.</li>
+        <li><strong>Reliquia sagrada — el Orbe de la Falta Primera:</strong> lo ensambló Ardel Voss tras construir un autómata perfecto que no pudo levantarse porque carecía de deseo. Ardel encerró esa ausencia en vidrio y latón, y el orbe giró hacia la necesidad faltante de cada cuerpo cercano. Los Relojeros lo veneran porque enseñó que toda máquina necesita carencia para moverse.</li>
+        <li><strong>Reliquia sagrada — la Llave Madre:</strong> fue la primera llave jamás forjada por los Relojeros. Nació del metal de una espada rota y de la última voluntad de Siran Mott, soldado moribundo que pidió cerrar la puerta tras sus compañeros. Al enfriarse, giró sola; toda cuerda técnica imita ese mandato final.</li>
+        <li><strong>Relación humana — función/oficio, los Guardacuerda:</strong> son artesanos contratados para una labor técnica precisa. Ajustan tensión, aceite, memoria de resorte y secuencia de marcha; su vínculo es trabajo especializado.</li>
       </ul>
 
       <h3>Procesión del Alba Falsa</h3>
       <ul>
-        <li><strong>Reliquia aceptada — el Filo del Primer Peregrino:</strong> la Procesión conserva un arma mellada atribuida al primero que intentó alcanzar el alba verdadera. Unos la veneran como brújula de hierro; otros dicen que su borde apunta siempre al horizonte equivocado.</li>
-        <li><strong>Reliquia renegada — la Guerra del Coro Velado:</strong> ciertos cantares susurran que los miembros del Coro Olvidado guerrearon entre sí antes de que el mundo existiera. Los predicadores de la Procesión se niegan a confirmarlo, aunque sus lámparas proyecten sombras que parecen discutir.</li>
-        <li><strong>Clero humano — los Portalámparas Menores:</strong> peregrinos humanos que caminan delante del ejército con luces pequeñas y pasos quebrados. Preparan puentes, anuncian campamentos y quizá no vean jamás el alba prometida; aun así, cargan la lámpara como si dependiera de su brazo.</li>
+        <li><strong>Reliquia sagrada — el Filo del Primer Peregrino:</strong> perteneció a Odran Veil, primer caminante que abrió paso al horizonte cuando la noche no terminó. Cortó cadenas, ruedas hundidas y puertas de frontera hasta quedar mellado por los caminos que hizo nacer. La Procesión lo guarda porque cada marca señala una marcha contra la oscuridad quieta.</li>
+        <li><strong>Reliquia sagrada — el Cuenco de las Cenizas Guardadas:</strong> contiene las cenizas de Mara Luen, primera Portalámparas. Mara creyó ver el alba tras una colina blanca y corrió con su lámpara levantada; al llegar, la luz la atravesó como incendio y solo quedaron cenizas en el cuenco de brasas. La Procesión lo venera porque un error luminoso también puede encender la marcha.</li>
+        <li><strong>Relación humana — iguales/creyentes, los Portalámparas Menores:</strong> marchan como parte del mismo ejército y comparten promesa, hambre, riesgo y canto. No hay distinción de estatus cuando la columna avanza hacia el mismo amanecer imposible.</li>
       </ul>
     `
   }
