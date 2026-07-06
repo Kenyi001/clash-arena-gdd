@@ -262,22 +262,22 @@ const DEFAULT_GDD_DATABASE = [
       
       <div class="note-box" style="border-left-color: var(--color-roadmap);">
         <strong>Fase 1: Prototipo Mecánico (Meses 1-2)</strong><br>
-        Implementar la grilla de diseño de bases, la interfaz de cartas básica, y las físicas locales del despliegue de tropas de combate cuerpo a cuerpo y rango.
+        Implementar la grilla de diseño de bases y el despliegue táctil de tropas cuerpo a cuerpo y de rango, pero con el foco real en el héroe jugable con su habilidad activa, la Bandera de Comando con su cooldown de replanteo y 1-2 tótems equipables. Validar que "tocar para desplegar + bandera + habilidad de héroe" se sienta bien en un prototipo con una sola raza, la Corte Sepulcral, jugable contra una IA simple.
       </div>
       
       <div class="note-box" style="border-left-color: var(--color-pvp);">
         <strong>Fase 2: Red y Ticks de Servidor (Meses 3-5)</strong><br>
-        Implementación del servidor autoritativo de combate en Go y sincronización de la IA de tropas bajo condiciones de red inestables (compensación de lag).
+        Implementación del servidor autoritativo de combate en Go y sincronización de la IA de tropas bajo condiciones de red inestables (compensación de lag). Sincronizar también los eventos de Bandera de Comando y activación de Tótems entre clientes, no solo el despliegue de tropas.
       </div>
       
       <div class="note-box" style="border-left-color: var(--color-gameplay);">
-        <strong>Fase 3: Dirección Artística Gótica (Meses 6-8)</strong><br>
-        Creación de modelados 3D y texturas rúnicas, efectos de partículas de fuego azul nigromántico, efectos de sonido y música orquestal oscura. Balance de estadísticas de las 12 cartas iniciales.
+        <strong>Fase 3: Dirección Artística y Balance de Lanzamiento (Meses 6-8)</strong><br>
+        Dirección artística de las 3 razas de lanzamiento: Corte Sepulcral, El Verdín y Procesión del Alba Falsa. Crear modelados, texturas, VFX y sonido propios de cada una, no solo un tratamiento nigromántico general. Balancear las estadísticas de las fichas de esas 3 razas, cada una con su propio catálogo.
       </div>
       
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Fase 4: Lanzamiento Global e Integraciones (Meses 9-10)</strong><br>
-        Integración de pasarelas de pago, sistema de Pase de Batalla de la Temporada de las Cenizas, y despliegue final en la infraestructura global de Azure.
+        <strong>Fase 4: Lanzamiento y Contenido de Temporada (Meses 9-10)</strong><br>
+        Lanzamiento con las 3 razas base balanceadas y monetización (pasarelas de pago, Pase de Batalla) solo después de validar que el núcleo héroe/bandera/tótems/1v1 funciona bien. Los Relojeros del Eco entran como la raza de la primera temporada post-lanzamiento, puliendo su balance delicado con datos reales de las 3 razas base.
       </div>
     `
   },
