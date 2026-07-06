@@ -948,6 +948,22 @@ const DEFAULT_GDD_DATABASE = [
       <div class="note-box" style="border-left-color: var(--color-concept);">
         <strong>Recomendación de lanzamiento:</strong> la historia pide cuatro respuestas; el balance pide paciencia. Lanzar con <strong>Corte, Verdín y Procesión</strong> (atrición / control / tempo: el triángulo más legible) y reservar a los <strong>Relojeros</strong> como la primera raza de temporada — el perfil "pocas unidades enormes contra bases enteras" es el más delicado de balancear.
       </div>
+
+      <h2>8.4 El Coro Olvidado</h2>
+      <p>Algunos cronistas marginales sostienen que las cuatro respuestas al Gran Olvido no nacieron de cuatro pueblos, sino de cuatro heridas anteriores. No lo presentan como dogma, sino como un patrón incómodo: inscripciones partidas que comparten métrica, huesos marcados con runas demasiado antiguas, raíces que repiten nombres que ninguna boca viva aprendió. Un hallazgo sugiere que, antes de que el Canto Rúnico se quebrara, existió un orden celeste fracturado; nadie lo confirma, y quizá esa duda sea lo único que queda intacto.</p>
+
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Uso narrativo:</strong> el Coro Olvidado no debe explicarse como verdad revelada. Funciona mejor como hilo opcional: rumores, reliquias contradictorias, escenas de campaña y textos de cartas que parecen conectarse solo cuando el jugador ya sospecha demasiado.
+      </div>
+
+      <ul>
+        <li><strong>Corte Sepulcral — el Trono-Acta:</strong> en cámaras selladas bajo juzgados sin ciudad se han encontrado respaldos de trono cubiertos de uñas de escriba. Algunos dicen que pertenecieron a una presencia que jamás dejó de registrar nombres, incluso cuando ya no quedaba nadie para pronunciarlos. La Corte cree que archiva por deber histórico; un hallazgo sugiere que quizá heredó, degradada, la compulsión de ese escriba inmóvil.</li>
+        <li><strong>El Verdín — la Raíz del Veneno Primero:</strong> ciertos hongos de las ruinas viejas crecen formando letras que no pertenecen a ningún alfabeto humano. Los boticarios prohibidos murmuran que algo cayó entre las raíces y enseñó secretos de savia, podredumbre y toxina antes de ser tragado por la tierra. Nadie sabe si el Verdín digiere por hambre natural o porque ese saber, vuelto salvaje, sigue buscando un cuerpo donde florecer.</li>
+        <li><strong>Relojeros del Eco — las Ruedas que No Duermen:</strong> los artesanos más ancianos cuentan que algunas noches todas las máquinas marcan una hora que no existe. En ese silencio, dicen oír un mecanismo inmenso girando detrás del cielo, cubierto de miradas abiertas, incapaz de detenerse. Sus autómatas de cuerda serían apenas una imitación torpe y diminuta de aquella rotación, como si cada llave recordara una rueda mayor.</li>
+        <li><strong>Procesión del Alba Falsa — el Primer Candil Caído:</strong> entre los peregrinos circula una canción que siempre pierde su último verso. Habla de una luz primera que descendió antes que el amanecer y dejó una estela de fuego azul donde tocó el mundo. Algunos creen que la Procesión camina hacia el alba prometida; otros temen que solo persiga la misma caída, repetida una y otra vez, confundiendo rescate con incendio.</li>
+      </ul>
+
+      <p>Si el Coro existió, su fractura podría ser la causa oculta del Gran Olvido. O quizá el Olvido inventó el Coro para llenar el hueco que dejó. En cualquier caso, ninguna raza posee la pieza completa: cada una carga un eco roto, lo defiende como identidad propia y mata por una memoria que tal vez nunca fue suya.</p>
     `
   }
 ];
