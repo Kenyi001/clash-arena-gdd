@@ -385,6 +385,389 @@ const DEFAULT_GDD_DATABASE = [
             </div>
           </div>
         </div>
+
+      </div>
+
+      <h3>El Verdín</h3>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-verdin-injerto-armor" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#14532d" />
+                  <stop offset="100%" stop-color="#052e16" />
+                </linearGradient>
+                <linearGradient id="grad-verdin-injerto-root" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4ade80" />
+                  <stop offset="100%" stop-color="#f5f5dc" />
+                </linearGradient>
+              </defs>
+              <path d="M25 80 Q50 65 75 80" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 28 Q50 18 68 28 L64 72 Q50 82 36 72 Z" fill="url(#grad-verdin-injerto-armor)" stroke="#4ade80" stroke-width="2"/>
+              <path d="M38 34 L32 18 M62 34 L70 18 M45 72 Q40 88 28 92 M55 72 Q62 88 74 92" fill="none" stroke="url(#grad-verdin-injerto-root)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="43" cy="42" r="3" fill="#f5f5dc"/>
+              <circle cx="57" cy="42" r="3" fill="#f5f5dc"/>
+              <path d="M50 48 L50 66 M42 58 L58 58" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>el Injerto</h4>
+            <p class="gdd-entity-role">Héroe • Cuerpo a Cuerpo</p>
+            <p class="gdd-entity-desc">Armadura hueca a medio digerir, movida por raíces voraces. Cada golpe planta semillas que brotan bajo el enemigo.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> Héroe</span>
+              <span><strong>HP:</strong> 1,450</span>
+              <span><strong>Daño:</strong> 95/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-verdin-nodo-moss" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#14532d" />
+                  <stop offset="100%" stop-color="#4ade80" />
+                </linearGradient>
+                <linearGradient id="grad-verdin-nodo-bone" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5f5dc" />
+                  <stop offset="100%" stop-color="#d6d3b1" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="54" r="32" fill="url(#grad-verdin-nodo-moss)" stroke="#f5f5dc" stroke-width="2"/>
+              <path d="M30 48 Q50 22 70 48 L65 34 Q50 28 35 34 Z" fill="url(#grad-verdin-nodo-bone)" stroke="#14532d" stroke-width="2"/>
+              <circle cx="40" cy="56" r="5" fill="#052e16"/>
+              <circle cx="60" cy="56" r="5" fill="#052e16"/>
+              <circle cx="40" cy="56" r="2" fill="#4ade80"/>
+              <circle cx="60" cy="56" r="2" fill="#4ade80"/>
+              <path d="M22 76 Q38 68 50 78 Q62 68 78 76" fill="none" stroke="#f5f5dc" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 42 Q12 48 14 60 M78 42 Q88 48 86 60" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Criatura-Nodo</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Tanque</p>
+            <p class="gdd-entity-desc">Masa lenta de liquen y raíz con un yelmo incrustado. Libera esporas pasivas que castigan a grupos cercanos.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 5 Cenizas</span>
+              <span><strong>HP:</strong> 1,300</span>
+              <span><strong>Daño:</strong> 38/s área</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-verdin-zarcillo-vine" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4ade80" />
+                  <stop offset="100%" stop-color="#14532d" />
+                </linearGradient>
+              </defs>
+              <path d="M12 70 C28 35 48 82 64 45 C72 28 84 34 90 42" fill="none" stroke="url(#grad-verdin-zarcillo-vine)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M28 57 L20 47 M42 63 L36 78 M60 51 L70 40 M76 39 L86 32" stroke="#f5f5dc" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="86" cy="42" r="6" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+              <path d="M80 42 Q88 35 94 42 Q88 49 80 42 Z" fill="#f5f5dc"/>
+              <polyline points="28,70 42,74 58,70 72,76" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Zarcillo Espinado</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Asedio Ligero</p>
+            <p class="gdd-entity-desc">Enredadera veloz que corre pegada al suelo, se enrosca en su objetivo y lo desgarra con daño sostenido.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>HP:</strong> 260</span>
+              <span><strong>Daño:</strong> 68/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-verdin-semilla-skull" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5f5dc" />
+                  <stop offset="100%" stop-color="#4ade80" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="52" r="24" fill="url(#grad-verdin-semilla-skull)" stroke="#14532d" stroke-width="3"/>
+              <circle cx="42" cy="50" r="5" fill="#052e16"/>
+              <circle cx="58" cy="50" r="5" fill="#052e16"/>
+              <polygon points="50,56 46,64 54,64" fill="#14532d"/>
+              <path d="M25 75 Q50 56 75 75 M18 64 Q34 58 38 72 M82 64 Q66 58 62 72" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 28 Q42 14 30 12 M50 28 Q58 14 70 12" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Semilla de Cráneo</h4>
+            <p class="gdd-entity-role">Tótem • Matorral Hostil</p>
+            <p class="gdd-entity-desc">Cráneo-semilla de un solo uso que estalla en un matorral temporal, mordiendo y ralentizando a enemigos cercanos.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 3 Cenizas</span>
+              <span><strong>Uso Único:</strong> Estalla al plantar</span>
+              <span><strong>Duración:</strong> 8 s</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h3>Relojeros del Eco</h3>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-eco-cuerda-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#78350f" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+                <linearGradient id="grad-eco-cuerda-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="44" r="22" fill="url(#grad-eco-cuerda-brass)" stroke="#fbbf24" stroke-width="2"/>
+              <circle cx="50" cy="44" r="13" fill="#1f1308" stroke="#d97706" stroke-width="2"/>
+              <line x1="50" y1="44" x2="50" y2="20" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <line x1="50" y1="44" x2="62" y2="52" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 66 L50 88" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="90" r="7" fill="url(#grad-eco-cuerda-amber)" stroke="#78350f" stroke-width="2"/>
+              <path d="M28 78 L72 78" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>la Cuerda Mayor</h4>
+            <p class="gdd-entity-role">Héroe • Soporte</p>
+            <p class="gdd-entity-desc">Relojera con péndulo-báculo de vidrio ámbar. Acelera aliados o ralentiza enemigos al marcar su compás.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> Héroe</span>
+              <span><strong>HP:</strong> 760</span>
+              <span><strong>Efecto:</strong> Tempo +35%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-eco-duelista-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+              </defs>
+              <path d="M48 18 L56 18 L54 74 L46 74 Z" fill="url(#grad-eco-duelista-metal)" stroke="#fbbf24" stroke-width="2"/>
+              <circle cx="52" cy="30" r="8" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+              <line x1="61" y1="44" x2="92" y2="24" stroke="#e0a11a" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="91,20 98,20 94,28" fill="#fbbf24"/>
+              <line x1="44" y1="45" x2="26" y2="58" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 74 L28 90 M58 74 L70 90" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="3" fill="#1f1308"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>el Duelista</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Alto Daño</p>
+            <p class="gdd-entity-desc">Autómata esbelto con florete de precisión. Ejecuta un único ataque devastador, pero tiene bajo HP y no bloquea.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 3 Cenizas</span>
+              <span><strong>HP:</strong> 220</span>
+              <span><strong>Daño:</strong> 420 golpe</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-eco-portera-door" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#78350f" />
+                  <stop offset="100%" stop-color="#fbbf24" />
+                </linearGradient>
+              </defs>
+              <rect x="28" y="18" width="44" height="64" rx="5" fill="url(#grad-eco-portera-door)" stroke="#fbbf24" stroke-width="2"/>
+              <rect x="38" y="28" width="24" height="44" rx="3" fill="#1f1308" stroke="#d97706" stroke-width="2"/>
+              <circle cx="58" cy="50" r="4" fill="#fbbf24"/>
+              <path d="M22 36 L28 42 M78 36 L72 42 M22 74 L28 68 M78 74 L72 68" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+              <path d="M38 82 L30 92 M62 82 L70 92" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="42,36 50,44 58,36" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>la Portera</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Tanque</p>
+            <p class="gdd-entity-desc">Autómata pesado con escudo-puerta. Bloquea el primer golpe de cada objetivo antes de avanzar como cerrojo viviente.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 4 Cenizas</span>
+              <span><strong>HP:</strong> 1,050</span>
+              <span><strong>Daño:</strong> 48/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-eco-llave" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+              </defs>
+              <circle cx="34" cy="42" r="16" fill="none" stroke="url(#grad-eco-llave)" stroke-width="7"/>
+              <line x1="48" y1="52" x2="82" y2="80" stroke="url(#grad-eco-llave)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M68 68 L78 58 M76 75 L88 65" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="34" cy="42" r="5" fill="#1f1308"/>
+              <path d="M20 18 Q50 5 80 18" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="50" y="24" fill="#fbbf24" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle">x1</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Llave de un Solo Giro</h4>
+            <p class="gdd-entity-role">Tótem • Sobrecarga</p>
+            <p class="gdd-entity-desc">Llave consumible que duplica la velocidad de una unidad y luego la deja inmóvil durante un instante.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>Uso Único:</strong> Velocidad x2</span>
+              <span><strong>Duración:</strong> 5 s + 1 s inmóvil</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h3>Procesión del Alba Falsa</h3>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-portalamparas-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e1b4b" />
+                  <stop offset="100%" stop-color="#312e81" />
+                </linearGradient>
+                <linearGradient id="grad-alba-portalamparas-flame" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M34 80 Q50 16 66 80 Q50 90 34 80 Z" fill="url(#grad-alba-portalamparas-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="50" cy="34" r="9" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <line x1="66" y1="44" x2="82" y2="62" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
+              <rect x="74" y="58" width="16" height="20" rx="3" fill="#1e1b4b" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M82 60 Q74 70 82 76 Q90 70 82 60 Z" fill="url(#grad-alba-portalamparas-flame)"/>
+              <path d="M22 82 Q44 72 78 88" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>la Portalámparas</h4>
+            <p class="gdd-entity-role">Héroe • Soporte Veloz</p>
+            <p class="gdd-entity-desc">Peregrina rápida con farol de fuego azul. Su carrera deja una estela que acelera a las tropas propias.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> Héroe</span>
+              <span><strong>HP:</strong> 690</span>
+              <span><strong>Efecto:</strong> Estela +30%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-incursor-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#312e81" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </linearGradient>
+              </defs>
+              <path d="M35 72 Q46 22 60 72 Z" fill="url(#grad-alba-incursor-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="48" cy="34" r="7" fill="#e0e7ff"/>
+              <path d="M58 42 C82 30 86 58 64 62" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="62,57 74,60 64,68" fill="#e0e7ff"/>
+              <path d="M38 72 L24 88 M56 72 L76 86" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M18 84 Q38 78 54 86 Q70 94 88 84" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Incursor de Alba</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Asedio Veloz</p>
+            <p class="gdd-entity-desc">Corredor ligero con hoz curva. Cruza carriles a gran velocidad, tiene bajo HP y prioriza edificios.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>HP:</strong> 240</span>
+              <span><strong>Daño:</strong> 92/s edificios</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-hechicera-fire" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+                <linearGradient id="grad-alba-hechicera-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e1b4b" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M30 82 Q50 18 70 82 Q50 92 30 82 Z" fill="url(#grad-alba-hechicera-robe)" stroke="#e0e7ff" stroke-width="2"/>
+              <circle cx="50" cy="38" r="8" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <circle cx="74" cy="42" r="14" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="5 3"/>
+              <path d="M74 28 Q64 42 74 56 Q84 42 74 28 Z" fill="url(#grad-alba-hechicera-fire)"/>
+              <line x1="60" y1="50" x2="74" y2="42" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 68 Q50 58 62 68" fill="none" stroke="#60a5fa" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Hechicera del Precio</h4>
+            <p class="gdd-entity-role">A Distancia • Frágil</p>
+            <p class="gdd-entity-desc">Lanzadora quebradiza que quema un recuerdo propio al atacar, desatando una llamarada azul de daño en área.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 4 Cenizas</span>
+              <span><strong>HP:</strong> 260</span>
+              <span><strong>Daño:</strong> 115 área</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-reliquia" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#e0e7ff" />
+                </linearGradient>
+              </defs>
+              <rect x="34" y="24" width="32" height="46" rx="6" fill="#1e1b4b" stroke="#60a5fa" stroke-width="3"/>
+              <circle cx="50" cy="42" r="12" fill="url(#grad-alba-reliquia)" stroke="#e0e7ff" stroke-width="2"/>
+              <path d="M50 28 L50 56 M40 42 L60 42" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M26 78 Q50 66 74 78" fill="none" stroke="#e0e7ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M20 34 L30 40 M80 34 L70 40 M24 58 L34 56 M76 58 L66 56" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+              <text x="50" y="88" fill="#e0e7ff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">MILAGRO</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Reliquia Personal</h4>
+            <p class="gdd-entity-role">Tótem • Milagro Instantáneo</p>
+            <p class="gdd-entity-desc">Objeto íntimo de un peregrino. Al romperse concede una curación o descarga masiva e inmediata, desproporcionada para su coste.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 5 Cenizas</span>
+              <span><strong>Uso Único:</strong> Curación o daño masivo</span>
+              <span><strong>Duración:</strong> Instantánea</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <h3>Enemigos del Caos (Campaña PvE)</h3>
