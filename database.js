@@ -367,6 +367,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 1,100</span>
               <span><strong>Daño:</strong> 75/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -399,6 +400,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 3 Cenizas</span>
               <span><strong>HP:</strong> 310</span>
               <span><strong>Daño:</strong> 42/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -437,6 +439,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 5 Cenizas</span>
               <span><strong>HP:</strong> 480</span>
               <span><strong>Daño:</strong> 55/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -585,6 +588,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 5 Cenizas</span>
               <span><strong>HP:</strong> 1,300</span>
               <span><strong>Daño:</strong> 38/s área</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -613,6 +617,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 2 Cenizas</span>
               <span><strong>HP:</strong> 260</span>
               <span><strong>Daño:</strong> 40/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -650,6 +655,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 3 Cenizas</span>
               <span><strong>HP:</strong> 300</span>
               <span><strong>Daño:</strong> 40/s área</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -747,6 +753,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 3 Cenizas</span>
               <span><strong>HP:</strong> 220</span>
               <span><strong>Daño:</strong> 200 cada 4s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -776,6 +783,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 1,050</span>
               <span><strong>Daño:</strong> 48/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -812,6 +820,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 3 Cenizas</span>
               <span><strong>HP:</strong> 280</span>
               <span><strong>Daño:</strong> 45/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -907,6 +916,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 2 Cenizas</span>
               <span><strong>HP:</strong> 240</span>
               <span><strong>Daño:</strong> 56/s edificios</span>
+              <span><strong>Prioriza:</strong> Solo edificios</span>
             </div>
           </div>
         </div>
@@ -940,6 +950,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 4 Cenizas</span>
               <span><strong>HP:</strong> 260</span>
               <span><strong>Daño:</strong> 115 área</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
@@ -975,6 +986,7 @@ const DEFAULT_GDD_DATABASE = [
               <span><strong>Costo:</strong> 2 Cenizas</span>
               <span><strong>HP:</strong> 180</span>
               <span><strong>Daño:</strong> 30/s</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
