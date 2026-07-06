@@ -964,6 +964,25 @@ const DEFAULT_GDD_DATABASE = [
       </ul>
 
       <p>Si el Coro existió, su fractura podría ser la causa oculta del Gran Olvido. O quizá el Olvido inventó el Coro para llenar el hueco que dejó. En cualquier caso, ninguna raza posee la pieza completa: cada una carga un eco roto, lo defiende como identidad propia y mata por una memoria que tal vez nunca fue suya.</p>
+
+      <h2>8.5 Símbolos de Doble Filo y Tierras de Costumbre</h2>
+      <p>Los mismos cronistas que hablan del Coro Olvidado reúnen cuatro símbolos repetidos en sellos, canciones y restos de tótems quemados. Ninguno aparece completo. Cada copia contradice a la anterior, y nadie confirma si son señales de una verdad quebrada o trampas dejadas para quienes necesitan que la ruina tenga sentido.</p>
+
+      <table class="stats-table">
+        <tr><td class="stat-label">La Hoja del Vergel Cerrado</td><td class="stat-value">En los archivos de la <strong>Corte Sepulcral</strong> se dibuja como una espada clavada ante un jardín imposible. Algunos dicen que protege el vergel de los indignos, una ley final contra manos impuras. Otros leen lo contrario: no custodia la entrada, sino la salida, y el vergel está cercado para que nada vivo escape de su sentencia.</td></tr>
+        <tr><td class="stat-label">La Sierpe de Savia Negra</td><td class="stat-value">En tablillas comidas por musgo, una serpiente susurra al oído de una raíz. Para unos, miente, envenena y corrompe toda memoria que toca. Para otros, abre los ojos de la tierra y enseña un saber verdadero que los señores antiguos prohibieron. El <strong>Verdín</strong> la reclama y la teme: raíz y veneno bajo la misma piel.</td></tr>
+        <tr><td class="stat-label">La Brasa Encarnada</td><td class="stat-value">Aparece dentro de huesos, semillas, llaves y reliquias: una chispa atrapada en materia gastable. Una lectura la llama mancha que debe purgarse antes de que contamine al ejército. Otra la llama fragmento verdadero que solo se libera cuando el recipiente se rompe. Por eso algunos tótems de las cuatro razas arden, se quiebran o se consumen en batalla: gastar la pieza quizá apaga la falta, o quizá suelta lo que estaba preso.</td></tr>
+        <tr><td class="stat-label">El Pastor sin Rostro</td><td class="stat-value">En los rumores del <strong>Coro Olvidado</strong> aparece una figura sin cara, rodeada de llaves y campanas mudas. Una versión lo nombra pastor: protege el orden para que el mundo no vuelva a caer. Otra lo acusa de carcelero: llama protección a la jaula y enseña a sus rebaños a agradecer los barrotes. No hay veredicto; solo versiones copiadas con pulso tembloroso.</td></tr>
+      </table>
+
+      <p>Estos símbolos también se pegan a lugares concretos, aunque conviene escribirlo sin equívoco: <strong>ninguna raza está atada a su territorio</strong>. Cada pueblo puede aparecer, combatir y levantar bases en cualquier tierra o mapa; el lugar es cultura, memoria y superstición, no jaula.</p>
+
+      <ul>
+        <li><strong>Corte Sepulcral:</strong> tribunales sepultados sin ciudad alrededor, salas de juicio donde nadie espera público y cámaras de acta bajo tierra. Allí los expedientes se apilan como tumbas verticales, y las sentencias se leen aunque el acusado lleve siglos sin nombre.</li>
+        <li><strong>El Verdín:</strong> templos-jardín devorados por raíz y hongo, donde piedra y selva ya no se distinguen. Las columnas respiran humedad, los altares supuran savia oscura y cada paso parece pisar algo que todavía recuerda haber sido arquitectura.</li>
+        <li><strong>Relojeros del Eco:</strong> talleres donde los relojes tartamudean la misma hora imposible y forjas de latón silenciosas. Sus barrios culturales no rugen: contienen la respiración, como si una campanada atrasada pudiera romper todos los cuerpos de cuerda.</li>
+        <li><strong>Procesión del Alba Falsa:</strong> caminos, puentes y fronteras crepusculares mirando siempre a un horizonte que promete amanecer. Sus campamentos raramente parecen hogar; son pausas con lámparas, ruedas listas y canciones incompletas para seguir andando antes de que la luz admita su mentira.</li>
+      </ul>
     `
   }
 ];
