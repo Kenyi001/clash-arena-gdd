@@ -1,4 +1,4 @@
-// Realms of Ruin - GDD & Pitch Deck Application Logic
+// The Great Oblivion - GDD & Pitch Deck Application Logic
 
 // Elementos del DOM
 const backgroundParticles = document.getElementById("backgroundParticles");

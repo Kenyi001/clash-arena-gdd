@@ -1,4 +1,4 @@
-// Base de datos del GDD - Realms of Ruin: 1v1 Clash (Versión de Alta Fidelidad Gráfica y Técnica)
+// Base de datos del GDD - The Great Oblivion (Versión de Alta Fidelidad Gráfica y Técnica)
 const DEFAULT_GDD_DATABASE = [
   {
     id: "vision_general",
@@ -7,7 +7,7 @@ const DEFAULT_GDD_DATABASE = [
     summary: "Un RTS 1v1 de 5 a 10 minutos en mapa isométrico abierto con niebla de guerra: escuadras, un héroe que sube de nivel, la economía de la Red del Canto, campamentos del Olvido y reliquias. Móvil primero, con paridad de mouse.",
     content: `
       <h2>1.1 Resumen del Proyecto</h2>
-      <p><strong>Realms of Ruin: 1v1 Clash</strong> (el prototipo jugable se llama <em>The Great Oblivion</em>, por el Gran Olvido del capítulo 8) es un juego de estrategia en tiempo real 1v1. Cada jugador elige una esquina de un mapa isométrico abierto, explora bajo niebla de guerra, captura Pozos de Ceniza, extiende su <strong>Red del Canto</strong> para escalar de nivel, comanda escuadras de combate y lleva a un <strong>héroe que sube de nivel</strong> a limpiar campamentos del Olvido y a recoger reliquias. Gana quien destruye la base rival; si nadie lo logra, el Olvido erosiona ambas bases y desempata. Las partidas duran entre <strong>5 y 10 minutos</strong>.</p>
+      <p><strong>The Great Oblivion</strong> (el prototipo jugable se llama <em>The Great Oblivion</em>, por el Gran Olvido del capítulo 8) es un juego de estrategia en tiempo real 1v1. Cada jugador elige una esquina de un mapa isométrico abierto, explora bajo niebla de guerra, captura Pozos de Ceniza, extiende su <strong>Red del Canto</strong> para escalar de nivel, comanda escuadras de combate y lleva a un <strong>héroe que sube de nivel</strong> a limpiar campamentos del Olvido y a recoger reliquias. Gana quien destruye la base rival; si nadie lo logra, el Olvido erosiona ambas bases y desempata. Las partidas duran entre <strong>5 y 10 minutos</strong>.</p>
 
       <div class="note-box" style="border-left-color: var(--color-concept);">
         <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. El mapa es una isla orgánica de terrazas y acantilados rodeada por el Olvido —el mundo des-escrito, dibujado como bruma y vacío—, con ruinas góticas, ríos de fuego azul y facciones que interpretan la ruina con sus propios rituales y runas.
@@ -397,7 +397,7 @@ const DEFAULT_GDD_DATABASE = [
     summary: "Línea de tiempo de producción del juego y fases de balanceo artístico.",
     content: `
       <h2>6.1 Hitos del Proyecto</h2>
-      <p>El plan de desarrollo de Realms of Ruin contempla 10 meses de trabajo estructurado:</p>
+      <p>El plan de desarrollo de The Great Oblivion contempla 10 meses de trabajo estructurado:</p>
       
       <div class="note-box" style="border-left-color: var(--color-roadmap);">
         <strong>Fase 1: Prototipo Mecánico (Meses 1-2)</strong><br>
