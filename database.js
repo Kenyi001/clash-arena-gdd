@@ -4,45 +4,55 @@ const DEFAULT_GDD_DATABASE = [
     id: "vision_general",
     title: "1. Visión General y Concepto",
     category: "concept",
-    summary: "La visión: la diversión táctica de un RTS clásico (Warcraft 3) con los controles táctiles de Clash of Clans — base pre-construida, ejércitos autónomos liderados por un héroe y la Bandera de Comando como único control.",
+    summary: "Un RTS 1v1 de 5 a 10 minutos en mapa isométrico abierto con niebla de guerra: escuadras, un héroe que sube de nivel, la economía de la Red del Canto, campamentos del Olvido y reliquias. Móvil primero, con paridad de mouse.",
     content: `
       <h2>1.1 Resumen del Proyecto</h2>
-      <p><strong>Realms of Ruin: 1v1 Clash</strong> es un juego de estrategia en tiempo real para móviles nacido de una idea concreta: recuperar la diversión táctica y competitiva de los RTS clásicos como <strong>Warcraft 3</strong>, eliminando lo único que los hace imposibles en móvil — sus controles. En duelos 1v1 síncronos de 3 minutos, cada jugador ataca la base del rival mientras sus propias defensas, pre-construidas antes de la batalla, contienen el asalto de forma autónoma.</p>
+      <p><strong>Realms of Ruin: 1v1 Clash</strong> (el prototipo jugable se llama <em>The Great Oblivion</em>, por el Gran Olvido del capítulo 8) es un juego de estrategia en tiempo real 1v1. Cada jugador elige una esquina de un mapa isométrico abierto, explora bajo niebla de guerra, captura Pozos de Ceniza, extiende su <strong>Red del Canto</strong> para escalar de nivel, comanda escuadras de combate y lleva a un <strong>héroe que sube de nivel</strong> a limpiar campamentos del Olvido y a recoger reliquias. Gana quien destruye la base rival; si nadie lo logra, el Olvido erosiona ambas bases y desempata. Las partidas duran entre <strong>5 y 10 minutos</strong>.</p>
 
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. Los mapas están compuestos por ruinas góticas, cementerios olvidados, ríos de fuego azul y defensas que cada facción interpreta con sus propios rituales, reliquias y runas.
+        <strong>Estética Visual:</strong> El juego se enmarca en la <em>Fantasía Oscura y Rúnica</em>. El mapa es una isla orgánica de terrazas y acantilados rodeada por el Olvido —el mundo des-escrito, dibujado como bruma y vacío—, con ruinas góticas, ríos de fuego azul y facciones que interpretan la ruina con sus propios rituales y runas.
       </div>
 
       <h2>1.2 La Problemática y la Solución</h2>
-      <p>Un RTS tradicional exige seleccionar unidades, dar órdenes constantes y microgestionar — inviable en una pantalla táctil. La solución de Realms of Ruin es adoptar el <strong>lenguaje táctil de Clash of Clans</strong> y repartir el control entre tres capas:</p>
+      <p>Un RTS tradicional exige seleccionar unidades una por una, construir bases y microgestionar sin pausa: inviable en una pantalla táctil. La solución es repartir el control en capas que caben en un pulgar y siguen siendo profundas con un mouse:</p>
       <ul>
-        <li><strong>Tú decides QUÉ y CUÁNDO:</strong> eliges qué unidades desplegar, dónde soltarlas y en qué momento — con un simple tap. Cero micromanagement.</li>
-        <li><strong>Las unidades deciden CÓMO:</strong> pathfinding por campos de flujo y auto-targeting determinista (ver capítulo 3). Una vez desplegadas, se dirigen y combaten solas.</li>
-        <li><strong>La Bandera de Comando decide HACIA DÓNDE:</strong> el único control táctico en batalla. Plantas la bandera en un punto del mapa y tus unidades convergen hacia él — inspirada en el comandante Stukov y sus infestados del cooperativo de StarCraft 2. Reposicionarla es tu forma de dirigir la ofensiva sin tocar una sola unidad.</li>
+        <li><strong>Pides tropas con una carta:</strong> tocar una carta despliega una escuadra junto a tu base (o junto a una Piedra de Canto conectada). No hay que apuntar al mapa ni construir edificios de producción.</li>
+        <li><strong>Diriges con pocos grupos:</strong> tu ejército se organiza en <strong>Grupo I, Grupo II y el Héroe</strong>. Con un toque eliges un grupo y con otro le das una orden: avanzar peleando, atacar un objetivo, defender un punto o moverte sin pelear.</li>
+        <li><strong>Las escuadras resuelven el combate:</strong> cada escuadra se mueve y pelea como una sola unidad con figuras visibles que caen al perder vida. Pathfinding por campos de flujo y selección de objetivos determinista (ver capítulo 3).</li>
+        <li><strong>El mapa te obliga a decidir:</strong> la economía depende de pozos repartidos por el mapa. Para crecer hay que explorar, limpiar campamentos y defender territorio.</li>
       </ul>
+
+      <div class="note-box" style="border-left-color: var(--color-roadmap);">
+        <strong>Evolución del diseño:</strong> las primeras versiones de esta Biblia proponían una base pre-construida, una Bandera de Comando única, Tótems consumibles, un carril fijo y duelos de 3 minutos. El prototipo jugable los reemplazó por mapa abierto con niebla, grupos y órdenes, reliquias del héroe y la Red del Canto, porque resultaban más divertidos de controlar y de ver. Los capítulos 4 y 6 todavía conservan parte del vocabulario anterior y se actualizarán después.
+      </div>
 
       <h2>1.3 Pilares de Diseño</h2>
       <ul>
         <li><strong>Diversión Ante Todo:</strong> cada mecánica se valida contra una pregunta: ¿hace la partida más divertida? Si una capa de complejidad no aporta diversión táctica, se corta.</li>
-        <li><strong>Fácil de Controlar, Profundo de Dominar:</strong> tap para desplegar y una bandera para dirigir; la profundidad emerge de qué despliegas, dónde y cuándo — no de la velocidad de tus dedos.</li>
-        <li><strong>Base Pre-construida Estratégica:</strong> el plano defensivo (Torres Rúnicas, Murallas, Cañones Necróticos, Trampas) se diseña ANTES de la batalla. Durante el duelo no se construye: tu base ya está lista y se defiende sola.</li>
-        <li><strong>El Héroe al Frente:</strong> tu primera y más importante decisión de despliegue. El héroe lidera el ejército con habilidades activas, y los <strong>Tótems consumibles</strong> — recursos que se gastan en batalla — permiten jugadas decisivas de un solo uso.</li>
-        <li><strong>Duelos Rápidos de Alta Intensidad:</strong> 3 minutos, generación acelerada de recursos en el último minuto y muerte súbita basada en daño. Móvil primero: una partida cabe en cualquier pausa.</li>
+        <li><strong>Pelear por el Mapa:</strong> la economía obliga a salir de la base. Los pozos, las Piedras de Canto y los campamentos neutrales crean frentes distintos en cada partida; el rush temprano no gana solo.</li>
+        <li><strong>Mirar una Pelea ya es Divertido:</strong> escuadras con figuras, proyectiles visibles, embestidas, impactos y caídas. El combate se lee y se disfruta aunque no se micromaneje.</li>
+        <li><strong>El Héroe al Frente:</strong> el héroe gana experiencia, aprende tres habilidades (niveles 1, 3 y 5), equipa hasta dos reliquias y abre el mapa. Llevarlo al frente es una apuesta real: si cae, tarda en volver.</li>
+        <li><strong>Fácil de Controlar, Profundo de Dominar:</strong> un toque para pedir tropas, un toque para ordenar. La profundidad sale de qué grupo va adónde, cuándo reforzar y qué pozo defender.</li>
+        <li><strong>Identidad Propia:</strong> la estrategia se inspira en la tradición RTS —héroe y neutrales de <em>Warcraft 3</em>; escuadras, puntos estratégicos y tecnología por territorio de <em>Dawn of War</em>— pero nunca se toman nombres, unidades ni estética. Todo nombre, unidad y efecto sale de esta Biblia.</li>
+        <li><strong>Móvil Primero, Mouse al Mismo Nivel:</strong> los controles se diseñan para táctil en horizontal; en PC el mouse ofrece exactamente las mismas acciones (clic derecho o mantener para mover, borde de pantalla para desplazar la cámara).</li>
       </ul>
 
       <h2>1.4 Público Objetivo</h2>
-      <p>Dos audiencias que convergen: veteranos de <strong>Warcraft 3</strong> y los RTS clásicos que extrañan esa cultura competitiva pero juegan hoy en el móvil, y jugadores de <strong>Clash of Clans / Clash Royale</strong> que dominan el lenguaje táctil y buscan una ambientación más madura, oscura y gótica con mayor profundidad táctica.</p>
+      <p>Dos audiencias que convergen: veteranos de los RTS clásicos que extrañan la cultura competitiva, el héroe y el control del mapa pero juegan hoy en el móvil, y jugadores de <strong>Clash of Clans / Clash Royale</strong> que dominan el lenguaje táctil y buscan una ambientación más madura, oscura y gótica con mayor profundidad táctica.</p>
+
+      <h2>1.5 Plataforma y Estado</h2>
+      <p>El juego se desarrolla como aplicación web (Phaser 4 + TypeScript + Vite) y se empaquetará para Android con Capacitor; ver capítulo 5. Hoy se juega 1v1 contra una IA que obedece las mismas reglas que el jugador (misma economía, misma niebla, mismo despliegue). Facciones jugables: <strong>Corte Sepulcral</strong> y <strong>Procesión del Alba Falsa</strong>; el Verdín y los Relojeros del Eco son las próximas facciones.</p>
     `
   },
   {
     id: "bucle_principal",
     title: "2. Bucle de Juego Principal (Core Loop)",
     category: "gameplay",
-    summary: "Construcción defensiva pre-partida, combate con mazo de cartas, héroe, Bandera de Comando y tótems, más ciclo de recompensas.",
+    summary: "Ciclo de una partida (esquina, niebla, pozos, Red del Canto), economía de Cenizas, control del ejército con Grupo I/II y héroe, refuerzos, tope de población, veteranía, héroe con niveles, campamentos del Olvido y reliquias.",
     content: `
-      <h2>2.1 El Ciclo del Comandante de las Sombras</h2>
-      <p>El bucle de juego principal entrelaza la gestión de la base y la colección de cartas de combate:</p>
-      
+      <h2>2.1 El Ciclo de una Partida</h2>
+      <p>Una partida de 5 a 10 minutos recorre tres fases que se solapan: elegir esquina y explorar, expandir la Red del Canto peleando por el mapa, y cerrar la partida destruyendo la base rival antes de que el Olvido lo decida:</p>
+
       <div class="diagram-container">
         <svg viewBox="0 0 500 120" width="100%" height="120">
           <defs>
@@ -59,87 +69,146 @@ const DEFAULT_GDD_DATABASE = [
               <stop offset="100%" stop-color="#db2777" />
             </linearGradient>
           </defs>
-          <rect x="35" y="35" width="90" height="50" rx="8" fill="url(#g-purple)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-          <text x="80" y="65" fill="#fff" font-size="10" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">1. DISEÑAR BASE</text>
-          
-          <path d="M 125 60 L 160 60" fill="none" stroke="#64748b" stroke-width="2"/>
-          
-          <rect x="175" y="35" width="100" height="50" rx="8" fill="url(#g-cyan)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-          <text x="225" y="65" fill="#fff" font-size="10" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">2. DUELO 1v1 (CARTAS)</text>
-          
-          <path d="M 275 60 L 310 60" fill="none" stroke="#64748b" stroke-width="2"/>
-          
-          <rect x="325" y="35" width="100" height="50" rx="8" fill="url(#g-pink)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-          <text x="375" y="65" fill="#fff" font-size="9" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">3. REUNIR RUNAS</text>
+          <rect x="35" y="35" width="100" height="50" rx="8" fill="url(#g-purple)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <text x="85" y="65" fill="#fff" font-size="9" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">1. ESQUINA Y NIEBLA</text>
 
-          <path d="M 425 60 L 450 60 A 10 10 0 0 1 460 70 L 460 100 A 10 10 0 0 1 450 110 L 50 110 A 10 10 0 0 1 40 100 L 40 70 A 10 10 0 0 1 50 60 L 75 60" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M 135 60 L 170 60" fill="none" stroke="#64748b" stroke-width="2"/>
+
+          <rect x="185" y="35" width="130" height="50" rx="8" fill="url(#g-cyan)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <text x="250" y="65" fill="#fff" font-size="9" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">2. POZOS Y RED DEL CANTO</text>
+
+          <path d="M 315 60 L 350 60" fill="none" stroke="#64748b" stroke-width="2"/>
+
+          <rect x="365" y="35" width="100" height="50" rx="8" fill="url(#g-pink)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <text x="415" y="65" fill="#fff" font-size="9" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold">3. DESTRUIR LA BASE</text>
+
+          <path d="M 415 85 L 415 100 A 10 10 0 0 1 405 110 L 95 110 A 10 10 0 0 1 85 100 L 85 85" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
         </svg>
       </div>
 
-      <h2>2.2 El Héroe y la Bandera de Comando</h2>
-      <p>El héroe entra primero en la arena: siempre está disponible al inicio del duelo y no compite por espacio en el mazo inicial de cartas. Su presencia marca el eje de la ofensiva, una figura de mando que abre camino antes de que las legiones de ceniza respondan al llamado.</p>
-      <p>La <strong>Bandera de Comando</strong> se planta tocando cualquier punto accesible del campo. Mientras su mandato rúnico permanece activo, anula temporalmente la prioridad natural de objetivo de las unidades propias: convergen hacia ese punto o refuerzan los ataques cercanos. Replantarla tiene un cooldown corto, de unos segundos, para que sea una decisión táctica puntual y no un control continuo tipo joystick, preservando el pilar de <em>cero micromanagement</em>.</p>
-      <p>Los <strong>Tótems</strong> son reliquias consumibles elegidas antes del combate junto al plano de base. Cada comandante puede equipar un máximo de 1-2 por duelo; se activan una sola vez y su valor depende del timing exacto, no de improvisar nuevas herramientas durante la batalla.</p>
+      <ul>
+        <li><strong>Inicio:</strong> eliges una de las cuatro esquinas del mapa; la IA toma otra al azar y no se revela. Empiezas con 5 Cenizas, tu héroe y una escuadra inicial junto a la base. No sabes dónde está el rival: tienes que explorar.</li>
+        <li><strong>Medio:</strong> capturas pozos, construyes Piedras de Canto, subes el nivel del Canto, desbloqueas la cuarta carta y amplías el tope de población. El héroe limpia campamentos para abrir pozos y se equipa con reliquias.</li>
+        <li><strong>Final:</strong> con la base rival localizada, un ejército suficiente y el rival debilitado, asaltas. Si la partida se estanca, el Olvido erosiona ambas bases desde el minuto 8:30 (ver capítulo 3).</li>
+      </ul>
 
-      <h2>2.3 Economía de Combate (Éter y Ceniza)</h2>
-      <p>Dentro de cada duelo en la arena, la colocación de tropas está limitada por dos factores económicos:</p>
-      
+      <h2>2.2 Economía: Cenizas y Pozos de Ceniza</h2>
+      <p>El único recurso es la <strong>Ceniza</strong>, que se gasta en cartas de tropa, en Piedras de Canto y en refuerzos. Se genera de forma pasiva y crece al capturar territorio:</p>
       <table class="stats-table">
-        <tr>
-          <td class="stat-label">Cenizas de Almas</td>
-          <td class="stat-value">Recurso básico generado de forma pasiva por segundo durante el duelo. Se consume para invocar unidades de tu mazo de cartas (ej: Esqueletos, Caballeros de la Muerte).</td>
-        </tr>
-        <tr>
-          <td class="stat-label">Cristales de Éter Oscuro</td>
-          <td class="stat-value">Se extraen en zonas de conflicto del mapa. Permiten lanzar hechizos devastadores (ej: Lluvia de Fuego Azul).</td>
-        </tr>
+        <tr><td class="stat-label">Ingreso base</td><td class="stat-value">1 Ceniza por segundo, desde el segundo cero; la partida empieza con 5 Cenizas.</td></tr>
+        <tr><td class="stat-label">Pozos de Ceniza</td><td class="stat-value">9 pozos simétricos: el centro (en una cuenca baja y expuesta), cuatro laterales y cuatro diagonales (en mesetas defendibles). Capturar uno exige tener unidades solas en su radio de 2,5 celdas durante 14 segundos, y que ningún campamento neutral siga vivo allí. Cada pozo propio suma 0,35 Cenizas por segundo.</td></tr>
+        <tr><td class="stat-label">Piedra de Canto</td><td class="stat-value">Estructura que se construye sobre un pozo propio (4 Cenizas, 1.800 de vida, atacable). Triplica el ingreso de ese pozo y otorga visión de 7 celdas.</td></tr>
+        <tr><td class="stat-label">Reclutamiento</td><td class="stat-value">Cada carta tiene un costo en Cenizas y un tiempo mínimo entre despliegues de la facción (1,5 s la Corte, 0,5 s la Procesión). La mano muestra 4 cartas más la siguiente.</td></tr>
       </table>
 
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Escalada de Recursos:</strong> La generación de recursos se duplica durante el último minuto de la partida y se triplica durante la muerte súbita, empujando el cierre del duelo hacia decisiones agresivas y visibles.
+        <strong>Lore de la economía:</strong> los pozos son memoria cruda del mundo; las Piedras de Canto reescriben una línea del Canto Rúnico quebrado. Reescribir el Canto es la economía.
       </div>
 
-      <h2>2.4 Colección y Mejoras</h2>
-      <p>Los jugadores coleccionan cartas de tropas y hechizos, así como planos de defensas para su base. Al abrir cofres obtenidos en PvP, adquieren <strong>Runas de Sangre</strong> para subir el nivel de sus estructuras o tropas, incrementando el daño de sus cañones góticos y los puntos de vida de sus guerreros espectrales.</p>
-      <p>La complejidad del mazo y del ejército disponible se desbloquea de forma progresiva mediante el <strong>Rango de Mando</strong>. Cada nuevo rango introduce más opciones tácticas sin saturar al jugador durante sus primeros duelos.</p>
+      <h2>2.3 La Red del Canto y sus Niveles</h2>
+      <p>Una Piedra de Canto está <strong>conectada</strong> si existe una cadena de piedras propias, separadas como máximo 22 celdas entre sí, que llega hasta la base. Solo las piedras conectadas cuentan para el nivel del Canto, y destruir una piedra intermedia corta la red y puede bajar el nivel.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">Canto 1</td><td class="stat-value">Base (0 piedras conectadas). Tres cartas por facción, tope de 8 escuadras.</td></tr>
+        <tr><td class="stat-label">Canto 2</td><td class="stat-value">2 piedras conectadas. Desbloquea la <strong>cuarta carta</strong> de cada facción (Gólem de Lápidas, Penitente de la Brasa), las escuadras nuevas nacen con +10% de vida y el tope sube a 12 escuadras.</td></tr>
+        <tr><td class="stat-label">Canto 3</td><td class="stat-value">4 piedras conectadas. Todo el daño del equipo +10%, la Nova del héroe de la Corte golpea 1,5 veces más fuerte y el tope sube a 16 escuadras.</td></tr>
+      </table>
+
+      <h2>2.4 Control del Ejército</h2>
+      <h3>Grupos y selección</h3>
+      <p>Cada escuadra pertenece al <strong>Grupo I</strong> o al <strong>Grupo II</strong>; el héroe es su propio grupo. Los botones grandes Héroe, Grupo I, Grupo II y Todos seleccionan con un toque; un doble toque lleva la cámara al centro del grupo. También puedes tocar una escuadra propia para seleccionarla sola. Las escuadras nuevas entran al grupo seleccionado (Grupo I por defecto).</p>
+      <h3>Órdenes</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">Atacar-mover</td><td class="stat-value">Tocar suelo: avanzar peleando con lo que se encuentre y quedarse defendiendo el destino.</td></tr>
+        <tr><td class="stat-label">Foco</td><td class="stat-value">Tocar un enemigo (unidad, base, piedra o criatura): atacarlo hasta destruirlo y luego quedarse.</td></tr>
+        <tr><td class="stat-label">Guardia</td><td class="stat-value">Tocar un pozo o una piedra propia: patrullar a su alrededor (radio de 4 celdas) y defenderlo.</td></tr>
+        <tr><td class="stat-label">Mover</td><td class="stat-value">Mantener apretado o clic derecho sobre el suelo: desplazamiento forzado, sin pelear por el camino.</td></tr>
+      </table>
+      <h3>Despliegue, refuerzo y población</h3>
+      <ul>
+        <li><strong>Despliegue:</strong> tocar una carta coloca la escuadra junto a la base, o junto a la Piedra de Canto conectada más cercana al grupo seleccionado, y la suma a ese grupo.</li>
+        <li><strong>Reforzar:</strong> una escuadra con figuras perdidas, a 8 celdas o menos de la base o de una piedra conectada, repone una figura por (costo de la carta ÷ tamaño de la escuadra, redondeado hacia arriba). Con la escuadra seleccionada aparece el botón Reforzar.</li>
+        <li><strong>Tope de población:</strong> 8, 12 o 16 escuadras según el nivel del Canto. Los héroes y las escuadras de esqueletos invocadas no cuentan (esqueletos: máximo 4 escuadras libres).</li>
+        <li><strong>Veteranía:</strong> una escuadra sube de rango a las 3, 8 y 15 bajas (I, II y III); cada rango da +8% de daño y +5% de vida.</li>
+        <li><strong>Cámara:</strong> seguir al grupo seleccionado, viajes suaves al saltar a un grupo o al minimapa, desplazamiento por borde con el mouse, y rotación con Q/E o con dos dedos (se imanta a múltiplos de 45°).</li>
+      </ul>
+
+      <h2>2.5 El Héroe</h2>
+      <p>Cada facción tiene un héroe único: <strong>La Gran Archivista</strong> (Corte) y <strong>La Penitente del Último Recuerdo</strong> (Procesión). Es una unidad individual, no cuenta para el tope de población y se ordena como su propio grupo.</p>
+      <ul>
+        <li><strong>Experiencia y nivel:</strong> gana experiencia por bajas enemigas y de neutrales a 9 celdas o menos, por limpiar campamentos y, mucho más, por abatir al héroe rival. Sube hasta el nivel 5 (100, 200, 350 y 550 puntos entre niveles). Cada nivel añade +20% de vida, +12% de daño y +8% de poder de habilidad.</li>
+        <li><strong>Habilidades:</strong> una nueva en los niveles 1, 3 y 5. Corte: Nova del Archivo, Sellar Zona, Expediente Mayor. Procesión: Brasa del Recuerdo, Carrera del Alba, Último Recuerdo (detalle en el capítulo 7).</li>
+        <li><strong>Caída y regreso:</strong> si muere, reaparece en la base tras 10 segundos más 5 por nivel. Cerca de su base se cura un 5% de su vida por segundo.</li>
+        <li><strong>Reliquias:</strong> equipa hasta 2, recogidas al pisarlas.</li>
+      </ul>
+
+      <h2>2.6 Campamentos del Olvido y Reliquias</h2>
+      <p>Cada pozo nace custodiado por un <strong>campamento de criaturas del Olvido</strong> que ataca a ambos bandos, no persigue más allá de 6 celdas de su puesto y se regenera si no hay enemigos cerca. Hay que limpiarlo para capturar el pozo, así que el héroe y el ejército son quienes abren el mapa. La fuerza depende de la distancia del pozo a la base ocupada más cercana:</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">Nivel 1 (cerca)</td><td class="stat-value">3 Ecos Sin Nombre. Experiencia de campamento: 25. Suelta una reliquia el 75% de las veces (siempre de nivel 1).</td></tr>
+        <tr><td class="stat-label">Nivel 2 (medio)</td><td class="stat-value">2 Ecos Sin Nombre y 2 Voces Sin Cuerpo. Experiencia: 60. Siempre suelta reliquia: la mitad de las veces de nivel 2 y el resto de nivel 1.</td></tr>
+        <tr><td class="stat-label">Nivel 3 (lejos)</td><td class="stat-value">2 Guardianes Des-escritos y 2 Voces Sin Cuerpo. Experiencia: 120. Siempre suelta reliquia: 60% de nivel 3 y el resto de nivel 2.</td></tr>
+      </table>
+      <p>Las <strong>reliquias</strong> tienen efectos numéricos simples (más vida, daño del héroe, aura de daño y curación en área) y se describen en el capítulo 7. Encadenan el ciclo: limpiar el campamento abre el pozo, el pozo permite la Piedra de Canto y la piedra sube el nivel del Canto.</p>
+
+      <h2>2.7 Colección y Progresión (Planificado)</h2>
+      <p>La progresión de largo plazo —colección de cartas, mejoras permanentes y rangos— no está implementada en el prototipo. La intención de diseño es que la complejidad se desbloquee de forma gradual (más cartas, facciones y reliquias) sin saturar los primeros duelos, y que cualquier recompensa afecte a la variedad y no a la potencia básica de un duelo 1v1.</p>
     `
   },
   {
     id: "pvp_combate",
     title: "3. Sistema Multijugador (PvP)",
     category: "pvp_pve",
-    summary: "Detalles del sistema de combate 1v1, zonas de invocación y reglas del asalto.",
+    summary: "Reglas del 1v1: mapa de 64x64 con terrazas, esquinas y niebla, visión y altura, zonas de despliegue, selección de objetivos, pathfinding, el Olvido como desempate, empate y la IA rival que juega con las mismas reglas.",
     content: `
       <h2>3.1 Reglas del Enfrentamiento 1v1</h2>
-      <p>Al iniciar la partida, el mapa se divide en dos campos simétricos. En tu mitad se renderiza tu base pre-diseñada. En la mitad superior se encuentra la base del oponente. Un río de energía espiritual separa ambos territorios, conectados únicamente por dos puentes rúnicos.</p>
+      <p>El mapa es una isla orgánica dentro de una grilla de 64 x 64 celdas, con simetría rotacional de cuatro: sirve cualquier esquina de inicio. Las cuatro esquinas son los puntos de inicio, y fuera de la isla comienza el Olvido, que se dibuja como bruma y vacío.</p>
 
       <div class="note-box" style="border-left-color: var(--color-pvp);">
-        <strong>Mecánica de Despliegue:</strong> Solo puedes invocar tropas dentro de tu "Zona de Despliegue" autorizada (que inicialmente cubre tu mitad de mapa). A medida que destruyes torres defensivas enemigas, la zona de invocación se expande en el territorio enemigo, permitiéndote atacar más cerca del Ayuntamiento rival.
+        <strong>Elección de Esquina:</strong> al empezar se muestran las cuatro esquinas y tocas una. La IA elige otra al azar y no se revela: debes encontrar su base explorando.
       </div>
 
       <div class="note-box" style="border-left-color: var(--color-pvp);">
-        <strong>Sin Refugio Pasivo:</strong> El enfrentamiento es simultáneo y mutuo, no una procesión de turnos. Ambos comandantes atacan y defienden al mismo tiempo, bajo el mismo reloj maldito. Quedarte inmóvil, sin desplegar tropas, no detiene la ofensiva enemiga contra tu base: el rival sigue avanzando igual. La pasividad solo entrega tu Zona de Despliegue al estancamiento y renuncia a presionar al adversario. No existe turtlear para forzar un empate seguro; el tiempo y el enemigo corren contra ti, actúes o no.
+        <strong>Niebla de Guerra:</strong> cada celda es inexplorada (negra), explorada (atenuada; se recuerdan el terreno y las bases vistas) o visible. La visión por defecto es de 6 celdas; Ballestera Espectral y Corredora de Antorcha ven 8; la base 7; un pozo propio 4 y una Piedra de Canto 7. Solo puedes elegir como objetivo a lo que tu equipo ve, y la IA obedece lo mismo. El minimapa muestra la niebla, los pozos y las unidades visibles.
       </div>
 
       <div class="note-box" style="border-left-color: var(--color-pvp);">
-        <strong>Orientación y Cámara:</strong> El duelo se juega con el teléfono en horizontal, como una mesa maldita vista desde el filo propio. El mapa tiene forma de rombo/diamante, pero cada cliente renderiza la guerra desde abajo hacia arriba: tu base siempre arde en la parte inferior de la pantalla y la rival espera arriba. La vista está espejada por cliente; no hay cámara compartida donde un comandante vea el mundo al revés, sino una primera persona táctica al estilo Clash Royale.
+        <strong>Terreno y Altura:</strong> el terreno tiene 4 niveles en terrazas separados por acantilados que solo se cruzan por rampas. Atacar a un objetivo más bajo hace +25% de daño; disparar a distancia cuesta arriba hace -25%. Cada nivel de altura suma 1 a la visión del que mira, y desde abajo no se ve la meseta (solo a 2 celdas o menos). Las bases están en mesetas de nivel 2 con una rampa principal y otra secundaria: las rampas son pasos que se defienden y se emboscan.
       </div>
 
-      <h2>3.2 IA de Unidades: Selección de Objetivos (Targeting)</h2>
-      <p>El comportamiento y trayectoria de las tropas desplegadas está regido por un conjunto de reglas deterministas que los jugadores pueden manipular tácticamente:</p>
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>Sin Refugio Pasivo:</strong> el enfrentamiento es simultáneo. Quedarte quieto no detiene al rival ni la economía de su Red del Canto; el reloj del Olvido corre para ambos, así que turtlear no garantiza un empate seguro.
+      </div>
+
+      <h2>3.2 Zonas de Despliegue</h2>
+      <p>Una carta despliega su escuadra junto a tu base o junto a la Piedra de Canto conectada más cercana al grupo seleccionado, sin necesidad de apuntar. Para tests y para la IA existe el despliegue con coordenadas, que solo se acepta en zonas válidas: un círculo de 6 celdas alrededor de la base y uno de 3,5 alrededor de cada pozo propio. Capturar y conectar territorio es la forma de abrir frentes nuevos.</p>
+
+      <h2>3.3 IA de Unidades: Selección de Objetivos (Targeting)</h2>
+      <p>El comportamiento de las escuadras sigue reglas deterministas que el jugador puede aprovechar:</p>
       <ul>
-        <li><strong>Prioridad por Favoritos:</strong> Las unidades tienen un objetivo predefinido. Los <em>Caballeros de la Muerte</em> y <em>Nigromantes</em> buscan el objetivo enemigo más cercano (unidades o edificios). Sin embargo, ciertas tropas pesadas o de asedio priorizan <strong>únicamente edificios</strong>, ignorando por completo el fuego de las tropas defensoras hasta golpear las estructuras.</li>
-        <li><strong>Umbral de Visión (Sight Range):</strong> Cada tropa posee un radio de detección rúnica. Si un enemigo entra en este radio, la tropa fijará su objetivo en él. Si el objetivo sale del radio o es destruido, la tropa reevaluará el mapa para seleccionar el siguiente objetivo más cercano.</li>
-        <li><strong>Estrategias de "Pulling" (Tirón):</strong> Los jugadores avanzados aprovechan esta heurística de proximidad. Al desplegar tropas o cartas baratas como cebo en el centro del mapa, pueden "atraer" a una tropa atacante pesada enemiga fuera de su carril original, distrayéndola para que sea eliminada por las torres del Ayuntamiento.</li>
+        <li><strong>Prioridad por Rol:</strong> la mayoría de las escuadras buscan el objetivo visible más cercano (unidades o estructuras). Los <em>Incursores de Alba</em> solo atacan estructuras e ignoran a las unidades hasta destruirlas.</li>
+        <li><strong>Umbral de Detección:</strong> mientras avanzan o guardan, las escuadras enfrentan a los enemigos visibles dentro de su radio de detección (tres veces su alcance, con un mínimo de 4 celdas). Si el objetivo desaparece o muere, reevalúan el siguiente más cercano.</li>
+        <li><strong>Órdenes que cambian la prioridad:</strong> <em>Foco</em> fija un objetivo hasta destruirlo; <em>Mover</em> ignora el combate hasta llegar; <em>Guardia</em> y <em>Atacar-mover</em> pelean con lo que aparezca.</li>
+        <li><strong>Ventajas de armadura:</strong> cada unidad tiene un multiplicador de daño contra armadura ligera, pesada y estructuras (por ejemplo, la Ballestera hace 1,2 contra ligeras y 0,7 contra pesadas).</li>
+        <li><strong>Defensa de Base:</strong> la base dispara a los enemigos que se acerquen a 6,5 celdas (55 de daño por segundo) y tiene 14.000 de vida. Los pozos y las piedras propias no disparan, pero sí otorgan visión.</li>
+        <li><strong>Neutrales:</strong> las criaturas del Olvido atacan a quien se acerque a 5 celdas de su puesto y vuelven a casa si se alejan más de 6.</li>
       </ul>
 
-      <h2>3.3 Navegación y Evitación de Obstáculos (Pathfinding)</h2>
-      <p>Para evitar un coste de procesamiento prohibitivo en dispositivos móviles al calcular rutas en tiempo real con docenas de tropas activas, Realms of Ruin utiliza un sistema híbrido optimizado:</p>
+      <h2>3.4 Navegación y Evitación de Obstáculos (Pathfinding)</h2>
       <ul>
-        <li><strong>Campos de Flujo de Carriles (Lane Flow Fields):</strong> El mapa cuenta con vectores de dirección precalculados invisibles instalados en las calles que conducen a los puentes y torres. Las unidades terrestres simplemente leen el vector debajo de sus pies y avanzan en esa dirección, lo que garantiza que sigan las rutas lógicas del mapa sin ejecutar algoritmos complejos como A* en cada tick.</li>
-        <li><strong>Fuerzas de Dirección Locales (Steering Behaviors):</strong> Para evitar que las tropas atraviesen muros o se encallen entre ellas, se aplican fuerzas locales de <em>Separación</em> y <em>Evitación</em>. Esto permite que los ejércitos de esqueletos fluyan de forma orgánica alrededor de las esquinas o se empujen sutilmente al cruzar los angostos puentes de la arena.</li>
-        <li><strong>Unidades Aéreas:</strong> Las gárgolas e invocaciones voladoras ignoran la grilla de colisiones de tierra y los campos de flujo de carriles, trazando una línea recta (vector directo) hacia su objetivo activo.</li>
+        <li><strong>Campos de Flujo:</strong> las rutas se calculan con campos de flujo por destino, con caché, que respetan acantilados, rampas, obstáculos y el borde de la isla. Las unidades leen el vector bajo sus pies y avanzan sin ejecutar A* en cada tick.</li>
+        <li><strong>Fuerzas de Separación:</strong> una separación local evita que las escuadras se solapen y deja que los ejércitos fluyan alrededor de ruinas y por las rampas.</li>
+        <li><strong>Sin Unidades Aéreas por Ahora:</strong> todas las escuadras actuales son terrestres.</li>
       </ul>
+
+      <h2>3.5 Condiciones de Victoria, el Olvido y el Empate</h2>
+      <ul>
+        <li><strong>Victoria:</strong> destruir la base enemiga (14.000 de vida).</li>
+        <li><strong>El Olvido como desempate:</strong> a los 8 minutos y 30 segundos (510 s) el Olvido empieza a erosionar <em>ambas</em> bases por igual, un 1,2% de su vida máxima por segundo. La base con menos vida cae primero, de modo que lo que cuenta es haber dañado más al rival y haber protegido la propia. La partida no puede estancarse más allá de unos 10 minutos.</li>
+        <li><strong>Empate:</strong> si ambas bases caen en el mismo instante, la partida es un empate; ningún bando se lleva la victoria.</li>
+      </ul>
+
+      <h2>3.6 La IA Rival</h2>
+      <p>La IA usa la misma economía, la misma niebla y las mismas zonas de despliegue que el jugador, sin ingresos extra. Sus estados son explorar (con unidades rápidas), capturar pozos, limpiar campamentos con su héroe, construir Piedras de Canto, defender (si ve amenazas cerca de su base, pozos o piedras) y atacar en oleadas cuando su ejército supera un umbral y no antes de los 4 minutos y 30 segundos. Su héroe se retira por debajo del 30% de vida y vuelve por encima del 80%. El objetivo de balance es que gane al menos el 35% de las partidas contra el jugador del banco de pruebas.</p>
     `
   },
   {
@@ -188,50 +257,68 @@ const DEFAULT_GDD_DATABASE = [
     id: "pila_tecnologica",
     title: "5. Pila Tecnológica y Arquitectura",
     category: "tech",
-    summary: "Netcode síncrono para despliegue de cartas, héroe, Bandera de Comando, tótems, bases de datos y simulación en servidor.",
+    summary: "Pila web (Phaser 4, TypeScript, Vite, Vitest; Capacitor para móvil), separación sim/view, pruebas, por qué reemplazó a Unity, dirección de arte 2.5D procedural y boceto del multijugador futuro.",
     content: `
-      <h2>5.1 Arquitectura del Servidor y Cliente</h2>
-      <p>Para garantizar una sincronización fluida del despliegue de cartas, la Bandera de Comando, la activación de Tótems y el movimiento de la inteligencia artificial de las tropas, se propone la siguiente pila:</p>
-      
+      <h2>5.1 Pila Tecnológica Actual</h2>
+      <p>El juego se desarrolla como aplicación web en el directorio <em>web/</em> del repositorio del juego. Todo es texto: se itera al instante y se verifica jugando en el navegador.</p>
+
       <table class="stats-table">
         <tr>
-          <td class="stat-label">Motor de Juego (Cliente)</td>
-          <td class="stat-value"><strong>Unity Engine (C#)</strong> con canalizaciones de renderizado ligero (URP). Esencial para lograr shaders de fuego azul, niebla espiritual y modelado gótico optimizados para dispositivos móviles antiguos. Incluye <strong>Astar Pathfinding Project</strong> como plugin concreto para el pathfinding de las unidades autónomas.</td>
+          <td class="stat-label">Motor y Render</td>
+          <td class="stat-value"><strong>Phaser 4</strong> (WebGL) con <strong>TypeScript</strong>. Proyección isométrica 2.5D con cámara orbital, sin assets externos: terreno, unidades y efectos se generan de forma procedural.</td>
         </tr>
         <tr>
-          <td class="stat-label">Netcode de Combate</td>
-          <td class="stat-value">Servidor de simulación autoritativa basado en <strong>Go (Golang)</strong>. Dado que las tropas se mueven de forma autónoma tras ser desplegadas, el servidor solo necesita recibir eventos como "Carta Desplegada en Coordenadas X/Y", "Bandera de Comando Activada en Coordenadas X/Y" y "Tótem Activado", procesándolos con el mismo modelo de tick determinista para simular el movimiento de la IA de forma idéntica en ambos clientes con sincronización de ticks de 30Hz.</td>
+          <td class="stat-label">Herramientas</td>
+          <td class="stat-value"><strong>Vite</strong> para desarrollo y empaquetado; <strong>Vitest</strong> para las pruebas; comprobación de tipos con tsc.</td>
         </tr>
         <tr>
-          <td class="stat-label">Matchmaking y Colas</td>
-          <td class="stat-value"><strong>Redis</strong> y microservicios en Node.js que manejan el registro de emparejamientos dinámicos de duelos rápidos.</td>
+          <td class="stat-label">Móvil</td>
+          <td class="stat-value"><strong>Capacitor</strong> empaquetará el juego como aplicación Android más adelante; el juego web debe funcionar igual con táctil y con mouse.</td>
         </tr>
         <tr>
-          <td class="stat-label">Base de Datos</td>
-          <td class="stat-value"><strong>Firebase (Firestore)</strong> junto con <strong>Google Play Games Services (GPGS)</strong> en vez de una base de datos relacional propia: login sin fricción para el jugador, logros y guardado en la nube gratuito, alineado con Android como primera plataforma de lanzamiento. Almacena plantillas de base, progresión del héroe, raza seleccionada, loadout de tótems e historial de compras.</td>
-        </tr>
-        <tr>
-          <td class="stat-label">Hosting y Orquestación</td>
-          <td class="stat-value"><strong>Google Cloud (GKE)</strong> con <strong>Agones</strong> — el orquestador open-source co-desarrollado por Google y Ubisoft para servidores de juego dedicados de baja latencia sobre Kubernetes, que crea y destruye instancias del servidor de simulación según el volumen de duelos 1v1 activos.</td>
+          <td class="stat-label">Servicios en Línea</td>
+          <td class="stat-value">Aún no existen: hoy se juega contra una IA local. Matchmaking, cuentas y guardado en la nube se decidirán cuando el multijugador entre en alcance (candidatos previos: Firebase con Google Play Games Services, Redis, Agones).</td>
         </tr>
       </table>
 
       <div class="note-box" style="border-left-color: var(--color-tech);">
-        <strong>Requisitos Android:</strong> El lanzamiento inicial fija API mínima 29 (Android 10) para concentrar QA en dispositivos modernos sin abandonar gama media. Vulkan será la API gráfica prioritaria; OpenGL ES 3.2 queda solo como fallback de compatibilidad. El empaquetado de producción debe publicarse como Android App Bundle (.aab). Si los assets 3D superan el límite de 200 MB del módulo base, se distribuirán mediante Play Asset Delivery.
+        <strong>Requisitos Android (objetivo):</strong> API mínima 29 (Android 10), WebView con WebGL y publicación como Android App Bundle (.aab). El rendimiento objetivo es 60 fps con unas 80 figuras en pantalla y sin trabas de más de 50 ms.
       </div>
 
+      <h2>5.2 Por qué la Web Reemplazó a Unity</h2>
+      <p>El proyecto empezó en Unity (el prototipo queda como referencia y ya no se desarrolla). El 2 de diciembre de 2026 se decidió migrar a Phaser 4, TypeScript y Vite por las siguientes razones, registradas en el archivo de decisiones del juego:</p>
+      <ul>
+        <li><strong>Velocidad y diversión de desarrollo:</strong> en la web todo es texto y se itera en segundos; en Unity cada cambio costaba minutos.</li>
+        <li><strong>Compatibilidad con agentes de IA:</strong> escenas y prefabs de Unity no se editan con seguridad por texto, y el modo batch es imposible con el Editor abierto. En web un agente puede editar, correr pruebas y verificar visualmente en el navegador integrado.</li>
+        <li><strong>Costo aceptado:</strong> sin 3D pesado. Con sprites 2.5D no hace falta.</li>
+        <li><strong>Cambio de diseño asociado:</strong> el carril fijo cedió su lugar al mapa abierto isométrico y la plataforma principal sigue siendo el móvil en horizontal.</li>
+      </ul>
+
+      <h2>5.3 Arquitectura: Simulación y Vista Separadas</h2>
+      <table class="stats-table">
+        <tr>
+          <td class="stat-label">src/sim</td>
+          <td class="stat-value">Lógica pura y determinista, sin Phaser ni DOM: reglas de unidades, economía, Red del Canto, héroes, campamentos, niebla, terreno, órdenes, IA y balance. Es lo único que decide el resultado de una partida.</td>
+        </tr>
+        <tr>
+          <td class="stat-label">src/view</td>
+          <td class="stat-value">Render Phaser 2.5D y la interfaz táctil: terreno por terrazas, escuadras en formación, proyectiles, niebla, minimapa, botones de grupos, héroe y cartas. Solo lee el estado de la simulación y recibe sus eventos (golpes, caídas, capturas, niveles); filtra al enemigo según la niebla.</td>
+        </tr>
+        <tr>
+          <td class="stat-label">Contrato de Datos</td>
+          <td class="stat-value">Las estadísticas de unidades, héroes, habilidades, reliquias y campamentos viven como datos en <em>src/sim/config.ts</em>. Ese archivo es la fuente de verdad del balance; esta Biblia lo documenta pero no lo reemplaza.</td>
+        </tr>
+        <tr>
+          <td class="stat-label">Pruebas</td>
+          <td class="stat-value">Suites de Vitest sobre la simulación: terreno y accesibilidad, niebla, escuadras, Red del Canto, héroes, campamentos y reliquias, control del ejército, IA y un banco de balance que juega partidas completas (5 a 10 minutos y una IA que gane al menos el 35%).</td>
+        </tr>
+      </table>
+
+      <h2>5.4 Determinismo y Multijugador Futuro</h2>
       <div class="note-box" style="border-left-color: var(--color-tech);">
-        <strong>Dirección de Arte: Miniaturas de Mesa:</strong> Los modelos 3D siguen una miniatura de mesa low-poly, con espíritu de figura pintada a mano e inspiración directa en Dungeons & Dragons, Warhammer y las unidades de Warcraft 3 de su época. Siluetas gruesas, poses icónicas y detalle justo: lo suficiente para sugerir armadura, rito y materia sin saturar. Algunas partes quedan a la imaginación, como en una pieza física. Prima la lectura a distancia en pantalla pequeña sobre el foto-realismo, alineado con el bajo coste de renderizado móvil.
+        <strong>Determinismo:</strong> la simulación usa un generador de números aleatorios con semilla y genera el terreno desde esa semilla, de modo que la misma entrada produce la misma partida. Esto permite pruebas reproducibles, repeticiones y, más adelante, sincronización entre jugadores.
       </div>
-
-      <h2>5.2 Consistencia del Servidor: Matemática de Punto Fijo (Fixed-Point Math)</h2>
-      <div class="note-box" style="border-left-color: var(--color-tech);">
-        <strong>El Desafío de la Sincronización Móvil:</strong> El juego se ejecuta tanto en dispositivos iOS (ARM) como Android (diversos procesadores ARM y x86). Los cálculos matemáticos de punto flotante estándar de los procesadores varían sutilmente a nivel de hardware, lo que provocaría que un Caballero de la Muerte se desplace una fracción de píxel diferente en cada teléfono, causando desincronizaciones críticas del estado de batalla tras unos segundos.
-      </div>
-      <p>Para resolver esto, Realms of Ruin utiliza un motor físico y matemático de <strong>Punto Fijo (Fixed-Point Math)</strong> en lugar de números flotantes (float). Todas las posiciones, colisiones, rangos de ataque y daño se calculan utilizando enteros puros con una resolución fija (por ejemplo, multiplicando los floats por 1000 internamente). Esto garantiza determinismo puro y absoluto: la simulación matemática de la IA en el servidor y en ambos dispositivos da exactamente el mismo resultado bit por bit.</p>
-
-      <h2>5.3 Diagrama de Flujo de Red (Sincronización Síncrona 1v1)</h2>
-      <p>El siguiente flujo ilustra cómo se coordinan las acciones de cartas, mitigando la latencia en tiempo real sin desincronizar la posición de las unidades:</p>
+      <p>El multijugador 1v1 aún no está implementado. Como la simulación es TypeScript puro, la opción natural es ejecutar la misma simulación en un servidor Node autoritativo (o en lockstep) y enviar solo eventos como "carta desplegada", "orden de grupo" o "habilidad lanzada". Antes de fijarlo hay que evaluar un riesgo: el motor usa números de coma flotante y funciones trigonométricas cuyo resultado puede variar entre motores de JavaScript, por lo que, si se elige lockstep entre clientes distintos, habrá que pasar a aritmética de punto fijo o a un servidor autoritativo. El siguiente boceto describe el flujo de sincronización objetivo, no una implementación existente:</p>
 
       <div class="diagram-container">
         <!-- Diagrama Complejo de Sincronización Netcode -->
@@ -265,7 +352,7 @@ const DEFAULT_GDD_DATABASE = [
 
           <!-- Servidor Autoritativo -->
           <rect x="270" y="30" width="160" height="180" rx="8" fill="url(#grad-gray-box)" stroke="#8b5cf6" stroke-width="1.5"/>
-          <text x="350" y="60" fill="#fff" font-size="12" font-family="'Outfit', sans-serif" font-weight="bold" text-anchor="middle">SERVIDOR (Go/WSS)</text>
+          <text x="350" y="60" fill="#fff" font-size="12" font-family="'Outfit', sans-serif" font-weight="bold" text-anchor="middle">SERVIDOR (sim TS)</text>
           <rect x="285" y="80" width="130" height="40" rx="4" fill="rgba(139, 92, 246, 0.1)" stroke="rgba(139, 92, 246, 0.3)"/>
           <text x="350" y="98" fill="#c084fc" font-size="9" text-anchor="middle" font-weight="bold">3. Simulación Ticks 30Hz</text>
           <text x="350" y="110" fill="#a78bfa" font-size="8" text-anchor="middle">Valida Cenizas y Coordenadas</text>
@@ -290,6 +377,17 @@ const DEFAULT_GDD_DATABASE = [
           <text x="590" y="158" fill="#a78bfa" font-size="9" text-anchor="middle">6. Renderiza Spawn e IA</text>
         </svg>
       </div>
+
+      <h2>5.5 Dirección de Arte: 2.5D Procedural</h2>
+      <p>La dirección visual es un 2.5D estilizado, legible a distancia en pantalla pequeña y barato de renderizar en móvil, en el espíritu de Kingdom Rush, Bad North o Clash Royale. No hay modelos 3D ni texturas pintadas: todo se dibuja por código.</p>
+      <ul>
+        <li><strong>Terreno por terrazas:</strong> cuatro niveles de altura con estratos de acantilado en bandas, un filo claro en el borde superior y una sombra de contacto al pie. Cada nivel sube un 6-8% la luminosidad para que la altura se lea sin ruido. Las rampas son cuñas inclinadas, algo más claras que el suelo plano.</li>
+        <li><strong>El Olvido como borde:</strong> el contorno de la isla es orgánico y se disuelve en bruma translúcida y vacío, no en agua.</li>
+        <li><strong>Unidades:</strong> siluetas gruesas de 32 a 64 px con sombreado plano de 2 a 3 tonos, contorno oscuro teñido y brillo en el borde superior izquierdo. El color de equipo ocupa entre el 20% y el 30% de la parte superior de la figura más un anillo suave en el suelo.</li>
+        <li><strong>Animación de recortes (cutout):</strong> cada tipo de unidad tiene un rig de piezas que se hornea una sola vez en un atlas de cuadros; los estados son reposo, caminar, atacar y morir, con balanceo suave y un estiramiento breve en cada golpe.</li>
+        <li><strong>Paleta gótica oscura:</strong> terreno entre el 18% y el 38% de luminancia y baja saturación; cabezas y armas más claras. Corte Sepulcral en hueso frío (#D6DCE2) y cian helado (#5CE1E6); Procesión del Alba Falsa en hierro oscuro con brasa y oro (#FF8C32, #FFD166). La saturación alta se reserva para detalles de facción, brasas y efectos activos.</li>
+        <li><strong>Rendimiento:</strong> el terreno (unas 3.000 celdas) se hornea en texturas por bloques de 16 x 16 y solo se vuelve a hornear al rotar o inclinar la cámara; el desplazamiento y el zoom son transformaciones de GPU. Las partes de unidad se agrupan en atlas para minimizar llamadas de dibujo.</li>
+      </ul>
     `
   },
   {
@@ -326,14 +424,27 @@ const DEFAULT_GDD_DATABASE = [
     id: "catalogo_unidades",
     title: "7. Catálogo de Tropas y Enemigos",
     category: "gameplay",
-    summary: "Fichas técnicas y estadísticas de las 4 razas jugables y los enemigos oscuros del PvE.",
+    summary: "Catálogo con las cifras reales del juego: cartas, escuadras, héroes y habilidades de la Corte Sepulcral y la Procesión del Alba Falsa, criaturas del Olvido, reliquias y las próximas facciones. El código manda en el balance.",
     content: `
       <h2>7.1 Ejércitos Espectrales (Temática Rúnica y Gótica)</h2>
-      <p>El catálogo reúne tropas de las 4 razas jugables —Corte Sepulcral, El Verdín, Relojeros del Eco y Procesión del Alba Falsa— junto con los enemigos de la campaña PvE, todos filtrados por la estética oscura y rúnica de Realms of Ruin:</p>
+      <p>Este catálogo documenta las dos facciones jugables hoy —<strong>Corte Sepulcral</strong> y <strong>Procesión del Alba Falsa</strong>—, los héroes, las criaturas del Olvido que custodian los pozos y las reliquias. El Verdín y los Relojeros del Eco figuran como próximas facciones, y los enemigos del Caos pertenecen a la campaña PvE.</p>
 
-      <h3>Cartas de Tropas Básicas (Jugador)</h3>
+      <div class="note-box" style="border-left-color: var(--color-gameplay);">
+        <strong>Fuente de verdad:</strong> las cifras de este capítulo provienen del código del juego (<em>src/sim/config.ts</em>). Si hay una diferencia, el código manda en el balance y esta Biblia se actualiza para reflejarlo. La vida se indica por figura y total de la escuadra; el daño es por golpe de la escuadra completa y baja a medida que caen figuras.
+      </div>
+
+      <h3>Cómo Leer una Ficha</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">Escuadra y vida</td><td class="stat-value">Cada carta despliega una escuadra de 3 a 5 figuras con vida compartida; al perder vida mueren figuras y la escuadra pega menos. Vida total = vida por figura x figuras.</td></tr>
+        <tr><td class="stat-label">Daño</td><td class="stat-value">Daño por golpe de la escuadra completa y segundos entre golpes, antes de multiplicadores de armadura, altura, veteranía, nivel del Canto y reliquias.</td></tr>
+        <tr><td class="stat-label">Armadura</td><td class="stat-value">Ligera o pesada; cada unidad tiene multiplicadores de daño contra ligeras, pesadas y estructuras (por omisión x1).</td></tr>
+        <tr><td class="stat-label">Canto</td><td class="stat-value">Nivel de la Red del Canto necesario para sacar la carta de la mano (ver capítulo 2).</td></tr>
+        <tr><td class="stat-label">Ritmo de facción</td><td class="stat-value">La Procesión: +20% de velocidad, -10% de vida en escuadras nuevas y 0,5 s entre despliegues. La Corte: ritmo medio, sin modificadores, 1,5 s entre despliegues.</td></tr>
+      </table>
+
+      <h3>Corte Sepulcral (Marea de Hueso)</h3>
+      <p><strong>Regla de facción — Expediente:</strong> cada tercera muerte de una escuadra propia que no sea de esqueletos levanta gratis una escuadra de Esqueletos donde cayó. Cartas: Caballero de la Muerte, Ballestera Espectral, Nigromante de la Plaga y, en Canto 2, Gólem de Lápidas.</p>
       <div class="gdd-entity-grid">
-        <!-- Tarjeta 1: Caballero de la Muerte -->
         <div class="gdd-entity-card troop">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
@@ -362,17 +473,22 @@ const DEFAULT_GDD_DATABASE = [
           <div class="gdd-entity-info">
             <h4>Caballero de la Muerte</h4>
             <p class="gdd-entity-role">Cuerpo a Cuerpo • Tanque</p>
-            <p class="gdd-entity-desc">Cubierto por armadura rúnica pesada. Ataca lentamente con un mandoble impregnado de fuego azul y bloquea proyectiles.</p>
+            <p class="gdd-entity-desc">Escuadra de armaduras rúnicas pesadas que avanza al frente. Ataca despacio con mandobles de fuego azul y se alza como muro contra los proyectiles.</p>
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 4 Cenizas</span>
-              <span><strong>HP:</strong> 1,100</span>
-              <span><strong>Daño:</strong> 75/s</span>
+              <span><strong>Escuadra:</strong> 3 figuras</span>
+              <span><strong>Vida:</strong> 400 por figura (1.200 total)</span>
+              <span><strong>Daño:</strong> 95 por golpe cada 1,5 s</span>
+              <span><strong>Alcance:</strong> 1,2</span>
+              <span><strong>Velocidad:</strong> 1,8</span>
+              <span><strong>Armadura:</strong> Pesada</span>
+              <span><strong>Habilidad:</strong> Muro de escudos: recibe solo el 50% del daño de atacantes con alcance mayor que 2</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
               <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
-        
-        <!-- Tarjeta 2: Ballestera Espectral -->
+
         <div class="gdd-entity-card troop">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
@@ -394,18 +510,24 @@ const DEFAULT_GDD_DATABASE = [
           </div>
           <div class="gdd-entity-info">
             <h4>Ballestera Espectral</h4>
-            <p class="gdd-entity-role">Rango • Daño Continuo</p>
-            <p class="gdd-entity-desc">Una arquera incorpórea que dispara saetas cargadas de energía fría. Puede atacar a unidades aéreas.</p>
+            <p class="gdd-entity-role">A Distancia • Daño Continuo</p>
+            <p class="gdd-entity-desc">Arqueras incorpóreas que disparan saetas cargadas de energía fría. Frágiles y baratas, ven más lejos que el resto y sirven de exploradoras.</p>
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 3 Cenizas</span>
-              <span><strong>HP:</strong> 310</span>
-              <span><strong>Daño:</strong> 42/s</span>
+              <span><strong>Escuadra:</strong> 4 figuras</span>
+              <span><strong>Vida:</strong> 130 por figura (520 total)</span>
+              <span><strong>Daño:</strong> 42 por disparo cada 1 s</span>
+              <span><strong>Alcance:</strong> 6</span>
+              <span><strong>Velocidad:</strong> 2,6</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Visión:</strong> 8 celdas</span>
+              <span><strong>Multiplicadores:</strong> x1,2 vs ligeras, x0,7 vs pesadas, x0,8 vs estructuras</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
               <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
         </div>
 
-        <!-- Tarjeta 3: Nigromante de la Plaga -->
         <div class="gdd-entity-card troop">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
@@ -433,12 +555,76 @@ const DEFAULT_GDD_DATABASE = [
           </div>
           <div class="gdd-entity-info">
             <h4>Nigromante de la Plaga</h4>
-            <p class="gdd-entity-role">Rango • Invocador</p>
-            <p class="gdd-entity-desc">Lanza esferas de veneno y resucita a dos pequeños esqueletos de combate cada 8 segundos.</p>
+            <p class="gdd-entity-role">A Distancia • Invocador</p>
+            <p class="gdd-entity-desc">Pareja de nigromantes que levanta esqueletos del suelo mientras maldice al enemigo con descargas de plaga. Sostiene el flujo de huesos de la Corte.</p>
             <div class="gdd-entity-stats">
               <span><strong>Costo:</strong> 5 Cenizas</span>
-              <span><strong>HP:</strong> 480</span>
-              <span><strong>Daño:</strong> 55/s</span>
+              <span><strong>Escuadra:</strong> 2 figuras</span>
+              <span><strong>Vida:</strong> 260 por figura (520 total)</span>
+              <span><strong>Daño:</strong> 55 por golpe cada 1 s</span>
+              <span><strong>Alcance:</strong> 4,5</span>
+              <span><strong>Velocidad:</strong> 2</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Habilidad:</strong> Invocar: cada 8 s levanta 1 escuadra de Esqueletos junto a sí</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <rect x="28" y="22" width="44" height="58" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2.5"/>
+              <rect x="36" y="30" width="28" height="16" rx="3" fill="#334155" stroke="#67e8f9" stroke-width="1.5"/>
+              <circle cx="43" cy="38" r="3" fill="#22d3ee"/>
+              <circle cx="57" cy="38" r="3" fill="#22d3ee"/>
+              <path d="M38 56 L62 56 M38 64 L62 64 M38 72 L56 72" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <rect x="14" y="40" width="14" height="30" rx="4" fill="#334155" stroke="#22d3ee" stroke-width="2"/>
+              <rect x="72" y="40" width="14" height="30" rx="4" fill="#334155" stroke="#22d3ee" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Gólem de Lápidas</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Tanque de Asedio Lento</p>
+            <p class="gdd-entity-desc">Constructo de lápidas y actas de piedra que arrastra el peso de una sentencia. Muy lento, devastador contra estructuras y casi imparable en un asedio.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 6 Cenizas</span>
+              <span><strong>Escuadra:</strong> 3 figuras</span>
+              <span><strong>Vida:</strong> 450 por figura (1.350 total)</span>
+              <span><strong>Daño:</strong> 150 por golpe cada 2 s</span>
+              <span><strong>Alcance:</strong> 1,4</span>
+              <span><strong>Velocidad:</strong> 1,2</span>
+              <span><strong>Armadura:</strong> Pesada</span>
+              <span><strong>Multiplicadores:</strong> x0,9 vs ligeras, x1 vs pesadas, x2,2 vs estructuras</span>
+              <span><strong>Canto:</strong> Nivel 2 (cuarta carta)</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="38" r="16" fill="#e2e8f0" stroke="#22d3ee" stroke-width="2"/>
+              <circle cx="44" cy="36" r="3.5" fill="#0b1329"/>
+              <circle cx="56" cy="36" r="3.5" fill="#0b1329"/>
+              <path d="M44 50 L44 56 M50 50 L50 56 M56 50 L56 56" stroke="#0b1329" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 54 L50 82 M36 62 L64 62 M40 72 L60 72" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Esqueleto</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Relleno (no es carta)</p>
+            <p class="gdd-entity-desc">Huesos rotulados con un nombre salvado. No se compran: surgen de las invocaciones de la Corte y de su regla de facción. Cuestan 0 Cenizas y no ocupan población.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Escuadra:</strong> 5 figuras</span>
+              <span><strong>Vida:</strong> 60 por figura (300 total)</span>
+              <span><strong>Daño:</strong> 20 por golpe cada 1 s</span>
+              <span><strong>Alcance:</strong> 1</span>
+              <span><strong>Velocidad:</strong> 2,8</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Origen:</strong> Nigromante (cada 8 s), Expediente y Expediente Mayor; máximo 4 escuadras libres</span>
               <span><strong>Prioriza:</strong> Objetivo más cercano</span>
             </div>
           </div>
@@ -471,13 +657,312 @@ const DEFAULT_GDD_DATABASE = [
             </svg>
           </div>
           <div class="gdd-entity-info">
-            <h4>la Gran Archivista</h4>
+            <h4>La Gran Archivista</h4>
             <p class="gdd-entity-role">Héroe • Soporte</p>
-            <p class="gdd-entity-desc">Cita a los caídos de vuelta al expediente, resucitándolos en área, y sella zonas del mapa con runas de acta.</p>
+            <p class="gdd-entity-desc">Cita a los caídos de vuelta al expediente y sella zonas del mapa con runas de acta. Su Nova del Archivo abre cada pelea; a nivel 5 resucita escuadras recién caídas.</p>
             <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> Héroe</span>
-              <span><strong>HP:</strong> 850</span>
-              <span><strong>Efecto:</strong> Resurrección en área</span>
+              <span><strong>Base:</strong> 620 de vida, 48 de daño por golpe cada 1 s, alcance 4, velocidad 2,6, armadura ligera</span>
+              <span><strong>Progresión:</strong> Niveles 1 a 5: +20% vida, +12% daño y +8% habilidad por nivel</span>
+              <span><strong>Habilidad 1 (nivel 1):</strong> Nova del Archivo: 120 de daño en radio 5, enfriamiento 12 s</span>
+              <span><strong>Habilidad 2 (nivel 3):</strong> Sellar Zona: zona de radio 4 a 9 celdas de alcance; los enemigos se mueven al 20% de velocidad durante 6 s; enfriamiento 18 s</span>
+              <span><strong>Habilidad 3 (nivel 5):</strong> Expediente Mayor: levanta hasta 3 escuadras caídas en los últimos 60 s, con el 50% de su vida, en radio 7; enfriamiento 40 s</span>
+              <span><strong>Reaparición:</strong> 10 s + 5 s por nivel en la base</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Procesión del Alba Falsa (Incursión Veloz)</h3>
+      <p><strong>Regla de facción — Quemar recuerdos:</strong> ritmo rápido (+20% de velocidad, -10% de vida inicial, despliegue cada 0,5 s). Cartas: Incursor de Alba, Hechicera del Precio, Corredora de Antorcha y, en Canto 2, Penitente de la Brasa.</p>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-incursor-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#312e81" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </linearGradient>
+              </defs>
+              <path d="M35 72 Q46 22 60 72 Z" fill="url(#grad-alba-incursor-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="48" cy="34" r="7" fill="#e0e7ff"/>
+              <path d="M58 42 C82 30 86 58 64 62" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="62,57 74,60 64,68" fill="#e0e7ff"/>
+              <path d="M38 72 L24 88 M56 72 L76 86" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M18 84 Q38 78 54 86 Q70 94 88 84" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Incursor de Alba</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Asedio Veloz</p>
+            <p class="gdd-entity-desc">Corredores ligeros con hoz curva. Cruzan el mapa a gran velocidad, ignoran a los defensores y solo golpean estructuras: bases, piedras y pozos.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>Escuadra:</strong> 4 figuras</span>
+              <span><strong>Vida:</strong> 90 por figura (360 total)</span>
+              <span><strong>Daño:</strong> 56 por golpe cada 1 s</span>
+              <span><strong>Alcance:</strong> 1</span>
+              <span><strong>Velocidad:</strong> 4</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Multiplicadores:</strong> x0 vs unidades, x1,5 vs estructuras</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
+              <span><strong>Prioriza:</strong> Solo estructuras</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-hechicera-fire" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+                <linearGradient id="grad-alba-hechicera-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e1b4b" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M30 82 Q50 18 70 82 Q50 92 30 82 Z" fill="url(#grad-alba-hechicera-robe)" stroke="#e0e7ff" stroke-width="2"/>
+              <circle cx="50" cy="38" r="8" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <circle cx="74" cy="42" r="14" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="5 3"/>
+              <path d="M74 28 Q64 42 74 56 Q84 42 74 28 Z" fill="url(#grad-alba-hechicera-fire)"/>
+              <line x1="60" y1="50" x2="74" y2="42" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 68 Q50 58 62 68" fill="none" stroke="#60a5fa" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Hechicera del Precio</h4>
+            <p class="gdd-entity-role">A Distancia • Área • Frágil</p>
+            <p class="gdd-entity-desc">Lanzadoras quebradizas que queman un recuerdo propio al atacar y desatan una llamarada azul de daño en área. Castigan a los ejércitos agrupados.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 4 Cenizas</span>
+              <span><strong>Escuadra:</strong> 3 figuras</span>
+              <span><strong>Vida:</strong> 240 por figura (720 total)</span>
+              <span><strong>Daño:</strong> 115 por golpe cada 2 s</span>
+              <span><strong>Alcance:</strong> 5</span>
+              <span><strong>Velocidad:</strong> 2,4</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Habilidad:</strong> Área: el golpe daña a todos los enemigos a 1,5 celdas del objetivo</span>
+              <span><strong>Multiplicadores:</strong> x1,3 vs ligeras, x0,8 vs pesadas, x0,6 vs estructuras</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-corredora-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#312e81" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </linearGradient>
+                <linearGradient id="grad-alba-corredora-flame" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M36 74 Q42 24 58 34 Q66 52 58 76 Q48 84 36 74 Z" fill="url(#grad-alba-corredora-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="48" cy="34" r="7" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <line x1="60" y1="44" x2="78" y2="28" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M78 16 Q66 30 78 44 Q90 30 78 16 Z" fill="url(#grad-alba-corredora-flame)" stroke="#e0e7ff" stroke-width="2"/>
+              <path d="M38 74 L22 88 M56 76 L78 84" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M30 50 L16 42 M34 60 L18 64" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+              <path d="M12 82 Q34 72 54 82 Q72 92 92 80" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
+              <polyline points="44,48 50,56 58,48" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Corredora de Antorcha</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Veloz • Apoyo</p>
+            <p class="gdd-entity-desc">Peregrinas baratas y velocísimas que dejan una breve estela de luz; las tropas propias que las rodean aceleran. Ven lejos y son las mejores exploradoras.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 2 Cenizas</span>
+              <span><strong>Escuadra:</strong> 5 figuras</span>
+              <span><strong>Vida:</strong> 80 por figura (400 total)</span>
+              <span><strong>Daño:</strong> 36 por golpe cada 1 s</span>
+              <span><strong>Alcance:</strong> 1</span>
+              <span><strong>Velocidad:</strong> 4,2</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Habilidad:</strong> Aura de prisa: aliados a 2,5 celdas, +35% de velocidad</span>
+              <span><strong>Visión:</strong> 8 celdas</span>
+              <span><strong>Canto:</strong> Nivel 1</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <path d="M30 82 Q50 14 70 82 Q50 92 30 82 Z" fill="#312e81" stroke="#FF8C32" stroke-width="2"/>
+              <circle cx="50" cy="36" r="8" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <path d="M50 8 Q40 22 50 30 Q60 22 50 8 Z" fill="#FFD166" stroke="#FF8C32" stroke-width="1.5"/>
+              <path d="M62 52 L84 36 M84 36 L88 44" stroke="#FF8C32" stroke-width="4" stroke-linecap="round"/>
+              <path d="M38 62 Q50 70 62 62" fill="none" stroke="#FFD166" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Penitente de la Brasa</h4>
+            <p class="gdd-entity-role">Cuerpo a Cuerpo • Furioso</p>
+            <p class="gdd-entity-desc">Penitentes que pagan cada herida con furia. Cuanto más malherida está la escuadra, más pegan: hasta el doble de daño cuando están al borde de caer.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Costo:</strong> 4 Cenizas</span>
+              <span><strong>Escuadra:</strong> 3 figuras</span>
+              <span><strong>Vida:</strong> 290 por figura (870 total)</span>
+              <span><strong>Daño:</strong> 105 por golpe cada 1 s</span>
+              <span><strong>Alcance:</strong> 1,1</span>
+              <span><strong>Velocidad:</strong> 3,2</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Habilidad:</strong> Furia: el daño crece hasta +100% a medida que la escuadra pierde vida</span>
+              <span><strong>Multiplicadores:</strong> x1 vs ligeras, x0,9 vs pesadas, x0,8 vs estructuras</span>
+              <span><strong>Canto:</strong> Nivel 2 (cuarta carta)</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card troop">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <linearGradient id="grad-alba-portalamparas-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e1b4b" />
+                  <stop offset="100%" stop-color="#312e81" />
+                </linearGradient>
+                <linearGradient id="grad-alba-portalamparas-flame" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e7ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <path d="M34 80 Q50 16 66 80 Q50 90 34 80 Z" fill="url(#grad-alba-portalamparas-cloth)" stroke="#60a5fa" stroke-width="2"/>
+              <circle cx="50" cy="34" r="9" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+              <line x1="66" y1="44" x2="82" y2="62" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
+              <rect x="74" y="58" width="16" height="20" rx="3" fill="#1e1b4b" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M82 60 Q74 70 82 76 Q90 70 82 60 Z" fill="url(#grad-alba-portalamparas-flame)"/>
+              <path d="M22 82 Q44 72 78 88" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>La Penitente del Último Recuerdo (la Portalámparas)</h4>
+            <p class="gdd-entity-role">Héroe • Furiosa</p>
+            <p class="gdd-entity-desc">La heroína de la Procesión: corre por delante del ejército y quema sus propios recuerdos para obrar milagros. En el lore ocupa el oficio de la Portalámparas; en el juego se la nombra por su mayor sacrificio.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Base:</strong> 540 de vida, 78 de daño por golpe cada 1 s, alcance 1,2, velocidad 2,8, armadura ligera</span>
+              <span><strong>Progresión:</strong> Niveles 1 a 5: +20% vida, +12% daño y +8% habilidad por nivel</span>
+              <span><strong>Habilidad 1 (nivel 1):</strong> Brasa del Recuerdo: 105 de daño en radio 4,5, enfriamiento 11 s</span>
+              <span><strong>Habilidad 2 (nivel 3):</strong> Carrera del Alba: todo el equipo +50% de velocidad durante 6 s; enfriamiento 25 s</span>
+              <span><strong>Habilidad 3 (nivel 5):</strong> Último Recuerdo: 380 de daño en radio 6 a cambio del 35% de su vida actual (nunca la mata); enfriamiento 45 s</span>
+              <span><strong>Reaparición:</strong> 10 s + 5 s por nivel en la base</span>
+              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Criaturas del Olvido (Neutrales)</h3>
+      <p>Custodian los 9 pozos y atacan a ambos bandos. Su composición depende de la distancia del pozo a la base más cercana (ver 2.6); no persiguen más allá de 6 celdas de su puesto y se regeneran un 4% de su vida por segundo mientras no haya enemigos cerca.</p>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card enemy">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 5" opacity="0.6"/>
+              <path d="M34 78 Q36 30 50 24 Q64 30 66 78 L58 70 L50 80 L42 70 Z" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2" opacity="0.85"/>
+              <circle cx="44" cy="46" r="3" fill="#ede9fe"/>
+              <circle cx="56" cy="46" r="3" fill="#ede9fe"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Eco Sin Nombre</h4>
+            <p class="gdd-entity-role">Guardián Débil • Cuerpo a Cuerpo</p>
+            <p class="gdd-entity-desc">Resto de un nombre que el Olvido arrancó de su dueño. Merodea el pozo que custodia y ataca a cualquiera que se acerque.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Escuadra:</strong> 3 figuras</span>
+              <span><strong>Vida:</strong> 100 por figura (300 total)</span>
+              <span><strong>Daño:</strong> 30 por golpe cada 1,2 s</span>
+              <span><strong>Alcance:</strong> 1</span>
+              <span><strong>Velocidad:</strong> 2,2</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Experiencia:</strong> 12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card enemy">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <path d="M28 36 Q16 50 28 64" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 30 Q20 50 38 70" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+              <path d="M48 24 Q24 50 48 76" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+              <circle cx="62" cy="50" r="10" fill="#4c1d95" stroke="#ede9fe" stroke-width="2"/>
+              <circle cx="62" cy="50" r="3" fill="#ede9fe"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Voz Sin Cuerpo</h4>
+            <p class="gdd-entity-role">Guardián a Distancia</p>
+            <p class="gdd-entity-desc">Un grito sin garganta que hiere desde lejos. Frágil, pero hace daño sostenido a quien intenta limpiar el campamento sin cobertura.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Escuadra:</strong> 2 figuras</span>
+              <span><strong>Vida:</strong> 80 por figura (160 total)</span>
+              <span><strong>Daño:</strong> 50 por golpe cada 1,6 s</span>
+              <span><strong>Alcance:</strong> 4,5</span>
+              <span><strong>Velocidad:</strong> 2</span>
+              <span><strong>Armadura:</strong> Ligera</span>
+              <span><strong>Experiencia:</strong> 16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card enemy">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <polygon points="50,12 80,34 74,78 50,88 26,78 20,34" fill="#1e1b2e" stroke="#a78bfa" stroke-width="2.5"/>
+              <path d="M50 12 L46 40 L56 52 L48 88" fill="none" stroke="#ede9fe" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="40" cy="44" r="4" fill="#c4b5fd"/>
+              <circle cx="62" cy="44" r="4" fill="#c4b5fd"/>
+              <path d="M34 66 L66 66" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Guardián Des-escrito</h4>
+            <p class="gdd-entity-role">Guardián Pesado</p>
+            <p class="gdd-entity-desc">Una figura a medio borrar, tan pesada que el Olvido no logró terminarla. Custodia los pozos más lejanos de las bases.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Escuadra:</strong> 2 figuras</span>
+              <span><strong>Vida:</strong> 450 por figura (900 total)</span>
+              <span><strong>Daño:</strong> 110 por golpe cada 1,8 s</span>
+              <span><strong>Alcance:</strong> 1,3</span>
+              <span><strong>Velocidad:</strong> 1,6</span>
+              <span><strong>Armadura:</strong> Pesada</span>
+              <span><strong>Experiencia:</strong> 40</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Reliquias (Botín de Campamento)</h3>
+      <p>Los campamentos las sueltan al caer; el héroe las recoge al pisarlas (radio 1,2) y equipa hasta 2. Tienen efectos numéricos simples y son de nivel 1, 2 o 3 según el campamento. Rinden homenaje a las reliquias sagradas de las razas (ver 8.6 y 8.7) sin usar objetos sagrados reales.</p>
+      <div class="gdd-entity-grid">
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <path d="M30 46 Q50 78 70 46 Z" fill="#94a3b8" opacity="0.85"/><path d="M40 38 Q44 30 40 24 M52 38 Q56 28 52 20" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <text x="50" y="96" fill="#94a3b8" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 1</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Cuenco de Ceniza Tibia</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 1</p>
+            <p class="gdd-entity-desc">Un cuenco que aún guarda el calor de una ceniza vieja.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> +12% de vida máxima del héroe</span>
             </div>
           </div>
         </div>
@@ -485,44 +970,119 @@ const DEFAULT_GDD_DATABASE = [
         <div class="gdd-entity-card totem">
           <div class="gdd-entity-visual">
             <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-contract-paper" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f8fafc" />
-                  <stop offset="100%" stop-color="#cbd5e1" />
-                </linearGradient>
-                <linearGradient id="grad-contract-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1e293b" />
-                  <stop offset="100%" stop-color="#0b1329" />
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.4"/>
-              <path d="M 25 25 Q 32 20 39 25 L 75 25 L 75 75 Q 68 80 61 75 L 25 75 Z" fill="url(#grad-contract-paper)" stroke="#67e8f9" stroke-width="2"/>
-              <path d="M 25 25 Q 32 31 39 25" fill="none" stroke="#0b1329" stroke-width="1.5" opacity="0.6"/>
-              <path d="M 61 75 Q 68 69 75 75" fill="none" stroke="#0b1329" stroke-width="1.5" opacity="0.6"/>
-              <line x1="34" y1="39" x2="66" y2="39" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-              <line x1="34" y1="48" x2="61" y2="48" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-              <line x1="34" y1="57" x2="53" y2="57" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-              <circle cx="63" cy="61" r="10" fill="#0b1329" stroke="#22d3ee" stroke-width="2" filter="drop-shadow(0 0 5px #06b6d4)"/>
-              <path d="M 58 61 L 62 65 L 69 56" fill="none" stroke="#cffafe" stroke-width="2" stroke-linecap="round"/>
-              <path d="M 20 82 L 31 69 L 42 82" fill="url(#grad-contract-shadow)" stroke="#67e8f9" stroke-width="1.5" opacity="0.9"/>
-              <path d="M 58 82 L 69 69 L 80 82" fill="url(#grad-contract-shadow)" stroke="#67e8f9" stroke-width="1.5" opacity="0.9"/>
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <path d="M64 24 Q38 34 32 70 Q56 62 64 24 Z" fill="#94a3b8"/><line x1="64" y1="24" x2="30" y2="76" stroke="#0b1329" stroke-width="2"/>
+              <text x="50" y="96" fill="#94a3b8" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 1</text>
             </svg>
           </div>
           <div class="gdd-entity-info">
-            <h4>Contratos Lacrados</h4>
-            <p class="gdd-entity-role">Tótem • Un Solo Uso</p>
-            <p class="gdd-entity-desc">Pactos firmados antes de la batalla. Romper el lacre ejecuta la cláusula: invoca una oleada de esqueletos aliados o levanta una barrera de hueso temporal. Ningún contrato construye nada permanente.</p>
+            <h4>Pluma del Último Índice</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 1</p>
+            <p class="gdd-entity-desc">Anotó el último nombre de un registro antes de apagarse.</p>
             <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> 4 Cenizas</span>
-              <span><strong>Uso Único:</strong> Oleada de esqueletos o barrera temporal</span>
-              <span><strong>Duración:</strong> 10 s</span>
+              <span><strong>Efecto:</strong> +12% de daño de ataque y de habilidades del héroe</span>
             </div>
           </div>
         </div>
 
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <path d="M26 60 Q40 30 50 50 Q60 70 74 40" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="60" r="4" fill="#94a3b8"/><circle cx="74" cy="40" r="4" fill="#94a3b8"/>
+              <text x="50" y="96" fill="#94a3b8" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 1</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Hilo del Recuerdo Corto</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 1</p>
+            <p class="gdd-entity-desc">Un hilo que une, por un instante, lo que el Olvido ya soltó.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> Restaura 2,5 de vida por segundo al héroe y a las escuadras aliadas a 4 celdas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#fbbf24" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <path d="M34 64 Q34 32 50 28 Q66 32 66 64 Z" fill="#fbbf24"/><path d="M50 30 L46 46 L54 52 L48 64" stroke="#0b1329" stroke-width="2" fill="none"/><circle cx="50" cy="70" r="4" fill="#fbbf24"/>
+              <text x="50" y="96" fill="#fbbf24" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 2</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Campana Rota del Valle</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 2</p>
+            <p class="gdd-entity-desc">Su badajo no suena, pero los ejércitos cercanos recuerdan marchar.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> +10% de daño de las escuadras aliadas a 5 celdas del héroe</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#fbbf24" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <circle cx="50" cy="50" r="14" fill="none" stroke="#fbbf24" stroke-width="5"/><path d="M50 36 L50 64 M40 50 L60 50" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              <text x="50" y="96" fill="#fbbf24" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 2</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Sello del Primer Pacto</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 2</p>
+            <p class="gdd-entity-desc">Anillo de acta negro de la primera notaria viva (ver 8.6). Aquí aparece como botín del Olvido, sin dueño.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> +20% de vida máxima del héroe; restaura 1,5 de vida por segundo a héroe y aliados a 4 celdas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#f472b6" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <rect x="32" y="26" width="12" height="40" rx="2" fill="#f472b6"/><rect x="48" y="30" width="12" height="40" rx="2" fill="#f472b6" opacity="0.8"/><rect x="64" y="26" width="8" height="40" rx="2" fill="#f472b6" opacity="0.6"/>
+              <text x="50" y="96" fill="#f472b6" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 3</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Láminas del Nombre Enterrado</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 3</p>
+            <p class="gdd-entity-desc">Láminas de metal con nombres de muertos sin tumba (ver 8.6), dispersas por el Olvido.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> +25% de daño del héroe; +8% de daño de escuadras aliadas a 5 celdas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gdd-entity-card totem">
+          <div class="gdd-entity-visual">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="34" fill="#0b1329" stroke="#f472b6" stroke-width="3"/>
+              <circle cx="50" cy="50" r="26" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <polygon points="30,62 34,34 44,48 50,30 56,48 66,34 70,62" fill="#f472b6"/><path d="M30 68 L70 68" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+              <text x="50" y="96" fill="#f472b6" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">NIVEL 3</text>
+            </svg>
+          </div>
+          <div class="gdd-entity-info">
+            <h4>Corona de Ceniza Viva</h4>
+            <p class="gdd-entity-role">Reliquia • Nivel 3</p>
+            <p class="gdd-entity-desc">Una corona que arde sin consumirse, nacida de una ceniza que se negó a apagarse.</p>
+            <div class="gdd-entity-stats">
+              <span><strong>Efecto:</strong> +30% de vida máxima del héroe; +12% de daño de escuadras aliadas a 6 celdas</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <h3>El Verdín</h3>
+<h3>El Verdín (próxima facción)</h3>
       <div class="gdd-entity-grid">
         <div class="gdd-entity-card troop">
           <div class="gdd-entity-visual">
@@ -691,7 +1251,7 @@ const DEFAULT_GDD_DATABASE = [
 
       </div>
 
-      <h3>Relojeros del Eco</h3>
+      <h3>Relojeros del Eco (próxima facción)</h3>
       <div class="gdd-entity-grid">
         <div class="gdd-entity-card troop">
           <div class="gdd-entity-visual">
@@ -856,172 +1416,7 @@ const DEFAULT_GDD_DATABASE = [
 
       </div>
 
-      <h3>Procesión del Alba Falsa</h3>
-      <div class="gdd-entity-grid">
-        <div class="gdd-entity-card troop">
-          <div class="gdd-entity-visual">
-            <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-alba-portalamparas-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1e1b4b" />
-                  <stop offset="100%" stop-color="#312e81" />
-                </linearGradient>
-                <linearGradient id="grad-alba-portalamparas-flame" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e0e7ff" />
-                  <stop offset="100%" stop-color="#60a5fa" />
-                </linearGradient>
-              </defs>
-              <path d="M34 80 Q50 16 66 80 Q50 90 34 80 Z" fill="url(#grad-alba-portalamparas-cloth)" stroke="#60a5fa" stroke-width="2"/>
-              <circle cx="50" cy="34" r="9" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
-              <line x1="66" y1="44" x2="82" y2="62" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
-              <rect x="74" y="58" width="16" height="20" rx="3" fill="#1e1b4b" stroke="#60a5fa" stroke-width="2"/>
-              <path d="M82 60 Q74 70 82 76 Q90 70 82 60 Z" fill="url(#grad-alba-portalamparas-flame)"/>
-              <path d="M22 82 Q44 72 78 88" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
-            </svg>
-          </div>
-          <div class="gdd-entity-info">
-            <h4>la Portalámparas</h4>
-            <p class="gdd-entity-role">Héroe • Soporte Veloz</p>
-            <p class="gdd-entity-desc">Peregrina rápida con farol de fuego azul. Su carrera deja una estela que acelera a las tropas propias.</p>
-            <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> Héroe</span>
-              <span><strong>HP:</strong> 690</span>
-              <span><strong>Efecto:</strong> Estela +30%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="gdd-entity-card troop">
-          <div class="gdd-entity-visual">
-            <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-alba-incursor-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#312e81" />
-                  <stop offset="100%" stop-color="#1e1b4b" />
-                </linearGradient>
-              </defs>
-              <path d="M35 72 Q46 22 60 72 Z" fill="url(#grad-alba-incursor-cloth)" stroke="#60a5fa" stroke-width="2"/>
-              <circle cx="48" cy="34" r="7" fill="#e0e7ff"/>
-              <path d="M58 42 C82 30 86 58 64 62" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="62,57 74,60 64,68" fill="#e0e7ff"/>
-              <path d="M38 72 L24 88 M56 72 L76 86" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-              <path d="M18 84 Q38 78 54 86 Q70 94 88 84" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
-            </svg>
-          </div>
-          <div class="gdd-entity-info">
-            <h4>Incursor de Alba</h4>
-            <p class="gdd-entity-role">Cuerpo a Cuerpo • Asedio Veloz</p>
-            <p class="gdd-entity-desc">Corredor ligero con hoz curva. Cruza carriles a gran velocidad, tiene bajo HP y prioriza edificios.</p>
-            <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> 2 Cenizas</span>
-              <span><strong>HP:</strong> 240</span>
-              <span><strong>Daño:</strong> 56/s edificios</span>
-              <span><strong>Prioriza:</strong> Solo edificios</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="gdd-entity-card troop">
-          <div class="gdd-entity-visual">
-            <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-alba-hechicera-fire" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e0e7ff" />
-                  <stop offset="100%" stop-color="#60a5fa" />
-                </linearGradient>
-                <linearGradient id="grad-alba-hechicera-robe" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1e1b4b" />
-                  <stop offset="100%" stop-color="#60a5fa" />
-                </linearGradient>
-              </defs>
-              <path d="M30 82 Q50 18 70 82 Q50 92 30 82 Z" fill="url(#grad-alba-hechicera-robe)" stroke="#e0e7ff" stroke-width="2"/>
-              <circle cx="50" cy="38" r="8" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
-              <circle cx="74" cy="42" r="14" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="5 3"/>
-              <path d="M74 28 Q64 42 74 56 Q84 42 74 28 Z" fill="url(#grad-alba-hechicera-fire)"/>
-              <line x1="60" y1="50" x2="74" y2="42" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>
-              <path d="M38 68 Q50 58 62 68" fill="none" stroke="#60a5fa" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="gdd-entity-info">
-            <h4>Hechicera del Precio</h4>
-            <p class="gdd-entity-role">A Distancia • Frágil</p>
-            <p class="gdd-entity-desc">Lanzadora quebradiza que quema un recuerdo propio al atacar, desatando una llamarada azul de daño en área.</p>
-            <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> 4 Cenizas</span>
-              <span><strong>HP:</strong> 260</span>
-              <span><strong>Daño:</strong> 115 área</span>
-              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="gdd-entity-card troop">
-          <div class="gdd-entity-visual">
-            <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-alba-corredora-cloth" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#312e81" />
-                  <stop offset="100%" stop-color="#1e1b4b" />
-                </linearGradient>
-                <linearGradient id="grad-alba-corredora-flame" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e0e7ff" />
-                  <stop offset="100%" stop-color="#60a5fa" />
-                </linearGradient>
-              </defs>
-              <path d="M36 74 Q42 24 58 34 Q66 52 58 76 Q48 84 36 74 Z" fill="url(#grad-alba-corredora-cloth)" stroke="#60a5fa" stroke-width="2"/>
-              <circle cx="48" cy="34" r="7" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
-              <line x1="60" y1="44" x2="78" y2="28" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-              <path d="M78 16 Q66 30 78 44 Q90 30 78 16 Z" fill="url(#grad-alba-corredora-flame)" stroke="#e0e7ff" stroke-width="2"/>
-              <path d="M38 74 L22 88 M56 76 L78 84" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-              <path d="M30 50 L16 42 M34 60 L18 64" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-              <path d="M12 82 Q34 72 54 82 Q72 92 92 80" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 4"/>
-              <polyline points="44,48 50,56 58,48" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="gdd-entity-info">
-            <h4>Corredora de Antorcha</h4>
-            <p class="gdd-entity-role">Cuerpo a Cuerpo • Veloz</p>
-            <p class="gdd-entity-desc">Peregrina barata y velocísima que deja tras de sí una breve estela de luz; las tropas propias que la cruzan aceleran un instante.</p>
-            <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> 2 Cenizas</span>
-              <span><strong>HP:</strong> 180</span>
-              <span><strong>Daño:</strong> 30/s</span>
-              <span><strong>Prioriza:</strong> Objetivo más cercano</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="gdd-entity-card totem">
-          <div class="gdd-entity-visual">
-            <svg viewBox="0 0 100 100" width="80" height="80">
-              <defs>
-                <linearGradient id="grad-alba-reliquia" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#60a5fa" />
-                  <stop offset="100%" stop-color="#e0e7ff" />
-                </linearGradient>
-              </defs>
-              <rect x="34" y="24" width="32" height="46" rx="6" fill="#1e1b4b" stroke="#60a5fa" stroke-width="3"/>
-              <circle cx="50" cy="42" r="12" fill="url(#grad-alba-reliquia)" stroke="#e0e7ff" stroke-width="2"/>
-              <path d="M50 28 L50 56 M40 42 L60 42" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M26 78 Q50 66 74 78" fill="none" stroke="#e0e7ff" stroke-width="4" stroke-linecap="round"/>
-              <path d="M20 34 L30 40 M80 34 L70 40 M24 58 L34 56 M76 58 L66 56" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
-              <text x="50" y="88" fill="#e0e7ff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">MILAGRO</text>
-            </svg>
-          </div>
-          <div class="gdd-entity-info">
-            <h4>Reliquia Personal</h4>
-            <p class="gdd-entity-role">Tótem • Milagro Instantáneo</p>
-            <p class="gdd-entity-desc">Objeto íntimo de un peregrino. Al romperse concede una curación o descarga masiva e inmediata, desproporcionada para su coste.</p>
-            <div class="gdd-entity-stats">
-              <span><strong>Costo:</strong> 5 Cenizas</span>
-              <span><strong>Uso Único:</strong> Cura 500 HP en área o inflige 350 de daño en área</span>
-              <span><strong>Duración:</strong> Instantánea</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h3>Enemigos del Caos (Campaña PvE)</h3>
+<h3>Enemigos del Caos (Campaña PvE)</h3>
       <div class="gdd-entity-grid">
         <!-- Tarjeta 4: Duende Saqueador de Tumbas -->
         <div class="gdd-entity-card enemy">
@@ -1140,7 +1535,7 @@ const DEFAULT_GDD_DATABASE = [
     id: "razas_facciones",
     title: "8. Razas y Facciones de la Ruina",
     category: "concept",
-    summary: "Cuatro respuestas al Gran Olvido: la Corte Sepulcral archiva, el Verdín digiere, los Relojeros rebobinan y la Procesión quema. Asimetría real para que ningún 1v1 se repita.",
+    summary: "Cuatro respuestas al Gran Olvido: la Corte Sepulcral archiva, el Verdín digiere, los Relojeros rebobinan y la Procesión quema. Incluye la capa oculta del Coro Olvidado (Hermón, los Sellos, Kólob como rumor) y los nombres propios de héroes, criaturas y reliquias del juego.",
     content: `
       <h2>8.1 La Premisa: el Gran Olvido</h2>
       <p>El mundo no fue destruido. Fue <strong>olvidado</strong>.</p>
@@ -1150,6 +1545,10 @@ const DEFAULT_GDD_DATABASE = [
       </div>
 
       <h2>8.2 Las Cuatro Respuestas</h2>
+
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>De la identidad a las mecánicas del RTS:</strong> hoy son jugables la Corte Sepulcral y la Procesión del Alba Falsa; el Verdín y los Relojeros del Eco son las próximas facciones. La "defensa" de cada raza se vive ahora como su manera de ocupar el mapa (Piedras de Canto, héroe, campamentos), y los Tótems se traducen en reliquias del héroe y habilidades. Las cifras de cada unidad están en el capítulo 7.
+      </div>
 
       <h3>I. La Corte Sepulcral — "Archivar"</h3>
       <p>Una burocracia de muertos que se negaron al olvido. No son villanos: son <strong>notarios</strong>. Cada esqueleto de la Corte lleva grabado en el fémur el nombre que logró salvar; cada Caballero de la Muerte custodia el expediente de una vida entera. Su necromancia no profana — <em>archiva</em>.</p>
@@ -1184,7 +1583,7 @@ const DEFAULT_GDD_DATABASE = [
       <ul>
         <li><strong>Ejército:</strong> incursores veloces — golpear, cruzar, no detenerse jamás. El all-in como doctrina.</li>
         <li><strong>Defensa:</strong> la más ligera del juego, pero no indefensa — menos torres y más astucia: <em>Lámparas Señuelo</em> que proyectan ejércitos falsos al invasor, y <em>Fuego de Vigilia</em> — cada estructura propia que cae deja una llama que castiga la zona. Defiende con engaño y contragolpe, no con muros.</li>
-        <li><strong>Héroe:</strong> la <strong>Portalámparas</strong> — corre por delante del ejército; quien cruza su luz, acelera.</li>
+        <li><strong>Héroe:</strong> la <strong>Portalámparas</strong> — corre por delante del ejército; quien cruza su luz, acelera. En el juego se la conoce como <strong>La Penitente del Último Recuerdo</strong>: la Portalámparas que ya pagó casi todo lo que podía olvidar.</li>
         <li><strong>Tótems:</strong> <em>Reliquias Personales</em> — un anillo de boda, una carta sin enviar. Se queman (un uso) por milagros desproporcionados. El precio se nota en el retrato del héroe.</li>
       </ul>
 
@@ -1195,9 +1594,9 @@ const DEFAULT_GDD_DATABASE = [
         <tr><td class="stat-label">Relojeros del Eco</td><td class="stat-value">Rebobinar — élite pesada, defensa reconfigurable. Perfil: calidad sobre cantidad.</td></tr>
         <tr><td class="stat-label">Procesión del Alba Falsa</td><td class="stat-value">Quemar — incursión veloz, defensa frágil. Perfil: tempo y riesgo.</td></tr>
       </table>
-      <p>Cuatro razas producen <strong>6 cruces distintos</strong> (10 contando los espejos); sumado al plano defensivo propio y al mazo elegido, ningún duelo se repite. La <strong>Bandera de Comando</strong> (capítulo 1) es universal — misma regla para todos — pero cada ejército converge a su manera: la marea fluye, el Verdín brota hacia ella, las máquinas marchan, la Procesión corre.</p>
+      <p>Cuatro razas producen <strong>6 cruces distintos</strong> (10 contando los espejos); sumado al plano defensivo propio y al mazo elegido, ningún duelo se repite. Las <strong>órdenes de grupo</strong> (capítulo 2) son universales — misma regla para todos — pero cada ejército las cumple a su manera: la marea fluye, el Verdín brota hacia el destino, las máquinas marchan, la Procesión corre.</p>
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Recomendación de lanzamiento:</strong> la historia pide cuatro respuestas; el balance pide paciencia. Lanzar con <strong>Corte, Verdín y Procesión</strong> (atrición / control / tempo: el triángulo más legible) y reservar a los <strong>Relojeros</strong> como la primera raza de temporada — el perfil "pocas unidades enormes contra bases enteras" es el más delicado de balancear.
+        <strong>Recomendación de lanzamiento:</strong> la historia pide cuatro respuestas; el balance pide paciencia. El juego arranca con el cruce <strong>Corte contra Procesión</strong> (atrición contra tempo), después se suma el <strong>Verdín</strong> (control) para formar el triángulo más legible, y los <strong>Relojeros</strong> quedan como la primera raza de temporada — el perfil "pocas unidades enormes contra bases enteras" es el más delicado de balancear.
       </div>
 
       <h2>8.4 El Coro Olvidado</h2>
@@ -1215,6 +1614,17 @@ const DEFAULT_GDD_DATABASE = [
       </ul>
 
       <p>Si el Coro existió, su fractura podría ser la causa oculta del Gran Olvido. O quizá el Olvido inventó el Coro para llenar el hueco que dejó. En cualquier caso, ninguna raza posee la pieza completa: cada una carga un eco roto, lo defiende como identidad propia y mata por una memoria que tal vez nunca fue suya.</p>
+
+      <h3>La Capa Oculta: el Orden Celeste Fracturado</h3>
+      <p>Bajo los rumores del Coro hay una capa que el autor fijó como canon oculto. No explica el Gran Olvido: lo sugiere. Se compone de tres fragmentos que jamás aparecen completos ni juntos, y que nunca se confirman.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">La Fractura de Hermón</td><td class="stat-value">Un rumor habla de un monte, Hermón, donde un círculo de vigilantes celestes —los que custodiaban el orden del Canto— rompió su propio juramento y bajó. De esa caída habría nacido la primera grieta: el orden que sostenía los nombres se fracturó, y los primeros nombres en borrarse fueron los de los propios vigilantes. Algunos leen en ello una traición; otros, un exilio.</td></tr>
+        <tr><td class="stat-label">Los Sellos</td><td class="stat-value">Cuentan que el Canto se mantenía cerrado por una serie de sellos. Al llegar al quinto se habría producido una <em>pausa</em>: una espera inmensa en la que los muertos aguardaron una respuesta que no llegó. La Corte archiva desde esa espera. Del sexto sello se murmura aún menos: algunos lo asocian con el Olvido que hoy erosiona las bases al final de toda gran contienda.</td></tr>
+        <tr><td class="stat-label">Kólob</td><td class="stat-value">Una estrella-reloj sería la medida del tiempo de aquel orden: un solo giro suyo equivaldría a eras enteras de la Ruina. Los Relojeros creen oír su mecanismo detrás del cielo, y por eso rebobinan; la Procesión canta una luz primera que habría salido de ella.</td></tr>
+      </table>
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Regla de uso:</strong> la capa oculta es un <em>rumor</em>, nunca una verdad revelada. Se cuenta solo con voces falibles ("se dice", "algunos creen"), con versiones que se contradicen y sin una escena ni un texto que la confirme. No cambia ninguna regla del juego. La premisa visible sigue siendo el Gran Olvido; el orden celeste fracturado es solo la sospecha de que hubo algo antes del quiebre.
+      </div>
 
       <h2>8.5 Símbolos de Doble Filo y Tierras de Costumbre</h2>
       <p>Los mismos cronistas que hablan del Coro Olvidado reúnen cuatro símbolos repetidos en sellos, canciones y restos de tótems quemados. Ninguno aparece completo. Cada copia contradice a la anterior, y nadie confirma si son señales de una verdad quebrada o trampas dejadas para quienes necesitan que la ruina tenga sentido.</p>
@@ -1264,6 +1674,30 @@ const DEFAULT_GDD_DATABASE = [
         <li><strong>Reliquia sagrada — el Filo del Primer Peregrino:</strong> perteneció a Odran Veil, primer caminante que abrió paso al horizonte cuando la noche no terminó. Cortó cadenas, ruedas hundidas y puertas de frontera hasta quedar mellado por los caminos que hizo nacer. La Procesión lo guarda porque cada marca señala una marcha contra la oscuridad quieta.</li>
         <li><strong>Reliquia sagrada — el Cuenco de las Cenizas Guardadas:</strong> contiene las cenizas de Mara Luen, primera Portalámparas. Mara creyó ver el alba tras una colina blanca y corrió con su lámpara levantada; al llegar, la luz la atravesó como incendio y solo quedaron cenizas en el cuenco de brasas. La Procesión lo venera porque un error luminoso también puede encender la marcha.</li>
         <li><strong>Relación humana — iguales/creyentes, los Portalámparas Menores:</strong> marchan como parte del mismo ejército y comparten promesa, hambre, riesgo y canto. No hay distinción de estatus cuando la columna avanza hacia el mismo amanecer imposible.</li>
+      </ul>
+
+      <h2>8.7 Los Nombres del Olvido: Héroes, Criaturas y Reliquias de Campo</h2>
+      <p>El juego añade a la Biblia tres capas de nombres propios que viven sobre el mapa: los héroes que lideran a los ejércitos, las criaturas que el Olvido dejó como guardianes de los pozos, y las reliquias de campo que el héroe recoge de ellas.</p>
+
+      <h3>Héroes</h3>
+      <ul>
+        <li><strong>La Gran Archivista (Corte Sepulcral):</strong> cita a los caídos de vuelta al expediente y sella zonas con runas de acta. Algunos cronistas del Coro sospechan que hereda, degradada, la compulsión del escriba inmóvil del Trono-Acta.</li>
+        <li><strong>La Penitente del Último Recuerdo (Procesión del Alba Falsa):</strong> la Portalámparas que ya olvidó casi todo y entrega lo último que le queda. Su habilidad más alta le cuesta una parte de su propia vida, pero nunca la mata: quien se quema del todo ya no llega al alba.</li>
+      </ul>
+
+      <h3>Criaturas del Olvido</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">Ecos Sin Nombre</td><td class="stat-value">Restos de nombres que el Olvido arrancó a sus dueños. No recuerdan a quién pertenecieron; merodean los pozos y atacan a quien se acerque, de cualquier bando.</td></tr>
+        <tr><td class="stat-label">Voces Sin Cuerpo</td><td class="stat-value">Gritos que sobrevivieron a la garganta que los emitía. Hieren desde lejos, como si repitieran una orden o una súplica que ya nadie puede cumplir.</td></tr>
+        <tr><td class="stat-label">Guardianes Des-escritos</td><td class="stat-value">Figuras a medio borrar cuyo peso el Olvido no logró deshacer. Custodian los pozos más lejanos y son las criaturas más duras del mapa. Una lectura cuenta que son centinelas del orden celeste fracturado que quedaron en pie después de la caída; nadie lo confirma.</td></tr>
+      </table>
+
+      <h3>Reliquias de Campo</h3>
+      <p>Las reliquias que sueltan los campamentos se nombran con nombre propio, como homenaje simbólico y siguiendo la regla de tono del capítulo 8: <strong>no se usan objetos sagrados reales ni figuras de tradiciones vivas como mejoras de combate</strong>.</p>
+      <ul>
+        <li><strong>Cuenco de Ceniza Tibia, Pluma del Último Índice, Hilo del Recuerdo Corto</strong> (nivel 1): objetos humildes de oficios domésticos y de archivo, con calor de un pasado reciente.</li>
+        <li><strong>Campana Rota del Valle y Sello del Primer Pacto</strong> (nivel 2): una campana muda que aún marca la marcha, y el anillo de acta de la primera notaria viva (8.6), aquí sin dueño y dispersado por el Olvido.</li>
+        <li><strong>Láminas del Nombre Enterrado y Corona de Ceniza Viva</strong> (nivel 3): las láminas de nombres de la Corte (8.6) y una corona que arde sin consumirse, de la ceniza que se negó a apagarse. Son las reliquias más codiciadas y las que sueltan los campamentos más lejanos.</li>
       </ul>
     `
   }
