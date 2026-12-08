@@ -23,7 +23,7 @@ const DEFAULT_GDD_DATABASE = [
       </ul>
 
       <div class="note-box" style="border-left-color: var(--color-roadmap);">
-        <strong>Evolución del diseño:</strong> las primeras versiones de esta Biblia proponían una base pre-construida, una Bandera de Comando única, Tótems consumibles, un carril fijo y duelos de 3 minutos. El prototipo jugable los reemplazó por mapa abierto con niebla, grupos y órdenes, reliquias del héroe y la Red del Canto, porque resultaban más divertidos de controlar y de ver. Los capítulos 4 y 6 todavía conservan parte del vocabulario anterior y se actualizarán después.
+        <strong>Evolución del diseño:</strong> las primeras versiones de esta Biblia proponían una base pre-construida, una Bandera de Comando única, Tótems consumibles, un carril fijo y duelos de 3 minutos. El prototipo jugable los reemplazó por mapa abierto con niebla, grupos y órdenes, reliquias del héroe y la Red del Canto, porque resultaban más divertidos de controlar y de ver. Los capítulos 4 y 6 ya se actualizaron al juego actual (decisión del 2026-12-08).
       </div>
 
       <h2>1.3 Pilares de Diseño</h2>
@@ -34,6 +34,8 @@ const DEFAULT_GDD_DATABASE = [
         <li><strong>El Héroe al Frente:</strong> el héroe gana experiencia, aprende tres habilidades (niveles 1, 3 y 5), equipa hasta dos reliquias y abre el mapa. Llevarlo al frente es una apuesta real: si cae, tarda en volver.</li>
         <li><strong>Fácil de Controlar, Profundo de Dominar:</strong> un toque para pedir tropas, un toque para ordenar. La profundidad sale de qué grupo va adónde, cuándo reforzar y qué pozo defender.</li>
         <li><strong>Identidad Propia:</strong> la estrategia se inspira en la tradición RTS —héroe y neutrales de <em>Warcraft 3</em>; escuadras, puntos estratégicos y tecnología por territorio de <em>Dawn of War</em>— pero nunca se toman nombres, unidades ni estética. Todo nombre, unidad y efecto sale de esta Biblia.</li>
+        <li><strong>Cada Función Sirve a una Motivación:</strong> antes de construir algo se nombra qué motivación del jugador atiende (acción, maestría, logro, inmersión, creatividad o social). El capítulo 9 recoge el mapa de motivaciones, qué perfiles cubre cada modo y qué huecos quedan.</li>
+        <li><strong>Comodidad y Coherencia Visual:</strong> el arte busca sentirse cómodo y coherente, no realista ni deslumbrante: un solo estilo propio aplicado a todo lo que se ve en pantalla (ver 5.5).</li>
         <li><strong>Móvil Primero, Mouse al Mismo Nivel:</strong> los controles se diseñan para táctil en horizontal; en PC el mouse ofrece exactamente las mismas acciones (clic derecho o mantener para mover, borde de pantalla para desplazar la cámara).</li>
       </ul>
 
@@ -41,7 +43,7 @@ const DEFAULT_GDD_DATABASE = [
       <p>Dos audiencias que convergen: veteranos de los RTS clásicos que extrañan la cultura competitiva, el héroe y el control del mapa pero juegan hoy en el móvil, y jugadores de <strong>Clash of Clans / Clash Royale</strong> que dominan el lenguaje táctil y buscan una ambientación más madura, oscura y gótica con mayor profundidad táctica.</p>
 
       <h2>1.5 Plataforma y Estado</h2>
-      <p>El juego se desarrolla como aplicación web (Phaser 4 + TypeScript + Vite) y se empaquetará para Android con Capacitor; ver capítulo 5. Hoy se juega 1v1 contra una IA que obedece las mismas reglas que el jugador (misma economía, misma niebla, mismo despliegue). Facciones jugables: <strong>Corte Sepulcral</strong> y <strong>Procesión del Alba Falsa</strong>; el Verdín y los Relojeros del Eco son las próximas facciones.</p>
+      <p>El juego se desarrolla como aplicación web (Phaser 4 + TypeScript + Vite) y se empaquetará para Android con Capacitor; ver capítulo 5. Hoy se juega 1v1 contra una IA que obedece las mismas reglas que el jugador (misma economía, misma niebla, mismo despliegue). Facciones jugables: <strong>Corte Sepulcral</strong> y <strong>Procesión del Alba Falsa</strong>; el Verdín y los Relojeros del Eco son las próximas facciones. La campaña tiene hoy dos actos (Corte y Procesión) y el capítulo 9 explica a qué tipo de jugador sirve cada parte del juego.</p>
     `
   },
   {
@@ -89,7 +91,7 @@ const DEFAULT_GDD_DATABASE = [
       <ul>
         <li><strong>Inicio:</strong> eliges una de las cuatro esquinas del mapa; la IA toma otra al azar y no se revela. Empiezas con 5 Cenizas, tu héroe y una escuadra inicial junto a la base. No sabes dónde está el rival: tienes que explorar.</li>
         <li><strong>Medio:</strong> capturas pozos, construyes Piedras de Canto, subes el nivel del Canto, desbloqueas la cuarta carta y amplías el tope de población. El héroe limpia campamentos para abrir pozos y se equipa con reliquias.</li>
-        <li><strong>Final:</strong> con la base rival localizada, un ejército suficiente y el rival debilitado, asaltas. Si la partida se estanca, el Olvido erosiona ambas bases desde el minuto 8:30 (ver capítulo 3).</li>
+        <li><strong>Final:</strong> con la base rival localizada, un ejército suficiente y el rival debilitado, asaltas. Si la partida se estanca, el Olvido erosiona ambas bases desde el minuto 7:00 (ver capítulo 3).</li>
       </ul>
 
       <h2>2.2 Economía: Cenizas y Pozos de Ceniza</h2>
@@ -203,53 +205,73 @@ const DEFAULT_GDD_DATABASE = [
       <h2>3.5 Condiciones de Victoria, el Olvido y el Empate</h2>
       <ul>
         <li><strong>Victoria:</strong> destruir la base enemiga (14.000 de vida).</li>
-        <li><strong>El Olvido como desempate:</strong> a los 8 minutos y 30 segundos (510 s) el Olvido empieza a erosionar <em>ambas</em> bases por igual, un 1,2% de su vida máxima por segundo. La base con menos vida cae primero, de modo que lo que cuenta es haber dañado más al rival y haber protegido la propia. La partida no puede estancarse más allá de unos 10 minutos.</li>
+        <li><strong>El Olvido como desempate:</strong> a los 7 minutos (420 s) el Olvido empieza a erosionar <em>ambas</em> bases por igual, un 1,2% de su vida máxima por segundo. La base con menos vida cae primero, de modo que lo que cuenta es haber dañado más al rival y haber protegido la propia. Con las bases enteras, el Olvido las derriba en unos 83 segundos, de modo que la partida no puede estancarse más allá de unos 8 minutos y medio; el objetivo de duración sigue siendo de 5 a 10 minutos y el banco de pruebas mide una media de 6:00 a 8:30.</li>
         <li><strong>Empate:</strong> si ambas bases caen en el mismo instante, la partida es un empate; ningún bando se lleva la victoria.</li>
       </ul>
 
       <h2>3.6 La IA Rival</h2>
-      <p>La IA usa la misma economía, la misma niebla y las mismas zonas de despliegue que el jugador, sin ingresos extra. Sus estados son explorar (con unidades rápidas), capturar pozos, limpiar campamentos con su héroe, construir Piedras de Canto, defender (si ve amenazas cerca de su base, pozos o piedras) y atacar en oleadas cuando su ejército supera un umbral y no antes de los 4 minutos y 30 segundos. Su héroe se retira por debajo del 30% de vida y vuelve por encima del 80%. El objetivo de balance es que gane al menos el 35% de las partidas contra el jugador del banco de pruebas.</p>
+      <p>La IA usa la misma economía, la misma niebla y las mismas zonas de despliegue que el jugador, sin ingresos extra. Sus estados son explorar (con unidades rápidas), capturar pozos, limpiar campamentos con su héroe, construir Piedras de Canto, defender (si ve amenazas cerca de su base, pozos o piedras) y atacar en oleadas cuando su ejército supera un umbral y no antes de los 4 minutos y 30 segundos. Su héroe se retira por debajo del 30% de vida y vuelve por encima del 80%. El objetivo de balance es que gane entre el 35% y el 65% de las partidas contra el jugador del banco de pruebas.</p>
     `
   },
   {
     id: "pve_campana",
     title: "4. Modo Campaña (PvE)",
     category: "pvp_pve",
-    summary: "Campaña PvE en cuatro actos para la Corte Sepulcral, el Verdín, los Relojeros del Eco y la Procesión del Alba Falsa, con jefes, reliquias y puzzles propios.",
+    summary: "Campaña PvE en cuatro actos: Acto I Corte Sepulcral y Acto II Procesión del Alba Falsa (construidos, seis misiones cada uno, con jefes y actas); Acto III Verdín y Acto IV Relojeros del Eco (planificados).",
     content: `
       <h2>4.1 Campaña: "Las Tierras Baldías del Caos"</h2>
-      <p>La campaña PvE conserva las <strong>Tierras Baldías del Caos</strong> como marco general: una franja de ruinas donde los cuatro pueblos del capítulo 8 dejaron fortalezas, reliquias y errores que todavía combaten. Cada acto enseña al jugador a leer una estética táctica distinta, con bases pre-diseñadas, jefes de arena completa y recompensas de runas ligadas a su facción.</p>
+      <p>La campaña PvE conserva las <strong>Tierras Baldías del Caos</strong> como marco general: una franja de ruinas donde los cuatro pueblos del capítulo 8 dejaron fortalezas, reliquias y errores que todavía combaten. Cada acto enseña al jugador a leer una facción distinta, con mapas propios, jefes de arena completa y actas (fragmentos de historia) escondidas en la niebla. Hoy están construidos los <strong>Actos I y II</strong>, seis misiones cada uno; los Actos III y IV están planificados.</p>
+
+      <table class="stats-table">
+        <tr><td class="stat-label">Acto I — Corte Sepulcral</td><td class="stat-value">Construido. Juegas con la Corte contra la Procesión (y, en la misión final, contra el Rey de las Cenizas). Seis misiones, una mecánica nueva cada una.</td></tr>
+        <tr><td class="stat-label">Acto II — Procesión del Alba Falsa</td><td class="stat-value">Construido. Juegas con la Procesión contra la Corte. Seis misiones que ponen el tempo, el riesgo y el fuego azul en el centro; cierra con La Sombra del Alba.</td></tr>
+        <tr><td class="stat-label">Acto III — El Verdín</td><td class="stat-value">Planificado. Depende de que exista la facción jugable.</td></tr>
+        <tr><td class="stat-label">Acto IV — Relojeros del Eco</td><td class="stat-value">Planificado. Depende de que exista la facción jugable.</td></tr>
+      </table>
+
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>Orden de los actos (decisión del 2026-12-08):</strong> las versiones anteriores de esta Biblia ponían al Verdín en el Acto II y a la Procesión en el Acto IV. El juego construyó la Procesión como Acto II, y ese orden queda como canon. El Verdín pasa al Acto III y los Relojeros al Acto IV.
+      </div>
 
       <h3>Acto I — Corte Sepulcral</h3>
-      <p>El jugador entra en tribunales hundidos y cámaras de acta donde la muerte no interrumpe ningún proceso. El jefe es <strong>El Rey de las Cenizas</strong>, antiguo juez que se condenó a sí mismo a archivar para siempre. No gobierna como monarca, sino como sentencia ambulante: un eco corrompido de la obsesión de la Corte por registrar, sellar y preservar. Sus salas dejan rastros de un escriba inmóvil que quizá precede a la propia Corte, un guiño al rumor del Coro sin confirmarlo.</p>
+      <p>El jugador entra en tribunales hundidos y cámaras de acta donde la muerte no interrumpe ningún proceso. El jefe es <strong>El Rey de las Cenizas</strong> (9.000 de vida), antiguo juez que se condenó a sí mismo a archivar para siempre. No gobierna como monarca, sino como sentencia ambulante: un eco corrompido de la obsesión de la Corte por registrar, sellar y preservar. Sus salas dejan rastros de un escriba inmóvil que quizá precede a la propia Corte, un guiño al rumor del Coro sin confirmarlo.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">1. El Primer Expediente</td><td class="stat-value">Héroe solo, niebla de guerra y niveles de héroe.</td></tr>
+        <tr><td class="stat-label">2. Pozos del Silencio</td><td class="stat-value">Captura y sostén de pozos, Red del Canto y dos grupos de ejército.</td></tr>
+        <tr><td class="stat-label">3. Muro de Nombres</td><td class="stat-value">Defensa de reliquia por capas con estructuras y oleadas.</td></tr>
+        <tr><td class="stat-label">4. Procesión de Sombras</td><td class="stat-value">Exploración en niebla densa con mazo fijo y contrajuego a señuelos.</td></tr>
+        <tr><td class="stat-label">5. El Reloj del Olvido</td><td class="stat-value">Escolta bajo presión: ventanas de tiempo y erosión del Olvido.</td></tr>
+        <tr><td class="stat-label">6. El Rey de las Cenizas</td><td class="stat-value">Jefe multifase: cortar la red de piedras que lo protege, resistir la marea de expedientes y rematar al Rey desatado.</td></tr>
+      </table>
+
+      <h3>Acto II — Procesión del Alba Falsa</h3>
+      <p>Caminos crepusculares, campamentos con lámparas y horizontes que prometen amanecer sin cumplirlo. Juegas con la Penitente del Último Recuerdo. El jefe es <strong>la Sombra del Alba</strong> (40.000 de vida), un eco que nunca dejó de arder: no persigue al jugador, lo empuja hacia una luz que consume. Su arena conserva brasas rituales ligadas al <em>Cuenco de las Cenizas Guardadas</em> de Mara Luen, como si aquella primera carrera hubiera quedado repitiéndose en la frontera del mundo.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">1. La Primera Brasa</td><td class="stat-value">Incursión veloz: Incursores contra estructuras y el Último Recuerdo de la heroína.</td></tr>
+        <tr><td class="stat-label">2. Lámparas del Camino</td><td class="stat-value">Encender lámparas manteniendo una escuadra en cada punto, con patrullas enemigas.</td></tr>
+        <tr><td class="stat-label">3. El Último Instante</td><td class="stat-value">Defensa con Lámparas Señuelo y Piras de Vigilia contra oleadas a campanada.</td></tr>
+        <tr><td class="stat-label">4. Ríos de Fuego Azul</td><td class="stat-value">Marcha con fuegos azules intermitentes: cruzar a tiempo y no quedarse atrás.</td></tr>
+        <tr><td class="stat-label">5. La Cadena de Pozos</td><td class="stat-value">Cadena ordenada de pozos: capturar en secuencia, sostener y repartir el ejército.</td></tr>
+        <tr><td class="stat-label">6. La Sombra del Alba</td><td class="stat-value">Jefe multifase: apagar los braseros rodeados de fuego azul, derribar el Faro antes de que llegue la falsa aurora y avanzar contra la Sombra desatada, que quema a toda escuadra rezagada.</td></tr>
+      </table>
+
+      <h3>Objetivos y actas</h3>
+      <p>Cada misión tiene objetivos principales y opcionales (por ejemplo, que el héroe no muera, levantar tres estructuras, despejar campamentos, alcanzar un nivel del Canto o leer un acta). Las <strong>actas</strong> son fragmentos de historia escondidos en la niebla: recogerlas es opcional y es la principal vía de lore. Las misiones pueden perderse por muerte del héroe, pérdida del convoy o por agotar el reloj de una fase del jefe. Las estrellas por misión, los modificadores de desafío y las medallas persistentes están planificados (ver capítulo 9).</p>
+
+      <h3>Acto III — El Verdín (planificado)</h3>
+      <p>Los templos-jardín aparecen cubiertos de liquen, raíces y piedra blanda. El jefe previsto es <strong>la Espora Madre</strong>, primer nodo del que brotaron todas las Criaturas-Nodo, ahora descomunal, feral y hambrienta de mapa. Su cuerpo recuerda una versión salvaje del milagro que hizo posible el Primer Injerto: la vida no sana una herida, la convierte en patrón reproducible.</p>
       <ul>
-        <li><strong>Purgatorio de Jefes:</strong> el Rey marca unidades con edictos funerarios; si no se rompe el sello a tiempo, la sentencia cae sobre todo el carril.</li>
-        <li><strong>Defensa de Reliquia:</strong> proteger el <em>Sello del Primer Pacto</em> ante oleadas de testigos muertos que intentan reabrir casos cerrados.</li>
-        <li><strong>Puzzles Rúnicos:</strong> cartas fijas para destruir torres-notaría en el orden legal correcto, anulando capas de defensa por precedente.</li>
+        <li><strong>Jefe:</strong> la Espora Madre planta nodos que regeneran defensas y expulsan nubes tóxicas si el jugador no los poda rápido.</li>
+        <li><strong>Defensa de reliquia:</strong> defender un corazón vegetal sellado en resina mientras oleadas de esporas intentan germinar encima de la reliquia.</li>
+        <li><strong>Puzzle:</strong> cenizas limitadas para cortar rutas de propagación, quemar raíces clave y aislar una torre antes de que rebrote.</li>
       </ul>
 
-      <h3>Acto II — El Verdín</h3>
-      <p>Los templos-jardín aparecen cubiertos de liquen, raíces y piedra blanda. El jefe es <strong>la Espora Madre</strong>, primer nodo del que brotaron todas las Criaturas-Nodo, ahora descomunal, feral y hambrienta de mapa. Su cuerpo recuerda una versión salvaje del milagro que hizo posible el Primer Injerto: la vida no sana una herida, la convierte en patrón reproducible.</p>
+      <h3>Acto IV — Relojeros del Eco (planificado)</h3>
+      <p>El acto transcurre en talleres donde los relojes tartamudean y cada puerta parece cerrarse un segundo tarde. El jefe previsto es <strong>el Regente de Cuerda Rota</strong>, autómata colosal cuyo resorte principal nunca terminó de darse cuerda. Avanza con un movimiento eterno, casi completo, siempre a punto de obedecer una orden final. Las ranuras de su pecho tienen la forma de una llave ausente, evocando la Llave Madre de Siran Mott sin convertirla en explicación directa.</p>
       <ul>
-        <li><strong>Purgatorio de Jefes:</strong> la Espora Madre planta nodos que regeneran defensas y expulsan nubes tóxicas si el jugador no los poda rápido.</li>
-        <li><strong>Defensa de Reliquia:</strong> defender un corazón vegetal sellado en resina mientras oleadas de esporas intentan germinar encima de la reliquia.</li>
-        <li><strong>Puzzles Rúnicos:</strong> cenizas limitadas para cortar rutas de propagación, quemar raíces clave y aislar una torre antes de que rebrote.</li>
-      </ul>
-
-      <h3>Acto III — Relojeros del Eco</h3>
-      <p>El tercer acto transcurre en talleres donde los relojes tartamudean y cada puerta parece cerrarse un segundo tarde. El jefe es <strong>el Regente de Cuerda Rota</strong>, autómata colosal cuyo resorte principal nunca terminó de darse cuerda. Avanza con un movimiento eterno, casi completo, siempre a punto de obedecer una orden final. Las ranuras de su pecho tienen la forma de una llave ausente, evocando la Llave Madre de Siran Mott sin convertirla en explicación directa.</p>
-      <ul>
-        <li><strong>Purgatorio de Jefes:</strong> el Regente rebobina daño reciente, adelanta oleadas y congela tropas dentro de campanadas incompletas.</li>
-        <li><strong>Defensa de Reliquia:</strong> proteger un mecanismo central ante oleadas cronometradas que llegan por turnos exactos, con ventanas breves para reparar.</li>
-        <li><strong>Puzzles Rúnicos:</strong> resolver secuencias de despliegue por ritmo: una carta antes de tiempo activa trampas, una tarde deja girar la muralla.</li>
-      </ul>
-
-      <h3>Acto IV — Procesión del Alba Falsa</h3>
-      <p>La campaña cierra en caminos crepusculares, campamentos con lámparas y horizontes que prometen amanecer sin cumplirlo. El jefe es <strong>la Sombra del Alba</strong>, un eco que nunca dejó de arder: no persigue al jugador, lo empuja hacia una luz que consume. Su arena conserva brasas rituales ligadas al <em>Cuenco de las Cenizas Guardadas</em> de Mara Luen, como si aquella primera carrera hubiera quedado repitiéndose en la frontera del mundo.</p>
-      <ul>
-        <li><strong>Purgatorio de Jefes:</strong> la Sombra abre líneas de fuego azul que obligan a avanzar; quedarse atrás aumenta el daño de la falsa aurora.</li>
-        <li><strong>Defensa de Reliquia:</strong> sostener una lámpara central mientras oleadas de peregrinos ardientes corren hacia un alba falsa al borde del mapa.</li>
-        <li><strong>Puzzles Rúnicos:</strong> usar cartas fijas para redirigir columnas de luz, apagar braseros en cadena y romper una torre antes del amanecer final.</li>
+        <li><strong>Jefe:</strong> el Regente rebobina daño reciente, adelanta oleadas y congela tropas dentro de campanadas incompletas.</li>
+        <li><strong>Defensa de reliquia:</strong> proteger un mecanismo central ante oleadas cronometradas que llegan por turnos exactos, con ventanas breves para reparar.</li>
+        <li><strong>Puzzle:</strong> resolver secuencias de despliegue por ritmo: una carta antes de tiempo activa trampas, una tarde deja girar la muralla.</li>
       </ul>
     `
   },
@@ -310,7 +332,7 @@ const DEFAULT_GDD_DATABASE = [
         </tr>
         <tr>
           <td class="stat-label">Pruebas</td>
-          <td class="stat-value">Suites de Vitest sobre la simulación: terreno y accesibilidad, niebla, escuadras, Red del Canto, héroes, campamentos y reliquias, control del ejército, IA y un banco de balance que juega partidas completas (5 a 10 minutos y una IA que gane al menos el 35%).</td>
+          <td class="stat-value">Suites de Vitest sobre la simulación: terreno y accesibilidad, niebla, escuadras, Red del Canto, héroes, campamentos y reliquias, control del ejército, IA y un banco de balance que juega partidas completas (5 a 10 minutos, media de 6:00 a 8:30, y una IA que gane entre el 35% y el 65%).</td>
         </tr>
       </table>
 
@@ -379,13 +401,15 @@ const DEFAULT_GDD_DATABASE = [
       </div>
 
       <h2>5.5 Dirección de Arte: 2.5D Procedural</h2>
-      <p>La dirección visual es un 2.5D estilizado, legible a distancia en pantalla pequeña y barato de renderizar en móvil, en el espíritu de Kingdom Rush, Bad North o Clash Royale. No hay modelos 3D ni texturas pintadas: todo se dibuja por código.</p>
+      <p>La dirección visual es un 2.5D estilizado, legible a distancia en pantalla pequeña y barato de renderizar en móvil, en el espíritu de Kingdom Rush, Bad North o Clash Royale. No hay modelos 3D ni texturas pintadas: todo se dibuja por código. El objetivo es la <strong>comodidad y la coherencia</strong> (que todo se sienta de una misma mano), no el realismo ni el detalle.</p>
       <ul>
         <li><strong>Terreno por terrazas:</strong> cuatro niveles de altura con estratos de acantilado en bandas, un filo claro en el borde superior y una sombra de contacto al pie. Cada nivel sube un 6-8% la luminosidad para que la altura se lea sin ruido. Las rampas son cuñas inclinadas, algo más claras que el suelo plano.</li>
         <li><strong>El Olvido como borde:</strong> el contorno de la isla es orgánico y se disuelve en bruma translúcida y vacío, no en agua.</li>
         <li><strong>Unidades:</strong> siluetas gruesas de 32 a 64 px con sombreado plano de 2 a 3 tonos, contorno oscuro teñido y brillo en el borde superior izquierdo. El color de equipo ocupa entre el 20% y el 30% de la parte superior de la figura más un anillo suave en el suelo.</li>
         <li><strong>Animación de recortes (cutout):</strong> cada tipo de unidad tiene un rig de piezas que se hornea una sola vez en un atlas de cuadros; los estados son reposo, caminar, atacar y morir, con balanceo suave y un estiramiento breve en cada golpe.</li>
         <li><strong>Paleta gótica oscura:</strong> terreno entre el 18% y el 38% de luminancia y baja saturación; cabezas y armas más claras. Corte Sepulcral en hueso frío (#D6DCE2) y cian helado (#5CE1E6); Procesión del Alba Falsa en hierro oscuro con brasa y oro (#FF8C32, #FFD166). La saturación alta se reserva para detalles de facción, brasas y efectos activos.</li>
+        <li><strong>Vistas y dirección (decisión del 2026-12-08):</strong> cada unidad tendrá <strong>tres vistas reales</strong> (frente en tres cuartos, perfil y espalda en tres cuartos) más sus espejos, elegidas según el giro de la cámara; hoy solo hay dos direcciones por espejo. No habrá 3D en tiempo real. Un prerrenderizado desde Blender se probará solo como experimento aparte con el Caballero de la Muerte; si no convence, el rig procedural sigue como pipeline único.</li>
+        <li><strong>Cohesión transversal:</strong> mismo contorno, misma rampa de sombreado, misma luz (arriba a la izquierda) y familias de paleta compartidas en unidades, estructuras, terreno, decorado, interfaz y efectos. Se reduce el ruido y se prefieren siluetas simples y amables.</li>
         <li><strong>Rendimiento:</strong> el terreno (unas 3.000 celdas) se hornea en texturas por bloques de 16 x 16 y solo se vuelve a hornear al rotar o inclinar la cámara; el desplazamiento y el zoom son transformaciones de GPU. Las partes de unidad se agrupan en atlas para minimizar llamadas de dibujo.</li>
       </ul>
     `
@@ -394,30 +418,33 @@ const DEFAULT_GDD_DATABASE = [
     id: "roadmap_desarrollo",
     title: "6. Roadmap y Plan de Desarrollo",
     category: "roadmap",
-    summary: "Línea de tiempo de producción del juego y fases de balanceo artístico.",
+    summary: "Estado del prototipo web y siguientes tandas: motivación y cohesión visual, vistas por dirección, prueba en Android y facciones futuras.",
     content: `
-      <h2>6.1 Hitos del Proyecto</h2>
-      <p>El plan de desarrollo de The Great Oblivion contempla 10 meses de trabajo estructurado:</p>
-      
-      <div class="note-box" style="border-left-color: var(--color-roadmap);">
-        <strong>Fase 1: Prototipo Mecánico (Meses 1-2)</strong><br>
-        Implementar la grilla de diseño de bases y el despliegue táctil de tropas cuerpo a cuerpo y de rango, pero con el foco real en el héroe jugable con su habilidad activa, la Bandera de Comando con su cooldown de replanteo y 1-2 tótems equipables. Validar que "tocar para desplegar + bandera + habilidad de héroe" se sienta bien en un prototipo con una sola raza, la Corte Sepulcral, jugable contra una IA simple.
-      </div>
-      
-      <div class="note-box" style="border-left-color: var(--color-pvp);">
-        <strong>Fase 2: Red y Ticks de Servidor (Meses 3-5)</strong><br>
-        Implementación del servidor autoritativo de combate en Go y sincronización de la IA de tropas bajo condiciones de red inestables (compensación de lag). Sincronizar también los eventos de Bandera de Comando y activación de Tótems entre clientes, no solo el despliegue de tropas.
-      </div>
-      
+      <h2>6.1 Dónde Estamos</h2>
+      <p>El juego es un prototipo web jugable (Phaser 4, TypeScript, Vite) contra una IA local. Esta hoja de ruta se ordena por estado y no por fechas: cada tanda se cierra cuando pasan las pruebas y el banco de balance, no cuando termina un mes.</p>
+
       <div class="note-box" style="border-left-color: var(--color-gameplay);">
-        <strong>Fase 3: Dirección Artística y Balance de Lanzamiento (Meses 6-8)</strong><br>
-        Dirección artística de las 3 razas de lanzamiento: Corte Sepulcral, El Verdín y Procesión del Alba Falsa. Crear modelados, texturas, VFX y sonido propios de cada una, no solo un tratamiento nigromántico general. Balancear las estadísticas de las fichas de esas 3 razas, cada una con su propio catálogo.
+        <strong>Hecho:</strong> mapa abierto de 64 x 64 con terrazas y niebla; escuadras con figuras; Red del Canto y economía por pozos; héroes con niveles, campamentos del Olvido y reliquias; Grupo I/II con órdenes, refuerzo y veteranía; estructuras por raza; controles de un toque; remates sincronizados y muertes por asesino y víctima; campaña con los Actos I (Corte) y II (Procesión); arte v2 de la Corte Sepulcral; audio procedural.
       </div>
-      
+
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>En curso — Motivación y cohesión visual:</strong> aplicar el capítulo 9 (estrellas y medallas, pantalla de estadísticas, dificultades de IA, códice, contador del Expediente), reglas de melé más legibles (trabarse en combate, tiradores trabados que no disparan, empuje de golpes pesados) y una pasada visual para que todo lo que se ve en pantalla tenga un solo estilo cómodo y coherente. La Procesión pasa a arte v2.
+      </div>
+
       <div class="note-box" style="border-left-color: var(--color-concept);">
-        <strong>Fase 4: Lanzamiento y Contenido de Temporada (Meses 9-10)</strong><br>
-        Lanzamiento con las 3 razas base balanceadas y monetización (pasarelas de pago, Pase de Batalla) solo después de validar que el núcleo héroe/bandera/tótems/1v1 funciona bien. Los Relojeros del Eco entran como la raza de la primera temporada post-lanzamiento, puliendo su balance delicado con datos reales de las 3 razas base.
+        <strong>Siguiente — Volumen y dirección:</strong> figuras con tres vistas reales (frente en tres cuartos, perfil, espalda en tres cuartos) más espejo, elegidas según el giro de la cámara; presupuesto de memoria de texturas por tipo de unidad; extender las vistas a toda la Corte y luego a la Procesión.
       </div>
+
+      <div class="note-box" style="border-left-color: var(--color-tech);">
+        <strong>Después — Dispositivo real:</strong> empaquetar con Capacitor, probar en un Android de gama media (60 fps con unas 80 figuras, sin trabas de más de 50 ms) y verificar el audio en iOS y Android.
+      </div>
+
+      <div class="note-box" style="border-left-color: var(--color-roadmap);">
+        <strong>Futuro:</strong> el <strong>Verdín</strong> y los <strong>Relojeros del Eco</strong> como facciones jugables y como Actos III y IV de la campaña; progresión de largo plazo (colección y rangos, ver 2.7); moral por escuadra; multijugador 1v1 (ver 5.4). La monetización no está decidida y solo se evaluará después de validar el núcleo de juego.
+      </div>
+
+      <h2>6.2 Qué Ya No Forma Parte del Plan</h2>
+      <p>Las versiones anteriores del plan proponían un servidor de combate en Go, una Bandera de Comando única, Tótems consumibles, tres razas de lanzamiento con el Verdín desde el primer día y un calendario de diez meses. El diseño actual los reemplazó (ver 1.2 y 5.2); no se retoman salvo que una prueba de juego los pida.</p>
     `
   },
   {
@@ -1594,7 +1621,7 @@ const DEFAULT_GDD_DATABASE = [
         <tr><td class="stat-label">Relojeros del Eco</td><td class="stat-value">Rebobinar — élite pesada, defensa reconfigurable. Perfil: calidad sobre cantidad.</td></tr>
         <tr><td class="stat-label">Procesión del Alba Falsa</td><td class="stat-value">Quemar — incursión veloz, defensa frágil. Perfil: tempo y riesgo.</td></tr>
       </table>
-      <p>Cuatro razas producen <strong>6 cruces distintos</strong> (10 contando los espejos); sumado al plano defensivo propio y al mazo elegido, ningún duelo se repite. Las <strong>órdenes de grupo</strong> (capítulo 2) son universales — misma regla para todos — pero cada ejército las cumple a su manera: la marea fluye, el Verdín brota hacia el destino, las máquinas marchan, la Procesión corre.</p>
+      <p>Cuatro razas producen <strong>6 cruces distintos</strong> (10 contando los espejos); sumado al plano defensivo propio y al mazo elegido, ningún duelo se repite. El perfil de motivación de cada raza (qué tipo de jugador atrae) está en el capítulo 9. Las <strong>órdenes de grupo</strong> (capítulo 2) son universales — misma regla para todos — pero cada ejército las cumple a su manera: la marea fluye, el Verdín brota hacia el destino, las máquinas marchan, la Procesión corre.</p>
       <div class="note-box" style="border-left-color: var(--color-concept);">
         <strong>Recomendación de lanzamiento:</strong> la historia pide cuatro respuestas; el balance pide paciencia. El juego arranca con el cruce <strong>Corte contra Procesión</strong> (atrición contra tempo), después se suma el <strong>Verdín</strong> (control) para formar el triángulo más legible, y los <strong>Relojeros</strong> quedan como la primera raza de temporada — el perfil "pocas unidades enormes contra bases enteras" es el más delicado de balancear.
       </div>
@@ -1698,6 +1725,150 @@ const DEFAULT_GDD_DATABASE = [
         <li><strong>Cuenco de Ceniza Tibia, Pluma del Último Índice, Hilo del Recuerdo Corto</strong> (nivel 1): objetos humildes de oficios domésticos y de archivo, con calor de un pasado reciente.</li>
         <li><strong>Campana Rota del Valle y Sello del Primer Pacto</strong> (nivel 2): una campana muda que aún marca la marcha, y el anillo de acta de la primera notaria viva (8.6), aquí sin dueño y dispersado por el Olvido.</li>
         <li><strong>Láminas del Nombre Enterrado y Corona de Ceniza Viva</strong> (nivel 3): las láminas de nombres de la Corte (8.6) y una corona que arde sin consumirse, de la ceniza que se negó a apagarse. Son las reliquias más codiciadas y las que sueltan los campamentos más lejanos.</li>
+      </ul>
+    `
+  },
+  {
+    id: "motivacion_jugador",
+    title: "9. Motivación del Jugador",
+    category: "gameplay",
+    summary: "Qué tipo de jugador atiende cada facción, modo y misión: capas MDA por facción, las 12 motivaciones de Quantic Foundry con su intensidad objetivo, etiquetas motivation_tags, combinaciones para móvil, matriz de cobertura y huecos.",
+    content: `
+      <h2>9.1 Para Qué Sirve Este Capítulo</h2>
+      <p>Los capítulos anteriores dicen <em>qué</em> hace el juego. Este dice <em>a quién le gusta</em> y <em>por qué</em>, para decidir qué función construir primero y qué hueco queda sin cubrir. Usa tres modelos con funciones distintas:</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">MDA (estructura)</td><td class="stat-value">Hunicke, LeBlanc y Zubek (2004) separan <strong>Mecánicas</strong> (reglas y datos), <strong>Dinámicas</strong> (el comportamiento que surge al jugar) y <strong>Estéticas</strong> (la respuesta emocional del jugador). El diseñador va de mecánicas a estéticas; el jugador lo vive al revés. El artículo propone ocho tipos de diversión, no exhaustivos: sensación, fantasía, narrativa, desafío, compañerismo, descubrimiento, expresión y sumisión (pasatiempo). Se usa para ordenar cada facción en tres capas.</td></tr>
+        <tr><td class="stat-label">Quantic Foundry (modelo principal)</td><td class="stat-value">El Gamer Motivation Model de Quantic Foundry (Nick Yee y colegas) mide <strong>12 motivaciones agrupadas en 6 pares</strong>: Acción (Destrucción, Excitación), Social (Competición, Comunidad), Maestría (Desafío, Estrategia), Logro (Compleción, Poder), Inmersión (Fantasía, Historia) y Creatividad (Diseño, Descubrimiento). Se basa en encuestas a grandes muestras de jugadores y describe preferencias, no reglas. Se usa para fijar la intensidad objetivo de cada facción y modo y para detectar huecos.</td></tr>
+        <tr><td class="stat-label">Bartle (control grueso)</td><td class="stat-value">Richard Bartle (1996, <em>Hearts, Clubs, Diamonds, Spades</em>) clasifica por dos ejes: <strong>actuar o interactuar</strong> y <strong>jugadores o mundo</strong>. Actuar sobre jugadores es el Asesino; actuar sobre el mundo, el Triunfador; interactuar con jugadores, el Socializador; interactuar con el mundo, el Explorador. Nació para MUDs; aquí solo sirve como comprobación rápida de que los cuatro cuadrantes no están vacíos.</td></tr>
+      </table>
+
+      <div class="note-box" style="border-left-color: var(--color-concept);">
+        <strong>Límite honesto:</strong> las intensidades de este capítulo son <em>objetivos de diseño</em>, no datos medidos. Nadie ha jugado todavía con una muestra suficiente para decir que la Procesión produce Excitación; lo afirma el diseño y lo deberán confirmar las pruebas (ver 9.9). Las facciones futuras (Verdín, Relojeros) son hipótesis sin código.
+      </div>
+
+      <h2>9.2 MDA por Facción: Mecánicas, Dinámicas y Estéticas</h2>
+      <table class="stats-table">
+        <tr><td class="stat-label">Corte Sepulcral</td><td class="stat-value"><strong>Mecánicas:</strong> Expediente (cada tercera baja propia que no sea de esqueletos levanta una escuadra de Esqueletos gratis); el Nigromante invoca cada 8 s; el Caballero reduce a la mitad el daño a distancia; ritmo medio (1,5 s entre despliegues); la Archivista levanta hasta 3 escuadras caídas con la mitad de su vida (Expediente Mayor).<br><strong>Dinámicas:</strong> la marea crece cuanto más dura la pelea; las bajas se compensan; conviene pelear junto a las propias bajas y proteger a los invocadores; ganas por desgaste y posición.<br><strong>Estéticas:</strong> desafío (leer la pelea y sostenerla), fantasía de burocracia de muertos que nunca se acaba, sensación de acumular poder.</td></tr>
+        <tr><td class="stat-label">Procesión del Alba Falsa</td><td class="stat-value"><strong>Mecánicas:</strong> +20% de velocidad y -10% de vida en escuadras nuevas; 0,5 s entre despliegues; el Incursor solo ataca estructuras; el Penitente gana hasta +100% de daño al perder vida; la Corredora acelera aliados un 35%; el Último Recuerdo de la heroína cuesta el 35% de su vida actual.<br><strong>Dinámicas:</strong> golpear, cruzar y no detenerse; ventanas cortas de riesgo y recompensa; la vida del héroe es un recurso que se gasta; presión de tempo sobre el rival.<br><strong>Estéticas:</strong> sensación (velocidad, brasas, remates), excitación, fantasía de peregrinos que pagan con su memoria; tensión narrativa del precio.</td></tr>
+        <tr><td class="stat-label">El Verdín (hipótesis)</td><td class="stat-value"><strong>Mecánicas previstas:</strong> nodos de esporas, veneno de área, base que rebrota.<br><strong>Dinámicas esperadas:</strong> control de territorio, lectura del mapa, planificar dónde crecer.<br><strong>Estéticas buscadas:</strong> descubrimiento, expresión (cada partida deja un patrón propio) y estrategia.</td></tr>
+        <tr><td class="stat-label">Relojeros del Eco (hipótesis)</td><td class="stat-value"><strong>Mecánicas previstas:</strong> golpes pesados únicos, bloqueos, control de tempo (±35%).<br><strong>Dinámicas esperadas:</strong> elegir bien los duelos; perder una máquina duele.<br><strong>Estéticas buscadas:</strong> desafío, maestría y sensación de poder preciso.</td></tr>
+      </table>
+
+      <h2>9.3 Intensidad Objetivo por Motivación (Quantic Foundry)</h2>
+      <p>Escala: <strong>A</strong> alta, <strong>M</strong> media, <strong>B</strong> baja. La columna de modo mide lo que el modo ofrece al jugador, sin importar la facción.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">Par / motivación</td><td class="stat-value">Corte</td><td class="stat-value">Procesión</td><td class="stat-value">Verdín</td><td class="stat-value">Relojeros</td><td class="stat-value">Escaramuza</td><td class="stat-value">Campaña</td></tr>
+        <tr><td class="stat-label">Acción — Destrucción</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">B</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">M</td></tr>
+        <tr><td class="stat-label">Acción — Excitación</td><td class="stat-value">B</td><td class="stat-value">A</td><td class="stat-value">B</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">M</td></tr>
+        <tr><td class="stat-label">Social — Competición</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">B</td></tr>
+        <tr><td class="stat-label">Social — Comunidad</td><td class="stat-value">B</td><td class="stat-value">B</td><td class="stat-value">B</td><td class="stat-value">B</td><td class="stat-value">B</td><td class="stat-value">B</td></tr>
+        <tr><td class="stat-label">Maestría — Desafío</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">A</td></tr>
+        <tr><td class="stat-label">Maestría — Estrategia</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">A</td><td class="stat-value">A</td><td class="stat-value">A</td></tr>
+        <tr><td class="stat-label">Logro — Compleción</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">B</td><td class="stat-value">A</td></tr>
+        <tr><td class="stat-label">Logro — Poder</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">M</td></tr>
+        <tr><td class="stat-label">Inmersión — Fantasía</td><td class="stat-value">A</td><td class="stat-value">A</td><td class="stat-value">A</td><td class="stat-value">A</td><td class="stat-value">M</td><td class="stat-value">A</td></tr>
+        <tr><td class="stat-label">Inmersión — Historia</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">B</td><td class="stat-value">A</td></tr>
+        <tr><td class="stat-label">Creatividad — Diseño</td><td class="stat-value">B</td><td class="stat-value">B</td><td class="stat-value">A</td><td class="stat-value">B</td><td class="stat-value">M</td><td class="stat-value">B</td></tr>
+        <tr><td class="stat-label">Creatividad — Descubrimiento</td><td class="stat-value">M</td><td class="stat-value">M</td><td class="stat-value">A</td><td class="stat-value">B</td><td class="stat-value">A</td><td class="stat-value">M</td></tr>
+      </table>
+      <p>Lectura rápida: la <strong>Corte</strong> sirve sobre todo a Poder, Estrategia y Desafío (más Compleción); la <strong>Procesión</strong> a Excitación, Destrucción y Competición; el <strong>Verdín</strong> a Estrategia, Descubrimiento y Diseño; los <strong>Relojeros</strong> a Desafío, Estrategia y Poder. La Comunidad es baja en todo porque hoy no existe juego con otras personas.</p>
+
+      <h2>9.4 Etiquetas <em>motivation_tags</em></h2>
+      <p>Cada unidad, facción, modo y misión lleva hasta tres etiquetas, la principal primero. Los ids son los de las 12 motivaciones: <em>destruction, excitement, competition, community, challenge, strategy, completion, power, fantasy, story, design, discovery</em>. Hoy viven solo en esta Biblia; si el juego las necesita (por ejemplo, para elegir consejos o estadísticas), se pasarán a <em>src/sim/config.ts</em>, que sigue siendo la fuente de verdad de las cifras.</p>
+
+      <h3>Facciones y modos</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">Corte Sepulcral</td><td class="stat-value">power, strategy, challenge</td></tr>
+        <tr><td class="stat-label">Procesión del Alba Falsa</td><td class="stat-value">excitement, destruction, competition</td></tr>
+        <tr><td class="stat-label">El Verdín (futuro)</td><td class="stat-value">strategy, discovery, design</td></tr>
+        <tr><td class="stat-label">Relojeros del Eco (futuro)</td><td class="stat-value">challenge, strategy, power</td></tr>
+        <tr><td class="stat-label">Modo escaramuza contra la IA</td><td class="stat-value">competition, strategy, discovery</td></tr>
+        <tr><td class="stat-label">Modo campaña</td><td class="stat-value">story, challenge, completion</td></tr>
+      </table>
+
+      <h3>Unidades y héroes</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">Caballero de la Muerte</td><td class="stat-value">power, strategy (muro que obliga a decidir quién tanquea)</td></tr>
+        <tr><td class="stat-label">Ballestera Espectral</td><td class="stat-value">strategy, challenge (proteger y posicionar a distancia)</td></tr>
+        <tr><td class="stat-label">Nigromante de la Plaga</td><td class="stat-value">power, fantasy, strategy (la marea que invoca)</td></tr>
+        <tr><td class="stat-label">Gólem de Lápidas</td><td class="stat-value">destruction, power (asedio de 2,2 contra estructuras)</td></tr>
+        <tr><td class="stat-label">Esqueleto (Expediente)</td><td class="stat-value">power, completion (el contador de tres bajas)</td></tr>
+        <tr><td class="stat-label">Incursor de Alba</td><td class="stat-value">excitement, destruction, competition (rush a estructuras)</td></tr>
+        <tr><td class="stat-label">Hechicera del Precio</td><td class="stat-value">destruction, excitement (golpe en área)</td></tr>
+        <tr><td class="stat-label">Corredora de Antorcha</td><td class="stat-value">excitement, discovery, competition (explora y acelera)</td></tr>
+        <tr><td class="stat-label">Penitente de la Brasa</td><td class="stat-value">excitement, destruction, fantasy (furia al límite)</td></tr>
+        <tr><td class="stat-label">La Gran Archivista</td><td class="stat-value">power, strategy, story</td></tr>
+        <tr><td class="stat-label">La Penitente del Último Recuerdo</td><td class="stat-value">excitement, destruction, story (gasta vida por poder)</td></tr>
+        <tr><td class="stat-label">Campamentos del Olvido y reliquias</td><td class="stat-value">discovery, challenge, power</td></tr>
+        <tr><td class="stat-label">Piedras de Canto y pozos</td><td class="stat-value">design, strategy (dónde y cuándo extender la red)</td></tr>
+      </table>
+
+      <h3>Misiones</h3>
+      <table class="stats-table">
+        <tr><td class="stat-label">I-1 El Primer Expediente</td><td class="stat-value">discovery, power, story</td></tr>
+        <tr><td class="stat-label">I-2 Pozos del Silencio</td><td class="stat-value">strategy, design, completion</td></tr>
+        <tr><td class="stat-label">I-3 Muro de Nombres</td><td class="stat-value">strategy, design, challenge</td></tr>
+        <tr><td class="stat-label">I-4 Procesión de Sombras</td><td class="stat-value">discovery, challenge, strategy</td></tr>
+        <tr><td class="stat-label">I-5 El Reloj del Olvido</td><td class="stat-value">challenge, strategy, excitement</td></tr>
+        <tr><td class="stat-label">I-6 El Rey de las Cenizas</td><td class="stat-value">challenge, destruction, story</td></tr>
+        <tr><td class="stat-label">II-1 La Primera Brasa</td><td class="stat-value">excitement, destruction, power</td></tr>
+        <tr><td class="stat-label">II-2 Lámparas del Camino</td><td class="stat-value">strategy, challenge, completion</td></tr>
+        <tr><td class="stat-label">II-3 El Último Instante</td><td class="stat-value">strategy, challenge, design</td></tr>
+        <tr><td class="stat-label">II-4 Ríos de Fuego Azul</td><td class="stat-value">excitement, challenge, discovery</td></tr>
+        <tr><td class="stat-label">II-5 La Cadena de Pozos</td><td class="stat-value">strategy, completion, challenge</td></tr>
+        <tr><td class="stat-label">II-6 La Sombra del Alba</td><td class="stat-value">challenge, excitement, story</td></tr>
+      </table>
+      <p>Todas las misiones suman <em>completion</em> y <em>story</em> a través de sus objetivos opcionales y sus actas, aunque no siempre sea su etiqueta principal.</p>
+
+      <h2>9.5 Combinaciones para Móvil</h2>
+      <p>En el móvil las sesiones son cortas y el control cabe en un pulgar, así que lo que importa es qué <em>combinación</em> de motivaciones cabe en cinco a ocho minutos.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">Estrategia en sesiones cortas</td><td class="stat-value"><em>strategy + challenge.</em> Hoy: grupos y órdenes de un toque, partida cerrada por el Olvido en unos 7 a 8 minutos. Estado: <strong>hoy</strong>.</td></tr>
+        <tr><td class="stat-label">Poder y compleción por misión</td><td class="stat-value"><em>power + completion.</em> Hoy: héroe que sube de nivel, veteranía, actas y objetivos opcionales. Estrellas por misión, modificadores tras el primer cierre y medallas persistentes: <strong>planificado</strong>.</td></tr>
+        <tr><td class="stat-label">Acción con un pulgar</td><td class="stat-value"><em>excitement + destruction.</em> Hoy: Procesión veloz y remates sincronizados. Pantalla de estadísticas al final (bajas, estructuras arrasadas, remates) y avisos de racha: <strong>planificado</strong>.</td></tr>
+        <tr><td class="stat-label">Descubrir y leer en pausas</td><td class="stat-value"><em>discovery + story.</em> Hoy: actas dentro de la misión. Códice para releer actas, lore y biografías de unidades: <strong>planificado</strong>.</td></tr>
+        <tr><td class="stat-label">Competir a solas</td><td class="stat-value"><em>competition + challenge.</em> Hoy: una sola dificultad de IA. Niveles Fácil, Normal y Difícil con resultados guardados: <strong>planificado</strong>.</td></tr>
+      </table>
+
+      <h2>9.6 Matriz de Cobertura</h2>
+      <p><strong>Sirve</strong>: el modo cubre bien la motivación. <strong>Parcial</strong>: la cubre a medias. <strong>Hueco</strong>: no la cubre.</p>
+      <table class="stats-table">
+        <tr><td class="stat-label">Par de motivaciones</td><td class="stat-value">Escaramuza contra la IA</td><td class="stat-value">Campaña (Actos I y II)</td><td class="stat-value">Multijugador 1v1</td></tr>
+        <tr><td class="stat-label">Acción (Destrucción, Excitación)</td><td class="stat-value">Sirve</td><td class="stat-value">Sirve (más con la Procesión)</td><td class="stat-value">No existe</td></tr>
+        <tr><td class="stat-label">Social (Competición, Comunidad)</td><td class="stat-value">Parcial: competición contra IA, sin comunidad</td><td class="stat-value">Hueco</td><td class="stat-value">Futuro</td></tr>
+        <tr><td class="stat-label">Maestría (Desafío, Estrategia)</td><td class="stat-value">Sirve</td><td class="stat-value">Sirve</td><td class="stat-value">Futuro</td></tr>
+        <tr><td class="stat-label">Logro (Compleción, Poder)</td><td class="stat-value">Parcial: héroe y veteranía, sin progresión persistente</td><td class="stat-value">Sirve (actas, opcionales); medallas planificadas</td><td class="stat-value">Futuro</td></tr>
+        <tr><td class="stat-label">Inmersión (Fantasía, Historia)</td><td class="stat-value">Parcial: fantasía fuerte, historia casi nula</td><td class="stat-value">Sirve</td><td class="stat-value">Futuro</td></tr>
+        <tr><td class="stat-label">Creatividad (Diseño, Descubrimiento)</td><td class="stat-value">Parcial: descubrimiento sí; diseño limitado a esquina, red y mezcla de cartas</td><td class="stat-value">Parcial: actas, sin diseño</td><td class="stat-value">Futuro</td></tr>
+      </table>
+      <div class="note-box" style="border-left-color: var(--color-pvp);">
+        <strong>Huecos principales:</strong> (1) <strong>Comunidad</strong> y competición real: no hay multijugador, clasificación ni cooperativo; (2) <strong>Diseño</strong>: no hay personalización cosmética, editor de mazos ni de mapas, y la facción que lo serviría (Verdín) aún no existe; (3) <strong>Compleción a largo plazo</strong>: la progresión del 2.7 sigue sin construirse; (4) <strong>Historia fuera de la campaña</strong>: la escaramuza no cuenta nada.
+      </div>
+
+      <h2>9.7 Comprobación con Bartle</h2>
+      <table class="stats-table">
+        <tr><td class="stat-label">Triunfador (actuar sobre el mundo)</td><td class="stat-value">Corte Sepulcral y Relojeros del Eco; objetivos opcionales, veteranía y medallas futuras.</td></tr>
+        <tr><td class="stat-label">Asesino (actuar sobre jugadores)</td><td class="stat-value">Procesión del Alba Falsa; rush, remates y estadísticas de bajas.</td></tr>
+        <tr><td class="stat-label">Explorador (interactuar con el mundo)</td><td class="stat-value">Verdín (futuro) y, hoy, la niebla, los campamentos, las reliquias y las actas.</td></tr>
+        <tr><td class="stat-label">Socializador (interactuar con jugadores)</td><td class="stat-value">Sin cobertura hoy. Es el mismo hueco de Comunidad en Quantic Foundry.</td></tr>
+      </table>
+      <p>Los dos modelos coinciden en el diagnóstico: tres de los cuatro cuadrantes están servidos y el social no. No se resuelve con una función suelta; depende de decidir si habrá multijugador (ver 5.4).</p>
+
+      <h2>9.8 Qué Hacer con Esto</h2>
+      <ul>
+        <li><strong>Prioridad de construcción:</strong> primero lo que sirve a muchos perfiles con poco costo (estadísticas finales, estrellas por misión, dificultad de IA, códice, contador del Expediente visible); después lo que exige sistemas nuevos (progresión persistente, facciones nuevas, multijugador).</li>
+        <li><strong>Regla de coherencia:</strong> cada función nueva debe nombrar la motivación que sirve. Si no sirve a ninguna, no entra (refuerza el pilar "diversión ante todo" del 1.3).</li>
+        <li><strong>Identidad por facción:</strong> el jugador debe <em>ver</em> la motivación en pantalla: el contador del Expediente de la Corte, la velocidad y el sacrificio de vida de la Procesión.</li>
+      </ul>
+
+      <h2>9.9 Cómo Confirmarlo</h2>
+      <p>Las intensidades de 9.3 son una hipótesis. Para contrastarlas: pedir a los probadores que completen el perfil de motivaciones de Quantic Foundry antes de jugar, anotar qué facción y modo eligen y cuánto duran sus sesiones, y comparar con las etiquetas de 9.4. Si una facción atrae a perfiles distintos de los previstos, se corrigen las etiquetas o la facción, no al revés.</p>
+
+      <h2>9.10 Fuentes</h2>
+      <ul>
+        <li>Quantic Foundry, Gamer Motivation Model: <a href="https://quanticfoundry.com/">quanticfoundry.com</a>, y <a href="https://quanticfoundry.com/2015/07/20/how-we-developed-the-gamer-motivation-profile-v2/">cómo se desarrolló el perfil v2</a>.</li>
+        <li>Hunicke, R., LeBlanc, M. y Zubek, R. (2004). <em>MDA: A Formal Approach to Game Design and Game Research</em>. <a href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf">PDF</a>.</li>
+        <li>Bartle, R. (1996). <em>Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs</em>. <a href="https://mud.co.uk/richard/hcds.htm">texto</a>.</li>
       </ul>
     `
   }
