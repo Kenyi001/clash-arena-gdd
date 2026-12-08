@@ -256,7 +256,7 @@ const DEFAULT_GDD_DATABASE = [
       </table>
 
       <h3>Objetivos y actas</h3>
-      <p>Cada misión tiene objetivos principales y opcionales (por ejemplo, que el héroe no muera, levantar tres estructuras, despejar campamentos, alcanzar un nivel del Canto o leer un acta). Las <strong>actas</strong> son fragmentos de historia escondidos en la niebla: recogerlas es opcional y es la principal vía de lore. Las misiones pueden perderse por muerte del héroe, pérdida del convoy o por agotar el reloj de una fase del jefe. Las estrellas por misión, los modificadores de desafío y las medallas persistentes están planificados (ver capítulo 9).</p>
+      <p>Cada misión tiene objetivos principales y opcionales (por ejemplo, que el héroe no muera, levantar tres estructuras, despejar campamentos, alcanzar un nivel del Canto o leer un acta). Las <strong>actas</strong> son fragmentos de historia escondidos en la niebla: recogerlas es opcional y es la principal vía de lore. Las misiones pueden perderse por muerte del héroe, pérdida del convoy o por agotar el reloj de una fase del jefe. Cada misión otorga hasta tres estrellas, ofrece modificadores de desafío tras el primer cierre y suma medallas persistentes (ver capítulo 9).</p>
 
       <h3>Acto III — El Verdín (planificado)</h3>
       <p>Los templos-jardín aparecen cubiertos de liquen, raíces y piedra blanda. El jefe previsto es <strong>la Espora Madre</strong>, primer nodo del que brotaron todas las Criaturas-Nodo, ahora descomunal, feral y hambrienta de mapa. Su cuerpo recuerda una versión salvaje del milagro que hizo posible el Primer Injerto: la vida no sana una herida, la convierte en patrón reproducible.</p>
@@ -1824,10 +1824,10 @@ const DEFAULT_GDD_DATABASE = [
       <p>En el móvil las sesiones son cortas y el control cabe en un pulgar, así que lo que importa es qué <em>combinación</em> de motivaciones cabe en cinco a ocho minutos.</p>
       <table class="stats-table">
         <tr><td class="stat-label">Estrategia en sesiones cortas</td><td class="stat-value"><em>strategy + challenge.</em> Hoy: grupos y órdenes de un toque, partida cerrada por el Olvido en unos 7 a 8 minutos. Estado: <strong>hoy</strong>.</td></tr>
-        <tr><td class="stat-label">Poder y compleción por misión</td><td class="stat-value"><em>power + completion.</em> Hoy: héroe que sube de nivel, veteranía, actas y objetivos opcionales. Estrellas por misión, modificadores tras el primer cierre y medallas persistentes: <strong>planificado</strong>.</td></tr>
-        <tr><td class="stat-label">Acción con un pulgar</td><td class="stat-value"><em>excitement + destruction.</em> Hoy: Procesión veloz y remates sincronizados. Pantalla de estadísticas al final (bajas, estructuras arrasadas, remates) y avisos de racha: <strong>planificado</strong>.</td></tr>
-        <tr><td class="stat-label">Descubrir y leer en pausas</td><td class="stat-value"><em>discovery + story.</em> Hoy: actas dentro de la misión. Códice para releer actas, lore y biografías de unidades: <strong>planificado</strong>.</td></tr>
-        <tr><td class="stat-label">Competir a solas</td><td class="stat-value"><em>competition + challenge.</em> Hoy: una sola dificultad de IA. Niveles Fácil, Normal y Difícil con resultados guardados: <strong>planificado</strong>.</td></tr>
+        <tr><td class="stat-label">Poder y compleción por misión</td><td class="stat-value"><em>power + completion.</em> Hoy: héroe que sube de nivel, veteranía, actas, objetivos opcionales, estrellas por misión, modificadores tras el primer cierre y medallas persistentes.</td></tr>
+        <tr><td class="stat-label">Acción con un pulgar</td><td class="stat-value"><em>excitement + destruction.</em> Hoy: Procesión veloz, remates sincronizados, pantalla de estadísticas al final (bajas, estructuras arrasadas, remates) y avisos de racha.</td></tr>
+        <tr><td class="stat-label">Descubrir y leer en pausas</td><td class="stat-value"><em>discovery + story.</em> Hoy: actas dentro de la misión y Códice para releer actas, crónica, unidades y medallas.</td></tr>
+        <tr><td class="stat-label">Competir a solas</td><td class="stat-value"><em>competition + challenge.</em> Hoy: niveles de IA Fácil, Normal y Difícil con resultados guardados por nivel.</td></tr>
       </table>
 
       <h2>9.6 Matriz de Cobertura</h2>
